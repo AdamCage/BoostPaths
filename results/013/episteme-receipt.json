@@ -1,0 +1,50 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-54927475a1f440f3",
+  "pack": "calibration_audit_v1",
+  "pack_sha256": "45469cb0516fef229ec85180d172e77b839175a3988d7bdabcb8aa605f660227",
+  "verify": "matched",
+  "analysis": "efa219779edc8f29f326c5686a2e5443f009d109b18949a4f1daf29062eb7087",
+  "details": {
+    "differences": {
+      "asymmetric": {
+        "offset_50": -0.0018045977002247799,
+        "platt_300": -0.0006665625392271365,
+        "platt_50": -0.00042370597545985625,
+        "raw_0": -0.005543189571922443
+      },
+      "clean": {
+        "offset_50": 0.0018428120219449902,
+        "platt_300": 0.002754482476322232,
+        "platt_50": 0.002895784028461835,
+        "raw_0": 0.003270155801074085
+      },
+      "localized": {
+        "offset_50": -0.002271065983354313,
+        "platt_300": -0.00016664475584955292,
+        "platt_50": -0.0007685109650721624,
+        "raw_0": -0.026479526523314277
+      },
+      "symmetric": {
+        "offset_50": 0.00016083885062769687,
+        "platt_300": 0.00044917297010810644,
+        "platt_50": 0.0005382298741025737,
+        "raw_0": -0.02538973234399605
+      }
+    },
+    "domain": "calibration_audit_v1",
+    "files": {
+      "manifest.json": "5d76dbdf8b23907c866b14d443ebbc38ab72ec3660df4069f31c0f405822e5f0",
+      "metrics.csv": "2954875bd94d03d9c6d28377c10070cab794f2aa721dae4b7153aec3093927c5",
+      "protocol.lock.json": "ec647cddb4ba4cc43435c7ecc9cb6bad90e5d6dcf08bc27e019a2ec4a704da17"
+    },
+    "metrics_rows": 9984,
+    "pairs": 96,
+    "primary": "localized_platt_50",
+    "protocol_sha256": "980186396a341abb8c6385c3f6480c963ab7fbd5f1ab4ffd30871b8150f75fdf"
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

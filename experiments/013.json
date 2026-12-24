@@ -1,0 +1,21 @@
+{
+  "id": "013",
+  "protocol": "research/protocols/013.md",
+  "seed": 27309141,
+  "worlds": ["linear", "interaction", "credit"],
+  "replicates": 32,
+  "train": 550,
+  "validation": 150,
+  "queries": 1024,
+  "methods": ["standard", "length"],
+  "mechanisms": ["clean", "symmetric", "asymmetric", "localized"],
+  "flips": 110,
+  "class_gap": 0.25,
+  "quantile": 0.75,
+  "local_weight": 6,
+  "budgets": [0, 9, 25, 50, 100, 300, 1000],
+  "calibration_C": 1.0,
+  "fixed_profile": 1,
+  "primary": ["localized", "platt", 50],
+  "resamples": 10000
+}

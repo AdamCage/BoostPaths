@@ -1,0 +1,15 @@
+{
+  "id": "014",
+  "seed": 143425183,
+  "datasets": ["german", "banknote", "wine", "bank"],
+  "replicates": 24,
+  "train": 550,
+  "validation": 150,
+  "calibration": 150,
+  "test": 150,
+  "flips": {"clean": 0, "symmetric": 110},
+  "methods": ["standard", "length"],
+  "budgets": [0, 9, 25, 50, 100, 150],
+  "primary": {"noise": "symmetric", "budget": 50},
+  "platt": {"C": 1.0, "solver": "lbfgs", "tol": 1e-10, "max_iter": 500}
+}

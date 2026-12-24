@@ -4,7 +4,13 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
-## Findings from experiments 001–012
+## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
+
+[Experiments 013–014](research/calibration-findings.md) compare the excess-length penalty with ordinary boosting as the number of labels available for calibration increases. When errors were concentrated in one region of feature space, the penalty reduced expected log loss in 96 of 96 simulated pairs before calibration and 52 of 96 after fitting a logistic calibrator on 50 extra labels. The mean paired difference after calibration was −0.00077 with a 95% bootstrap interval from −0.00210 to +0.00055.
+
+On [four UCI datasets](research/public-calibration.md) with 20% random label flips, mean test log loss fell from 0.45580 to 0.44274 with the penalty before calibration. After calibration with 50 labels, the baseline scored 0.40932 and the penalty 0.41182. Both studies used a separate 150 labels to tune each method. The results do not establish a general advantage after calibration. The [EpistemeOS audit of 013](integration/calibration.md) reproduced 16 differences from the recorded scores.
+
+## Release findings from experiments 001–012
 
 - [Instability and interpretation](research/findings.md). Comparing two prediction paths explains which trees changed the score when an input changed. Predicting sensitivity to retraining is a separate task.
 - [Transfer across datasets and boosters](research/transfer-findings.md). When the target dataset and boosting library were both excluded from diagnostic training, adding leaf information raised top-decile recall from 32.08% to 37.54%. Adding tree order yielded 37.33%. The 96 groups reuse rows and datasets.

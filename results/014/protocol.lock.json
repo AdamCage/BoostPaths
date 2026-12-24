@@ -1,0 +1,32 @@
+{
+  "frozen_utc": "2026-12-24T05:19:38.627139+00:00",
+  "inputs": {
+    "experiments/010.json": "e7c06104e8903b7354b90c870f553f887a4bcdb739046a1106abf0dabc883b98",
+    "research/protocols/010.md": "91e324dd53eed3d2d357b6950a878f22281e2d832eba134d87a910b3d2aec43e",
+    "research/trajectory-method.md": "6a82dc8510f7947deba034ca2bf9707805097f99f901df01484e270fb2373720",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "env/regularization/pyproject.toml": "a73be719aff09b00960893893e080f515557a7cd888456c97f3a6726bc7551d1",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/cycle3.py": "f82c662a4d5d90f8be3c1caf11ee9864590ca31fe02df7fbf63b8535e96821df",
+    "src/boostpaths/cohorts.py": "c49960786d27b70af6fccc4281ecca7ae0470d21aa330a9eac755271b92e7080",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/intervention.py": "e7dedfd97b8bdb2d18ae2d54336689e2dca11aba1d4e8c6c9b81363a39d72799",
+    "src/boostpaths/trial_metrics.py": "1c2f708534e77aad304b564881bab5eeeeb368c900d9135ee221667ddc77ae69",
+    "experiments/003.json": "a1c76f35b5ebcef6c05e63b9a0f653d133808119acfac2bd71063fbafc47d1e4",
+    "data/public/SouthGermanCredit.asc": "5f363343f356ca38a0236baab849e472846399b2176ccc5bd686483dd8a7562f",
+    "data/public/transfer/bank.csv": "dc8d576e9bda0f41ee891251bd84bab9a39ce576cba715aac08adc2374a01fde",
+    "data/public/transfer/data_banknote_authentication.txt": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+    "data/public/transfer/winequality-red.csv": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+    "experiments/014.json": "1d5dc2b949c0fd9eb44b5ec850c42d3389cded9ac2227faad8f22e7e122be1e0",
+    "research/protocols/014.md": "897d36570046672c539f4259c66bb2ea8988d36ba92c204098809b40aeb3104f",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/public_calibration.py": "42bb37bb26401188a39e5f77cdb46040363fa33bbefb3b9693d671870c80423c"
+  },
+  "protocol_sha256": "a036bb6e432a4e21092399655e87586da752d45674a2359806a806001c228c7a"
+}

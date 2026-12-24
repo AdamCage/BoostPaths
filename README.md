@@ -6,11 +6,15 @@
 
 Исследуем, что промежуточные прогнозы бустинга говорят об устойчивости, почему модель необычно реагирует на повышение суммы и можно ли улучшить её обучение, меняя траекторию поправок.
 
-**[Третий цикл. Регуляризация траектории](research/regularization-findings.md)** · [Второй цикл. Перенос между моделями](research/transfer-findings.md) · [Первый цикл. CatBoost](research/findings.md) · [Программа исследования](research/programme.md)
+[Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
+
+**[Четвёртый цикл. Ошибки в метках и калибровка](research/calibration-findings.md)**. Когда ошибки концентрировались в одной области признаков, штраф A за избыточную длину траектории снизил ожидаемый Log Loss во всех 96 парных симуляциях до калибровки и в 52 из 96 после калибровки на 50 дополнительных метках. На [четырёх открытых таблицах](research/public-calibration.md) со случайными ошибками при том же бюджете калибровки преимущество тоже не подтвердилось. Во всех основных сравнениях ещё 150 меток пошли на подбор параметров. [Аудит EpistemeOS](integration/calibration.md)
+
+![Средние потери в зависимости от числа меток для калибровки](results/013/budgets.png)
+
+[Третий цикл. Регуляризация траектории](research/regularization-findings.md) · [Второй цикл. Перенос между моделями](research/transfer-findings.md) · [Первый цикл. CatBoost](research/findings.md)
 
 **Третий цикл.** Реализовали [четыре штрафа при обучении](research/trajectory-method.md) и сопоставили с обычной регуляризацией при равном бюджете настройки. В кредитном сценарии с девятью повышенными запросами адаптивный штраф уменьшил кривизну в 16 повторах из 16, ожидаемая потеря снизилась в 8 из 16. При 20% ошибочных меток штраф за взаимную компенсацию поправок улучшил ожидаемый Log Loss в 71 из 72 новых сравнений. После отдельной калибровки преимущество исчезло. [Исследование шума](research/noise-findings.md) · [Обзор научных аналогов](research/trajectory-prior-art.md) · [Аудит EpistemeOS](integration/regularization.md)
-
-![Эффект штрафа A до и после калибровки](results/012/calibration.png)
 
 **Второй цикл.** На четырёх открытых таблицах с CatBoost, XGBoost и LightGBM сведения о заполнении и сходстве листьев повысили полноту обнаружения нестабильных прогнозов с 32,08% до 37,54%. Добавление порядка деревьев дало 37,33%. В кредитной симуляции с девятью повышенными запросами из 3 000 сведения о листьях дали прибавку 4,67 п.п. при поиске нестабильных прогнозов и 0,67 п.п. при поиске крупных ошибок вероятности.
 
@@ -36,6 +40,8 @@
 | 010. Изменение обучения | [Семь источников](research/protocols/010.md) | [Качество](results/010/metrics.csv), [подбор](results/010/tuning.csv) |
 | 011. Адаптивный штраф | [Дефицит высоких сумм](research/protocols/011.md) | [Качество](results/011/metrics.csv), [подбор](results/011/tuning.csv), [аудит](results/011/episteme-receipt.json) |
 | 012. Избыточная длина и калибровка | [Дополнительная проверка](research/protocols/012.md) | [Качество](results/012/metrics.csv), [подбор](results/012/tuning.csv) |
+| 013. Механизм ошибок и размер калибровочной выборки | [Три симуляции](research/protocols/013.md) | [Качество](results/013/metrics.csv), [сводка](results/013/manifest.json), [аудит](results/013/episteme-receipt.json) |
+| 014. Калибровка на открытых таблицах | [Четыре таблицы UCI](research/protocols/014.md) | [По парам](results/014/paired.csv), [сводка](results/014/manifest.json), [анализ](research/public-calibration.md) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
@@ -60,7 +66,7 @@ foreach ($id in '001','002','003','004') {
 
 ## Регуляризация траектории
 
-Для нового алгоритма добавлено окружение с Numba. Нужные пакеты устанавливаются в `env/regularization/.venv`. Выполняйте команды из корня проекта. Проверка 007–009 и 012 заново обучает модели. Проверка 010–011 восстанавливает таблицы и основные сравнения по сохранённым прогнозам. Первый вызов функций Numba включает компиляцию.
+Для нового алгоритма добавлено окружение с Numba. Нужные пакеты устанавливаются в `env/regularization/.venv`. Выполняйте команды из корня проекта. Проверка 007–009 и 012–014 заново обучает модели. Проверка 010–011 восстанавливает таблицы и основные сравнения по сохранённым прогнозам. Первый вызов функций Numba включает компиляцию.
 
 ```powershell
 uv sync --project env/regularization --frozen --python 3.13
@@ -74,6 +80,8 @@ foreach ($id in '010','011') {
     if ($LASTEXITCODE -ne 0) { throw "Verification failed for $id" }
 }
 uv run --project env/regularization --frozen python -m boostpaths.length_check verify --jobs 7
+uv run --project env/regularization --frozen python -m boostpaths.calibration_budget verify --jobs 6
+uv run --project env/regularization --frozen python -m boostpaths.public_calibration verify --jobs 4
 ```
 
 Для полного переобучения 010 и 011 выберите новые каталоги и пройдите три шага ниже. При повторном запуске совпали [180 численных файлов](results/regularization-replay.json). [Аудит 011](integration/regularization.md) проверяет выбор конфигураций и пять разностей по CSV в отдельном локальном пакете EpistemeOS.
@@ -94,6 +102,8 @@ foreach ($id in '010','011') {
 uv run --project env/regularization --frozen python -m boostpaths.noise_plot
 uv run --project env/regularization --frozen python -m boostpaths.regularization_report
 ```
+
+Для [двух графиков 013–014](research/calibration-findings.md) запустите `uv run --project env/regularization --frozen python -m boostpaths.budget_report`. [Пересчёт 013 через EpistemeOS](integration/calibration.md) выполняется отдельно.
 
 Для [замера времени обучения](results/regularization-timing.json) используйте свободный путь, например `uv run --project env/regularization --frozen python -m boostpaths.trajectory_timing --out outputs/new-fit-times.json`. Измерения зависят от машины и её загрузки.
 
