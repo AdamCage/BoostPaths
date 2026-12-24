@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-12-24T04:24:37.599129+00:00",
+  "inputs": {
+    "experiments/008.json": "2c6788e8d791dcc50b12ac42164ce3374718cac530933ec69ac37c0909bf84d4",
+    "research/protocols/008.md": "aea19b35f37f7d95f3691ef2e2b3919dc09adc9eb88d90cc86dd35a1ad7c10f2",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/transfer/pyproject.toml": "fb3411389e5a2bc3821d56672d6de590b9f2dd4e986aab112b917f70f8d9e772",
+    "env/transfer/uv.lock": "af894be76ed527ae7e435a8050856cec71870981828a56f3ce77f8373a84e382",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b"
+  },
+  "protocol_sha256": "a12cebb0721ea46da333ba2b1fdb93b302964f57494174ae01ca0d55abe3a51b"
+}

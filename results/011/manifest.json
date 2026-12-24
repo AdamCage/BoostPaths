@@ -1,0 +1,248 @@
+{
+  "id": "011",
+  "protocol_sha256": "a2d7ce24c2f73cd5fd290174e386e87ae72591deb5a77d1acac488a4f8d6fd42",
+  "started_utc": "2026-12-24T04:31:50.470585+00:00",
+  "finished_utc": "2026-12-24T04:32:22.297139+00:00",
+  "jobs": 11,
+  "python": "3.13.1",
+  "versions": {
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "llvmlite": "0.49.0",
+    "xgboost": "3.4.1",
+    "scipy": "1.15.2"
+  },
+  "outcome": {
+    "primary": "adaptive minus standard on expected_loss",
+    "selected": 432,
+    "differences": {
+      "log_loss": {
+        "mean": -0.0006663880688047297,
+        "low": -0.002382312489414071,
+        "high": 0.0008960177707418066,
+        "lower": 7,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0006663880688047297
+        }
+      },
+      "expected_loss": {
+        "mean": -0.0008133645374899592,
+        "low": -0.0019170799698543582,
+        "high": 3.8330983113022015e-05,
+        "lower": 8,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0008133645374899592
+        }
+      },
+      "ece": {
+        "mean": -0.0008164004575210452,
+        "low": -0.004522174193374177,
+        "high": 0.003494291242102505,
+        "lower": 11,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0008164004575210452
+        }
+      },
+      "instability": {
+        "mean": 0.004826710231207024,
+        "low": -0.01261880947984278,
+        "high": 0.025820260095481936,
+        "lower": 12,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.004826710231207024
+        }
+      },
+      "response_mae": {
+        "mean": -0.00041240573357938584,
+        "low": -0.0016594782714983887,
+        "high": 0.0005081099270059433,
+        "lower": 7,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.00041240573357938584
+        }
+      },
+      "profile_mae": {
+        "mean": -0.000657619545222224,
+        "low": -0.0016360728197370093,
+        "high": 0.0002295059496920915,
+        "lower": 9,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.000657619545222224
+        }
+      },
+      "ordinary_expected": {
+        "mean": 0.0003026769344244562,
+        "low": -0.00013240068723848744,
+        "high": 0.0008875069531766994,
+        "lower": 9,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.0003026769344244562
+        }
+      },
+      "matched_expected": {
+        "mean": -0.00016138284645847434,
+        "low": -0.0008083356015532424,
+        "high": 0.00041267952124429013,
+        "lower": 6,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.00016138284645847434
+        }
+      },
+      "C": {
+        "mean": -0.017393485328924638,
+        "low": -0.031209321673834594,
+        "high": -0.006540053884296964,
+        "lower": 16,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.017393485328924638
+        }
+      },
+      "C_rel": {
+        "mean": -0.1749370469807064,
+        "low": -0.2574606179051772,
+        "high": -0.09791615189483804,
+        "lower": 16,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.1749370469807064
+        }
+      },
+      "energy": {
+        "mean": 0.010643865044892951,
+        "low": -0.011721030097535053,
+        "high": 0.04016442014254553,
+        "lower": 12,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.010643865044892951
+        }
+      }
+    },
+    "controls": {
+      "curvature": {
+        "mean": -0.0007529610430292086,
+        "low": -0.002217658774227379,
+        "high": 0.0004402097775264939,
+        "lower": 8,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0007529610430292086
+        }
+      },
+      "shrink": {
+        "mean": 0.0020505568030953075,
+        "low": 0.00023568891167908903,
+        "high": 0.0037349336187901087,
+        "lower": 5,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.0020505568030953075
+        }
+      },
+      "business": {
+        "mean": -0.0009427236688512447,
+        "low": -0.0019752860719191353,
+        "high": -4.374336101655249e-05,
+        "lower": 12,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0009427236688512447
+        }
+      }
+    },
+    "regimes": {
+      "0": {
+        "mean": 0.0007655619051761195,
+        "low": -0.00042546734847209527,
+        "high": 0.002273820755313292,
+        "lower": 6,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.0007655619051761195
+        }
+      },
+      "9": {
+        "mean": -0.0008133645374899592,
+        "low": -0.0019170799698543582,
+        "high": 3.8330983113022015e-05,
+        "lower": 8,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": -0.0008133645374899592
+        }
+      },
+      "100": {
+        "mean": 0.0002802097734669051,
+        "low": -0.0009000281790117291,
+        "high": 0.0017271685004714623,
+        "lower": 8,
+        "pairs": 16,
+        "by_dataset": {
+          "credit": 0.0002802097734669051
+        }
+      }
+    }
+  },
+  "files": {
+    "metrics.csv": "e3e8c2dc10073470c738e1f3ac0c9b45646a8464d9b373602522f7fd01cd3c98",
+    "panels/credit-0-0.npz": "7702224fb8ac84ba227a292a960a122235ff450522abb587927891de24322447",
+    "panels/credit-0-100.npz": "66ffa4f5757389848aea2666a62c8d5b3be1c5ccb53e4df2e75302499147944c",
+    "panels/credit-0-9.npz": "22db340e247a9ab1bfe6d7661c5b58940b06cfe633a7c88f6341362ce1c6b973",
+    "panels/credit-1-0.npz": "07692fdb5814535226d265446f355d43888ce4d7cd8be20fb140d6a7b978e639",
+    "panels/credit-1-100.npz": "6d608f41aa29a22cc74509900605f291ff0913a0f6fe4e0b5876663394c5dc4c",
+    "panels/credit-1-9.npz": "c6d7f036ca78d76ed30432a75b6d1e997a6049a46ebd4e3da97433738e641c0a",
+    "panels/credit-10-0.npz": "b0396c0c336414326ccc282d05c08d33b1a7277a2147a094ae7509ea13fac96e",
+    "panels/credit-10-100.npz": "3c68302dad83f877bab0b4cf6ec4ec4ec551ba35415b0fda72c5bceeba60f20b",
+    "panels/credit-10-9.npz": "a739f8dd6e1cd979d2baca9e13aaa44db9132f36dd6d690804a421b438b97e28",
+    "panels/credit-11-0.npz": "1911c07b693e3e849b1bb3d761ad922c0867cb4ca73fc3415fd0ae430dbbedca",
+    "panels/credit-11-100.npz": "3b2ed841e2e78a93fef3ab584f871e4557ca61301507bd4e15f4cd1697ecb083",
+    "panels/credit-11-9.npz": "2742819bb00c97670dacfc41a44d892f9420b6c8c06c46a1b7f0063d3e40eb6d",
+    "panels/credit-12-0.npz": "5b5e3f7296ffba2ed08e72123aa817e7619d6ea7b3a7f23f182d06b7313be0aa",
+    "panels/credit-12-100.npz": "b142d81a8c69f9b77cbce188030465ab1d4b1a9a9e4c8f55944d5e234bc8d9c9",
+    "panels/credit-12-9.npz": "43a85bda221f7f66059ee7440d5fa406fa2e45fa1627ac2fa6a443b739312d81",
+    "panels/credit-13-0.npz": "61e28222fea0fd99fa41fd77bcea3aea98ea2e511df80283a0018c3e11bf989a",
+    "panels/credit-13-100.npz": "d71e95e2800c1609b8db39733ebb1891290f4aba921d09cd959aac716c66fbbf",
+    "panels/credit-13-9.npz": "eafe693b7a79860eeb2e18903b18d9af2f32fa3fdc99ef0b4122bf8c4d641f48",
+    "panels/credit-14-0.npz": "e2f362f5c2b028b7c73e0967ebcee8304f8c9a6ea02e15d8ac395c29e682e548",
+    "panels/credit-14-100.npz": "af982977c1486944d365a482d67fb70a00ff8b5e4bbe502007b797e8290bb811",
+    "panels/credit-14-9.npz": "cea22d9943eab51caaee48772cd60cb0cf4ad3ac436eb7c2fabc0e274bc7d49c",
+    "panels/credit-15-0.npz": "d0bf4bb98f0d73867d01ed05702ee0bb7af606800d16048120796501171d5635",
+    "panels/credit-15-100.npz": "7ae2b0588c494da56d0873c6309b2def9510f74af9b6ad8d9026f3af05e6ea3a",
+    "panels/credit-15-9.npz": "e3aa35acf34343083cbfd01ae6b73914bbe594540282f34a7a15bcaf20562c99",
+    "panels/credit-2-0.npz": "af5a6d74545af4a35976ec11acb1cbf5fd900551a628da5c82c0c361efdce44f",
+    "panels/credit-2-100.npz": "98a3844e3c850c58da1865da2fb0ab977cfc8bb296834cad98bd3307d871d8a1",
+    "panels/credit-2-9.npz": "1828b618da52fe9c86fa0215a2b4a93e67ef79c75709fcdca90b7a1806c09c73",
+    "panels/credit-3-0.npz": "fa1b3ca7386ade22957bbf3a2aac5597fccce042c6844175f59ed25ee857aa90",
+    "panels/credit-3-100.npz": "b58fa0163f30d01078377e5232805a047383b398f1fcab5829c4c1e2dfbd4f5c",
+    "panels/credit-3-9.npz": "eef8b794e9683d2c9dc790cf36a644958ae42c82d1004a0bb3c69e26367b9c67",
+    "panels/credit-4-0.npz": "a0dc8e475a052381ef21102d1de0cb5e4e9f1825ec981adf2bb03f56b43aa8c0",
+    "panels/credit-4-100.npz": "2431b696bd25f367fdc5d1ac30d01755122476fb3cb5b22790aabab88e663838",
+    "panels/credit-4-9.npz": "325a9161f2e56da71be7e9c3810c19b3b76655059e190adb56a30a8e40c39989",
+    "panels/credit-5-0.npz": "3406f2be649aada764f35e63677bee3a54b1404d0ec09cacd9f3646e60301ea2",
+    "panels/credit-5-100.npz": "3196a9418c9597d1b9e601ca263b86ee250e81d97ddb622968013c3e10a3dc3d",
+    "panels/credit-5-9.npz": "3048bd181a2d80feeebcd42cb7b23ad5302ac31d3fdc9d7b8ed6c7d1f2a13f9e",
+    "panels/credit-6-0.npz": "790e5e97abf0149605a886f7fb57321845132e1ce85d95d680bdf3115bf35cb2",
+    "panels/credit-6-100.npz": "983593fc49d2bb11496d0bc27a650f78a03e77b526f65caa3b1bd2a9a3b58c5e",
+    "panels/credit-6-9.npz": "7bbe7fe5e270387ba1c5b6f53e4f8d100481087763eb1d1d69f4b0edd6bab6c9",
+    "panels/credit-7-0.npz": "44526df202876d413c364baf83ea532396ab2e366c6abbaf70d748bba28fc6db",
+    "panels/credit-7-100.npz": "eb7ecaedd06f6b1a9409cace0f1cde911bacc18093184af902e13b96dd97e703",
+    "panels/credit-7-9.npz": "a5640c9d88bcd0e7520ccf30c152fd25c1044d4ac2b45963cb17b0bb60e3270d",
+    "panels/credit-8-0.npz": "984e14fb49bf2233cc3ac434a979e0c6484d15476358ab70f2f64fbb1096211b",
+    "panels/credit-8-100.npz": "96ad37057ff6b32ae34c0b6f150109f6711cb29073d745dad430c75d044105d9",
+    "panels/credit-8-9.npz": "6b02dab4c2404361b987a9596fcf793e9c59ce484c9275d3be8fea7611530530",
+    "panels/credit-9-0.npz": "39d3231f64750a6249fd66ce8129eb28b18dffe705b719928b53465ed0fe2a21",
+    "panels/credit-9-100.npz": "682cc992ef3184d868bad536ab273622d9486f5cb72427b565279fd40693ec90",
+    "panels/credit-9-9.npz": "901e0ce084ad8ef173a1f4e72fbc9fc3994e16f740454454c33800834aef4f85",
+    "tuning.csv": "d550c73b0f06479add78969f51a48512b3b0dd7891d72ae0fd7dfaffed744220"
+  },
+  "protocol_lock_sha256": "53410e88582b9b8b899a97b1595fbe0e9c0cf74040be87b018fcdc8f86b64585"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "012",
+  "seed": 91452567,
+  "replicates": 24,
+  "worlds": ["linear", "interaction", "credit"],
+  "noise": [0, 0.1, 0.2, 0.4],
+  "methods": ["standard", "length"],
+  "train": 550,
+  "validation": 150,
+  "calibration": 300,
+  "queries": 1024,
+  "calibration_C": 1.0,
+  "primary_rate": 0.2
+}

@@ -1,0 +1,29 @@
+{
+  "id": "002",
+  "started_utc": "2026-12-24T03:30:27.340477+00:00",
+  "finished_utc": "2026-12-24T03:31:06.309733+00:00",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2"
+  },
+  "protocol_sha256": "6aded941a2761b89926bcfbe49e33df50a9e3fe360beddc90278b4bf08c4db0e",
+  "protocol_lock_sha256": "dc60806e04aa3ba3baa13808e092a78316630259de60bdca978b30aebe345087",
+  "scores_sha256": null,
+  "files": {
+    "credit_replicates.csv": "6599ecf3cfe49427350ba500ae51a38b323020dbde39740a70e001b25aba91dc",
+    "credit_rows.csv": "0f9aaa792cbe4b7ef1bf129ddde29e297f6017b6d097bcd0cf612837bfba4207",
+    "credit_summary.csv": "07e26d3c6b85c25a53488f7a460bc8dbbee0b4d794774a3c3a70f5c7fd34d2e7"
+  },
+  "outcome": {
+    "rows": 25600,
+    "pairs": 64,
+    "gain": -0.0171875,
+    "gain_low": -0.024218750000000008,
+    "gain_high": -0.010156250000000007,
+    "verdict": "below_target"
+  }
+}

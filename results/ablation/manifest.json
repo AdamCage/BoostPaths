@@ -1,0 +1,15 @@
+{
+  "status": "post_hoc",
+  "panels": 132,
+  "controls": "matched",
+  "inputs": {
+    "research/ablation.md": "78bbf95d1f442ddb3a455600cf2a8c217558197a031376b9105f2a3f25de7275",
+    "src/boostpaths/ablation.py": "4889da13923e3ce2be8a311fa3143f34a01f78201557c37ac964132a36bba1cc",
+    "results/005/manifest.json": "6f13e950a81836dddf8e9995aad1c4b3fbabbceda9c88f1aff85cf324b5bd0c6",
+    "results/006/manifest.json": "4f4da9f4d79a47d07731d1212489344a309dba9e1b6b1f348465bdf0df328151"
+  },
+  "files": {
+    "scores.csv": "4b2c50ce1f20a1642f8e567a9035ce20f9f5f63f1d914d5e58f05b561a969d0d",
+    "metrics.csv": "48ff2486be7eebf947ce5ae84393cfb5a3deba40bfd68b3315154457a40b134a"
+  }
+}

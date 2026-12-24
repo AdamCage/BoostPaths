@@ -1,0 +1,130 @@
+{
+  "id": "010",
+  "protocol": "research/protocols/010.md",
+  "seed": 81933,
+  "profiles": [
+    {
+      "rounds": 40,
+      "eta": 0.08,
+      "l2": 1,
+      "l1": 0,
+      "level": 0
+    },
+    {
+      "rounds": 40,
+      "eta": 0.14,
+      "l2": 3,
+      "l1": 0.15,
+      "level": 1
+    },
+    {
+      "rounds": 40,
+      "eta": 0.2,
+      "l2": 8,
+      "l1": 0.4,
+      "level": 2
+    },
+    {
+      "rounds": 80,
+      "eta": 0.08,
+      "l2": 8,
+      "l1": 0.4,
+      "level": 1
+    },
+    {
+      "rounds": 80,
+      "eta": 0.14,
+      "l2": 3,
+      "l1": 0.15,
+      "level": 2
+    },
+    {
+      "rounds": 80,
+      "eta": 0.2,
+      "l2": 1,
+      "l1": 0,
+      "level": 0
+    }
+  ],
+  "strengths": {
+    "standard": [
+      0,
+      0,
+      0
+    ],
+    "length": [
+      0.005,
+      0.02,
+      0.08
+    ],
+    "direction": [
+      0.1,
+      0.5,
+      2
+    ],
+    "curvature": [
+      0.1,
+      0.5,
+      2
+    ],
+    "adaptive": [
+      1,
+      5,
+      20
+    ],
+    "shrink": [
+      1,
+      5,
+      20
+    ],
+    "business": [
+      1,
+      5,
+      20
+    ],
+    "xgb": [
+      0,
+      0,
+      0
+    ],
+    "dart": [
+      0.03,
+      0.1,
+      0.25
+    ]
+  },
+  "depth": 3,
+  "n_bins": 16,
+  "min_rows": 8,
+  "methods": [
+    "standard",
+    "length",
+    "direction",
+    "curvature",
+    "adaptive",
+    "shrink",
+    "xgb",
+    "dart"
+  ],
+  "synthetic": [
+    "linear",
+    "interaction",
+    "credit"
+  ],
+  "datasets": [
+    "german",
+    "banknote",
+    "wine",
+    "bank"
+  ],
+  "noise": [
+    0,
+    0.2
+  ],
+  "synthetic_repeats": 16,
+  "public_repeats": 8,
+  "train": 700,
+  "validation": 150,
+  "synthetic_queries": 1024,
+  "public_queries": 150
+}

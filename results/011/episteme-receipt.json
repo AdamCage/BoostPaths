@@ -1,0 +1,34 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-3d47b9eaff584fd4",
+  "pack": "regularization_audit_v1",
+  "pack_sha256": "34e9eb7d2c5999a5c285ec4c1a26d2f533bef8a3b3a12ce3a27aa4d296eaefeb",
+  "verify": "matched",
+  "analysis": "724c86a8d570850fc42d2554b703891ab4c04e219e9ae225d5be93fca8f353a0",
+  "details": {
+    "adaptive_minus_standard": {
+      "ece": -0.0008164004575210443,
+      "expected_loss": -0.0008133645374899625,
+      "instability": 0.004826710231207023,
+      "log_loss": -0.0006663880688047313,
+      "response_mae": -0.0004124057335793863
+    },
+    "domain": "regularization_audit_v1",
+    "files": {
+      "manifest.json": "77a1b92e5b6944582d917d7bc71af3c51f16a87fb158b10d111824eec8486338",
+      "metrics.csv": "e3e8c2dc10073470c738e1f3ac0c9b45646a8464d9b373602522f7fd01cd3c98",
+      "protocol.lock.json": "53410e88582b9b8b899a97b1595fbe0e9c0cf74040be87b018fcdc8f86b64585",
+      "tuning.csv": "d550c73b0f06479add78969f51a48512b3b0dd7891d72ae0fd7dfaffed744220"
+    },
+    "metrics_rows": 432,
+    "n_high": 9,
+    "pairs": 16,
+    "protocol_sha256": "a2d7ce24c2f73cd5fd290174e386e87ae72591deb5a77d1acac488a4f8d6fd42",
+    "trials_per_method": 6,
+    "tuning_rows": 2592
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

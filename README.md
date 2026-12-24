@@ -1,0 +1,174 @@
+# BoostPaths
+
+[English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
+
+## Что даёт траектория предсказания в градиентном бустинге?
+
+Исследуем, что промежуточные прогнозы бустинга говорят об устойчивости, почему модель необычно реагирует на повышение суммы и можно ли улучшить её обучение, меняя траекторию поправок.
+
+**[Третий цикл. Регуляризация траектории](research/regularization-findings.md)** · [Второй цикл. Перенос между моделями](research/transfer-findings.md) · [Первый цикл. CatBoost](research/findings.md) · [Программа исследования](research/programme.md)
+
+**Третий цикл.** Реализовали [четыре штрафа при обучении](research/trajectory-method.md) и сопоставили с обычной регуляризацией при равном бюджете настройки. В кредитном сценарии с девятью повышенными запросами адаптивный штраф уменьшил кривизну в 16 повторах из 16, ожидаемая потеря снизилась в 8 из 16. При 20% ошибочных меток штраф за взаимную компенсацию поправок улучшил ожидаемый Log Loss в 71 из 72 новых сравнений. После отдельной калибровки преимущество исчезло. [Исследование шума](research/noise-findings.md) · [Обзор научных аналогов](research/trajectory-prior-art.md) · [Аудит EpistemeOS](integration/regularization.md)
+
+![Эффект штрафа A до и после калибровки](results/012/calibration.png)
+
+**Второй цикл.** На четырёх открытых таблицах с CatBoost, XGBoost и LightGBM сведения о заполнении и сходстве листьев повысили полноту обнаружения нестабильных прогнозов с 32,08% до 37,54%. Добавление порядка деревьев дало 37,33%. В кредитной симуляции с девятью повышенными запросами из 3 000 сведения о листьях дали прибавку 4,67 п.п. при поиске нестабильных прогнозов и 0,67 п.п. при поиске крупных ошибок вероятности.
+
+![Разбор скрытого снижения вероятности в кредитном сценарии](results/006/case.png)
+
+**Первый цикл.** В 48 синтетических задачах с CatBoost при проверке 10% объектов по итоговому прогнозу удалось найти 23,7% наиболее нестабильных случаев. С учётом вкладов деревьев, наполненности листьев и расстояний до соседей полнота выросла до 37,0%. Добавление формы траектории дало 36,9%. В кредитном примере траектория помогла установить, какие два дерева вызвали снижение прогноза при увеличении суммы.
+
+![Доля найденных нестабильных объектов](results/001/retrieval.png)
+
+## Карта проекта
+
+| Эксперимент | Протокол | Численные результаты |
+|---|---|---|
+| 001. Устойчивость после переобучения | [Синтетические задачи](research/protocols/001.md) | [Сводка](results/001/summary.json), [по повторам](results/001/metrics.csv), [пересчёт EpistemeOS](results/001/episteme-receipt.json) |
+| 002. Диагностика реакции на сумму | [Повышение потолка с 25 до 50 млн](research/protocols/002.md) | [По числу повышенных запросов](results/002/credit_summary.csv), [разбор случая](results/002/case.json) |
+| 003. Поддержка по листьям и обычные соседи | [South German Credit](research/protocols/003.md) | [Восемь разбиений](results/003/public_replicates.csv), [сводка](results/003/manifest.json) |
+| 004. Чувствительность к размеру эталонного ансамбля | [Дополнительная проверка](research/protocols/004.md) | [По повторам](results/004/sensitivity.csv), [сводка](results/004/manifest.json) |
+| 005. Перенос на новую таблицу и алгоритм | [План сравнения](research/protocols/005.md) | [96 групп](results/005/metrics.csv), [сводка](results/005/manifest.json), [пересчёт EpistemeOS](results/005/episteme-receipt.json) |
+| 006. Перенос на повышенные суммы | [0, 9 и 100 запросов](research/protocols/006.md) | [По целям](results/006/shift_metrics.csv), [отклик по суммам](results/006/shift_scenarios.csv), [разбор случая](results/006/hidden-drops.json) |
+| 007. Сложность и переобучение | [Контроль числа листьев и ошибки обучения](research/protocols/007.md) | [По повторам](results/007/metrics.csv), [сводка](results/007/manifest.json) |
+| 008. Ошибки в метках | [Контролируемый шум](research/protocols/008.md) | [По повторам](results/008/metrics.csv), [график](results/008/noise.png) |
+| 009. Полезные и вредные поправки | [Риск на разворотах](research/protocols/009.md) | [По повторам](results/009/metrics.csv), [сводка](results/009/manifest.json) |
+| 010. Изменение обучения | [Семь источников](research/protocols/010.md) | [Качество](results/010/metrics.csv), [подбор](results/010/tuning.csv) |
+| 011. Адаптивный штраф | [Дефицит высоких сумм](research/protocols/011.md) | [Качество](results/011/metrics.csv), [подбор](results/011/tuning.csv), [аудит](results/011/episteme-receipt.json) |
+| 012. Избыточная длина и калибровка | [Дополнительная проверка](research/protocols/012.md) | [Качество](results/012/metrics.csv), [подбор](results/012/tuning.csv) |
+| Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
+| Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
+
+В проект включены формулы [синтетических миров](research/worlds.md), [диагностических признаков](research/features.md), описание [четырёх открытых таблиц UCI](research/cohorts.md) и [трёх алгоритмов](research/engines.md). Все опыты с расширением лимита проведены на синтетических данных.
+
+## Проверка готовых результатов
+
+Команды выполняются из корня проекта в PowerShell. Эталонное окружение — Windows, CPython 3.13.1 и зависимости из uv.lock.
+
+```powershell
+uv sync --frozen --python 3.13
+uv run --frozen python -m pytest -q
+foreach ($id in '001','002','003','004') {
+    uv run --frozen boostpaths verify $id
+    if ($LASTEXITCODE -ne 0) { throw "Verification failed for $id" }
+}
+```
+
+Для полной проверки EpistemeOS нужен локальный клон с [зафиксированной ревизией](https://github.com/AdamCage/EpistemeOS/tree/98bfdde732a2122796313b62c6d8ecbeb532a92d). По умолчанию ожидается соседний каталог `../EpistemeOS`. Интеграционный тест пропускается, если клона нет. Обычные вычисления и проверка сводок от него не зависят.
+
+При повторном локальном запуске всех четырёх протоколов совпали байты 56 файлов, включая все 48 архивов с прогнозами из 001. [Список контрольных сумм](results/replay.json) исключает замеры времени, изображения и манифесты с датами. Проверка 004 опирается на тот же фиксированный снимок 001. Эти результаты подтверждают воспроизводимость на данном окружении с теми же seed.
+
+## Регуляризация траектории
+
+Для нового алгоритма добавлено окружение с Numba. Нужные пакеты устанавливаются в `env/regularization/.venv`. Выполняйте команды из корня проекта. Проверка 007–009 и 012 заново обучает модели. Проверка 010–011 восстанавливает таблицы и основные сравнения по сохранённым прогнозам. Первый вызов функций Numba включает компиляцию.
+
+```powershell
+uv sync --project env/regularization --frozen --python 3.13
+uv run --project env/regularization --frozen python -m pytest -q
+foreach ($id in '008','007','009') {
+    uv run --project env/regularization --frozen python -m boostpaths.noise verify $id --jobs 4
+    if ($LASTEXITCODE -ne 0) { throw "Verification failed for $id" }
+}
+foreach ($id in '010','011') {
+    uv run --project env/regularization --frozen python -m boostpaths.cycle3 verify $id
+    if ($LASTEXITCODE -ne 0) { throw "Verification failed for $id" }
+}
+uv run --project env/regularization --frozen python -m boostpaths.length_check verify --jobs 7
+```
+
+Для полного переобучения 010 и 011 выберите новые каталоги и пройдите три шага ниже. При повторном запуске совпали [180 численных файлов](results/regularization-replay.json). [Аудит 011](integration/regularization.md) проверяет выбор конфигураций и пять разностей по CSV в отдельном локальном пакете EpistemeOS.
+
+```powershell
+foreach ($id in '010','011') {
+    $out = "outputs/new-$id"
+    foreach ($action in 'freeze','run','verify') {
+        uv run --project env/regularization --frozen python -m boostpaths.cycle3 $action $id --out $out --jobs 9
+        if ($LASTEXITCODE -ne 0) { throw "$action failed for $id" }
+    }
+}
+```
+
+Восстановить [сводные таблицы](results/regularization-tables.json) и три рисунка в исходных каталогах можно командами ниже. Модуль 012 опирается на закреплённый план 010 и при новом пути вывода использует те же профили параметров.
+
+```powershell
+uv run --project env/regularization --frozen python -m boostpaths.noise_plot
+uv run --project env/regularization --frozen python -m boostpaths.regularization_report
+```
+
+Для [замера времени обучения](results/regularization-timing.json) используйте свободный путь, например `uv run --project env/regularization --frozen python -m boostpaths.trajectory_timing --out outputs/new-fit-times.json`. Измерения зависят от машины и её загрузки.
+
+Пример обучения D с нулевым исходным логитом. Модель ожидает конечные числовые признаки и бинарные метки. Индексы листьев имеют смысл в пределах дерева.
+
+```python
+from boostpaths.trajectory import fit
+
+model = fit(X_train, y_train, mode="adaptive", lam=5, eta=0.14, rounds=40)
+leaf_ids, increments = model.trace(X_test)
+logits_by_step = increments.cumsum(axis=1)
+```
+
+## Перенос между алгоритмами и таблицами
+
+Для 005 и 006 используется отдельное окружение с XGBoost и LightGBM. Команды ниже выполняются из корня проекта и сохраняют исходное окружение первого цикла.
+
+```powershell
+uv sync --project env/transfer --frozen --python 3.13
+uv run --project env/transfer --frozen python -m pytest -q
+foreach ($id in '005','006') {
+    uv run --project env/transfer --frozen python -m boostpaths.cycle2 verify $id
+    if ($LASTEXITCODE -ne 0) { throw "Verification failed for $id" }
+}
+uv run --project env/transfer --frozen python -m boostpaths.ablation --verify
+```
+
+Для полного повтора используйте свободные каталоги. При прерывании сохраните неполный расчёт и выберите новый путь. 006 использует проверенные исходные группы из `results/005` при любом каталоге вывода. Дополнительный анализ читает исходные результаты обоих экспериментов.
+
+```powershell
+foreach ($id in '005','006') {
+    $out = "outputs/new-$id"
+    foreach ($action in 'freeze','run','verify') {
+        uv run --project env/transfer --frozen python -m boostpaths.cycle2 $action $id --out $out --jobs 8
+        if ($LASTEXITCODE -ne 0) { throw "$action failed for $id" }
+    }
+}
+uv run --project env/transfer --frozen python -m boostpaths.ablation --out outputs/new-ablation
+uv run --project env/transfer --frozen python -m boostpaths.lean --out outputs/new-timing.json
+```
+
+Команда `uv run --project env/transfer --frozen python -m boostpaths.transfer_report` заново строит два рисунка и разбор случая в исходных каталогах результатов. Для этого заново обучается одна модель LightGBM и проверяются шесть точек профиля. [Сверка повторного запуска](results/transfer-replay.json) охватывает численные CSV и архивы 005–006. [Отдельная инструкция EpistemeOS для 005](integration/transfer.md) описывает пересчёт трёх разниц полноты без переобучения.
+
+## Новое воспроизведение первого цикла
+
+Для каждого нового запуска задайте отдельный пустой каталог. Сохранённые результаты защищены от повторного запуска в ту же папку. Lock фиксирует байты протокола, параметров, численного кода и uv.lock. Для 003 включено содержимое таблицы, для 004 — исходный снимок 001. Это локальная фиксация, которую можно проверить на согласованность. Независимую отметку времени она не предоставляет.
+
+```powershell
+$id = '001'
+$out = "outputs/new-$id"
+uv run --frozen boostpaths freeze $id --out $out
+uv run --frozen boostpaths run $id --out $out --jobs 4
+uv run --frozen boostpaths report $id --out $out
+uv run --frozen boostpaths verify $id --out $out
+```
+
+Подставьте 002, 003 или 004 для другого протокола. Параллельные задания доступны для 001 и 004. После прерывания 001 повторите команду run для того же снимка, готовые панели читаются из кэша. Для остальных протоколов при прерывании сохраните неполную папку и используйте новый путь. 004 по дизайну перепроверяет исходные прогнозы из `results/001`, даже при другом пути вывода. report для 002 переобучает одну модель и сверяет все шесть точек иллюстрации с CSV.
+
+```powershell
+uv run --frozen python -m boostpaths.benchmark --out outputs/timing.json
+uv run --frozen python -X utf8 integration/run_episteme.py results/001/scores.csv --work .research/new-audit
+uv run --frozen python -X utf8 integration/run_episteme.py --verify --work .research/new-audit
+```
+
+EpistemeOS регистрирует отдельный протокол пересчёта по готовому CSV, выполняет анализ и повторный подсчёт, формирует локальный экспорт и проверяет его. Здесь используются детерминированные роли. Научное рецензирование и проверка на другой популяции остаются отдельными задачами.
+
+## Получение пути из собственной модели
+
+```python
+from boostpaths.paths import extract_path
+
+path = extract_path(model, X)
+raw_prefixes = path.raw
+per_tree = path.increments
+leaves = path.leaf
+```
+
+Ожидается обученный бинарный CatBoost со скалярными листьями без построчного baseline. Для сценарного сравнения подготовьте две матрицы одной и той же группы в одинаковом порядке, пересчитав все зависимые признаки. Разность двух матриц вкладов даёт точное разложение разрыва в логитах по деревьям одной модели.

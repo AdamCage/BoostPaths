@@ -1,0 +1,8 @@
+{
+  "id": "004",
+  "protocol": "research/protocols/004.md",
+  "seed": 20261227,
+  "reference_sizes": [15, 30, 75, 150],
+  "n_train": 3000,
+  "world": "credit"
+}

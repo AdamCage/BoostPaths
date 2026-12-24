@@ -1,0 +1,36 @@
+{
+  "analyses": [
+    {
+      "analysis": "pack_analysis-da3a3c8f2df5485b",
+      "batch": "batch_plan-8c652c0cb33742d6",
+      "checks": "matched",
+      "claim": "claim-2828f7d844c44b8c",
+      "pack_code_digest": "1c654aa02d1eb7d47c15c999aa26e48aa478bc0630a0d0b1a395a1fb97f44acc",
+      "pack_id": "boosting_trajectories_v1",
+      "pack_version": "1",
+      "pin": "matched",
+      "recomputations": "matched",
+      "report": "matched",
+      "statistical_report": "matched"
+    }
+  ],
+  "bindings": [
+    {
+      "binding": "pack_binding-ce58c368722044e0",
+      "catalog": "matched",
+      "execution_plan": "matched",
+      "pack_code_digest": "1c654aa02d1eb7d47c15c999aa26e48aa478bc0630a0d0b1a395a1fb97f44acc",
+      "pack_id": "boosting_trajectories_v1",
+      "pack_version": "1",
+      "pin": "matched",
+      "protocol": "protocol-f35cebd6a8e54249",
+      "protocol_draft": "matched",
+      "validate_protocol": "matched"
+    }
+  ],
+  "meaning": "read-only re-execution of pinned pack hooks; equal bytes, not correct statistics",
+  "revision": 42,
+  "scientific_validity": "not_assessed",
+  "snapshot_hash": "2108ce1ae9a2b41220ee205cfa9ff0d781b2429df66edc019c919666712875c7",
+  "status": "matched"
+}

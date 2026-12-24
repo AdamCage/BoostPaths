@@ -1,0 +1,23 @@
+{
+  "frozen_utc": "2026-12-24T04:31:34.793466+00:00",
+  "protocol_sha256": "a2d7ce24c2f73cd5fd290174e386e87ae72591deb5a77d1acac488a4f8d6fd42",
+  "inputs": {
+    "experiments/011.json": "36f2dc7eaae987a3ab219fb5d657d24bfa7e19946db65831aa28b00e1aa15706",
+    "research/protocols/011.md": "65dc639e63863d22a0eaffed665784f531f29deebfb2811caec05d9aa96d657f",
+    "research/trajectory-method.md": "6a82dc8510f7947deba034ca2bf9707805097f99f901df01484e270fb2373720",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "env/regularization/pyproject.toml": "a73be719aff09b00960893893e080f515557a7cd888456c97f3a6726bc7551d1",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/cycle3.py": "f82c662a4d5d90f8be3c1caf11ee9864590ca31fe02df7fbf63b8535e96821df",
+    "src/boostpaths/cohorts.py": "c49960786d27b70af6fccc4281ecca7ae0470d21aa330a9eac755271b92e7080",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/intervention.py": "e7dedfd97b8bdb2d18ae2d54336689e2dca11aba1d4e8c6c9b81363a39d72799",
+    "src/boostpaths/trial_metrics.py": "1c2f708534e77aad304b564881bab5eeeeb368c900d9135ee221667ddc77ae69"
+  }
+}

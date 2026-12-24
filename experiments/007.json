@@ -1,0 +1,12 @@
+{
+  "id": "007",
+  "seed": 7215907,
+  "worlds": ["linear", "interaction", "credit"],
+  "train": {"linear": 600, "interaction": 600, "credit": 3000},
+  "n_high": 9,
+  "queries": 3000,
+  "replicates": 64,
+  "prefixes": [50, 100, 200],
+  "primary_prefix": 100,
+  "bootstrap": 3000
+}

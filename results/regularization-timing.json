@@ -1,0 +1,319 @@
+{
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1",
+  "versions": {
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "llvmlite": "0.49.0"
+  },
+  "protocol_sha256": "a2d7ce24c2f73cd5fd290174e386e87ae72591deb5a77d1acac488a4f8d6fd42",
+  "code": "a2e275b7ba08d127a1b4f49287fbf9aaabf3c7aa10ef79bfc7d282fb2ff0ec8c",
+  "experiment": "011",
+  "replicate": 0,
+  "n_high": 9,
+  "trial": 1,
+  "repeats": 15,
+  "warmups": 2,
+  "threads": 1,
+  "order": [
+    [
+      "direction",
+      "length",
+      "business",
+      "standard",
+      "curvature",
+      "adaptive",
+      "shrink"
+    ],
+    [
+      "shrink",
+      "length",
+      "business",
+      "direction",
+      "curvature",
+      "standard",
+      "adaptive"
+    ],
+    [
+      "business",
+      "length",
+      "adaptive",
+      "standard",
+      "curvature",
+      "shrink",
+      "direction"
+    ],
+    [
+      "adaptive",
+      "business",
+      "curvature",
+      "standard",
+      "direction",
+      "length",
+      "shrink"
+    ],
+    [
+      "curvature",
+      "direction",
+      "business",
+      "shrink",
+      "length",
+      "standard",
+      "adaptive"
+    ],
+    [
+      "direction",
+      "business",
+      "shrink",
+      "adaptive",
+      "length",
+      "standard",
+      "curvature"
+    ],
+    [
+      "standard",
+      "shrink",
+      "business",
+      "curvature",
+      "adaptive",
+      "direction",
+      "length"
+    ],
+    [
+      "adaptive",
+      "length",
+      "direction",
+      "standard",
+      "shrink",
+      "curvature",
+      "business"
+    ],
+    [
+      "adaptive",
+      "standard",
+      "direction",
+      "business",
+      "curvature",
+      "length",
+      "shrink"
+    ],
+    [
+      "shrink",
+      "standard",
+      "direction",
+      "curvature",
+      "business",
+      "length",
+      "adaptive"
+    ],
+    [
+      "adaptive",
+      "direction",
+      "curvature",
+      "shrink",
+      "standard",
+      "business",
+      "length"
+    ],
+    [
+      "length",
+      "shrink",
+      "business",
+      "adaptive",
+      "direction",
+      "curvature",
+      "standard"
+    ],
+    [
+      "adaptive",
+      "business",
+      "length",
+      "shrink",
+      "standard",
+      "curvature",
+      "direction"
+    ],
+    [
+      "adaptive",
+      "standard",
+      "business",
+      "curvature",
+      "shrink",
+      "direction",
+      "length"
+    ],
+    [
+      "adaptive",
+      "standard",
+      "direction",
+      "shrink",
+      "curvature",
+      "business",
+      "length"
+    ]
+  ],
+  "methods": {
+    "standard": {
+      "samples_ms": [
+        18.0296,
+        17.7996,
+        17.7884,
+        17.6036,
+        17.882,
+        17.1084,
+        17.3101,
+        17.294,
+        17.3049,
+        17.8676,
+        17.5785,
+        17.8385,
+        17.7783,
+        16.833,
+        18.3441
+      ],
+      "q1_ms": 17.307499999999997,
+      "median_ms": 17.7783,
+      "q3_ms": 17.85305,
+      "median_paired_ratio": 1.0
+    },
+    "length": {
+      "samples_ms": [
+        19.1037,
+        19.7445,
+        18.4888,
+        19.2515,
+        19.3916,
+        18.2591,
+        19.7054,
+        18.611,
+        19.8268,
+        18.5941,
+        18.5985,
+        18.6369,
+        19.0495,
+        19.3954,
+        19.1598
+      ],
+      "q1_ms": 18.604750000000003,
+      "median_ms": 19.1037,
+      "q3_ms": 19.3935,
+      "median_paired_ratio": 1.071502899602324
+    },
+    "direction": {
+      "samples_ms": [
+        17.2084,
+        17.6727,
+        17.7206,
+        17.548,
+        17.7199,
+        17.2437,
+        17.8778,
+        17.434,
+        17.6731,
+        17.7678,
+        17.3465,
+        17.5089,
+        17.1664,
+        18.0892,
+        18.0654
+      ],
+      "q1_ms": 17.39025,
+      "median_ms": 17.6727,
+      "q3_ms": 17.7442,
+      "median_paired_ratio": 0.9944144708858493
+    },
+    "curvature": {
+      "samples_ms": [
+        17.5296,
+        17.7767,
+        18.0393,
+        17.5473,
+        16.8959,
+        17.0915,
+        17.359,
+        17.1803,
+        17.8789,
+        17.0158,
+        16.9878,
+        17.7451,
+        18.5367,
+        17.9138,
+        17.4855
+      ],
+      "q1_ms": 17.1359,
+      "median_ms": 17.5296,
+      "q3_ms": 17.827800000000003,
+      "median_paired_ratio": 0.9968017905428435
+    },
+    "adaptive": {
+      "samples_ms": [
+        17.2706,
+        17.9403,
+        17.379,
+        17.5433,
+        17.8805,
+        17.1179,
+        17.2496,
+        17.4624,
+        17.2571,
+        17.1807,
+        17.2649,
+        17.0392,
+        17.4939,
+        17.9342,
+        18.2375
+      ],
+      "q1_ms": 17.25335,
+      "median_ms": 17.379,
+      "q3_ms": 17.7119,
+      "median_paired_ratio": 0.9965049306474256
+    },
+    "shrink": {
+      "samples_ms": [
+        18.0428,
+        18.198,
+        17.5218,
+        17.6106,
+        17.6712,
+        17.4859,
+        18.9364,
+        17.1016,
+        18.9091,
+        17.4833,
+        17.5948,
+        17.3993,
+        17.5069,
+        17.8356,
+        17.8814
+      ],
+      "q1_ms": 17.4964,
+      "median_ms": 17.6106,
+      "q3_ms": 17.9621,
+      "median_paired_ratio": 1.0003976459360586
+    },
+    "business": {
+      "samples_ms": [
+        19.7921,
+        17.7619,
+        17.5104,
+        17.7226,
+        17.97,
+        17.2407,
+        19.179,
+        17.4439,
+        18.3281,
+        17.5061,
+        17.7534,
+        17.2094,
+        18.0518,
+        18.4373,
+        17.8352
+      ],
+      "q1_ms": 17.50825,
+      "median_ms": 17.7619,
+      "q3_ms": 18.18995,
+      "median_paired_ratio": 1.0077330434172687
+    }
+  }
+}

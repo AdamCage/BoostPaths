@@ -1,0 +1,15 @@
+{
+  "id": "001",
+  "protocol": "research/protocols/001.md",
+  "worlds": ["linear", "interaction", "credit"],
+  "sizes": [300, 3000],
+  "replicates": 8,
+  "queries": 400,
+  "refits": 30,
+  "seed": 20261224,
+  "credit_high": 9,
+  "model": {"iterations": 100, "depth": 4, "learning_rate": 0.07, "border_count": 64, "loss_function": "Logloss"},
+  "regressor": {"n_estimators": 64, "min_samples_leaf": 8, "max_features": 1.0},
+  "bootstrap_resamples": 10000,
+  "min_gain": 0.05
+}

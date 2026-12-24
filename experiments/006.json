@@ -1,0 +1,13 @@
+{
+  "id": "006",
+  "protocol": "research/protocols/006.md",
+  "seed": 12062027,
+  "n_train": 3000,
+  "queries": 250,
+  "algorithms": ["catboost", "xgboost", "lightgbm"],
+  "replicates": 4,
+  "iterations": 100,
+  "refits": 60,
+  "n_high": [0, 9, 100],
+  "amounts": [25, 30, 35, 40, 45, 50]
+}

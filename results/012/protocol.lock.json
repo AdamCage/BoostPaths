@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-12-24T04:34:13.789473+00:00",
+  "parent_sha256": "f138f23954dd2d96a2bf266cb91a2a28ce84e790712abd6f3c78c6dbf1a87e9c",
+  "inputs": {
+    "experiments/012.json": "97cf0e634717aa88aeefe3a5f4b703343ac9754a09dadbcb1b789d36717ef22a",
+    "research/protocols/012.md": "27f02d0d92360b2811534445bcb2c1a759773ba7ac5dcfa613f9671f486d9958",
+    "src/boostpaths/length_check.py": "ecb4ff639e8dece4ae1b5223785a5679cce00508c5c89effe812d578c9bde876",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "results/010/protocol.lock.json": "028183a3b453ba9931d2f818caf13c1dc9ba76dba0f541e492c4633fa9472c7a",
+    "results/010/manifest.json": "bdbf24bd6f7d3145a3a0da611abca518d44d499c61764e938efea70d89766d05"
+  }
+}

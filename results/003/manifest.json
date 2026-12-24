@@ -1,0 +1,36 @@
+{
+  "id": "003",
+  "started_utc": "2026-12-24T03:34:40.108112+00:00",
+  "finished_utc": "2026-12-24T03:35:34.726561+00:00",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2"
+  },
+  "protocol_sha256": "8dfe0dd3634440a1226ea3cdd4256138dc40cac5b15504c59780fc412b65566f",
+  "protocol_lock_sha256": "11c4d291ee501fe98ec0a2b13ab13c6d0d43b432cf085766cf7a6f60c3c87247",
+  "scores_sha256": null,
+  "files": {
+    "public_replicates.csv": "5ea497c85b0724590891282f26f6f29402160f7855b35c5393aef2fcb8025f3e",
+    "public_rows.csv": "c4687f804020f65be84f43de34804e3752e229cecdbee018c9abf29c9c583565"
+  },
+  "outcome": {
+    "rows": 1520,
+    "replicates": 8,
+    "recall": {
+      "score": 0.1644736842105263,
+      "distance": 0.21710526315789475,
+      "leaves": 0.3026315789473684,
+      "bag": 0.29605263157894735,
+      "order": 0.25,
+      "shap": 0.17763157894736842,
+      "combined": 0.29605263157894735,
+      "full": 0.26973684210526316
+    },
+    "gain": 0.08552631578947367,
+    "wins": 6
+  }
+}

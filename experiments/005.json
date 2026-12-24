@@ -1,0 +1,14 @@
+{
+  "id": "005",
+  "protocol": "research/protocols/005.md",
+  "datasets": ["german", "banknote", "wine", "bank"],
+  "algorithms": ["catboost", "xgboost", "lightgbm"],
+  "sizes": [300, 700],
+  "replicates": 4,
+  "queries": 250,
+  "iterations": 100,
+  "refits": 60,
+  "seed": 12052027,
+  "regressor": {"n_estimators": 48, "min_samples_leaf": 15, "max_features": 0.8},
+  "min_gain": 0.04
+}

@@ -1,0 +1,13 @@
+{
+  "id": "003",
+  "protocol": "research/protocols/003.md",
+  "data": "data/public/SouthGermanCredit.asc",
+  "sha256": "5f363343f356ca38a0236baab849e472846399b2176ccc5bd686483dd8a7562f",
+  "seed": 20261226,
+  "n_train": 300,
+  "queries": 190,
+  "replicates": 8,
+  "refits": 30,
+  "model": {"iterations": 100, "depth": 4, "learning_rate": 0.07, "border_count": 64, "loss_function": "Logloss"},
+  "regressor": {"n_estimators": 64, "min_samples_leaf": 8, "max_features": 1.0}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "009",
+  "seed": 7215909,
+  "worlds": ["linear", "interaction", "credit"],
+  "train": {"linear": 600, "interaction": 600, "credit": 3000},
+  "n_high": 9,
+  "queries": 600,
+  "replicates": 24,
+  "iterations": 100,
+  "noise": 0.2,
+  "tolerance": 1e-12,
+  "detector": {"n_estimators": 64, "min_samples_leaf": 15, "max_features": 1.0},
+  "bootstrap": 5000
+}

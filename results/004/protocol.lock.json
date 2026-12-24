@@ -1,0 +1,25 @@
+{
+  "frozen_utc": "2026-12-24T03:36:30.721475+00:00",
+  "protocol_sha256": "ead05fffeb1802d113b03ec6fffb8bcb3fafea77b716f0f95a42fdcccc1ab903",
+  "inputs": {
+    "experiments/004.json": "b3157daa4b79f507d6001fd12b0f2c569d770332b29f815457c3ec28cb7bfc68",
+    "research/protocols/004.md": "ed3fa59e304bf3974f376a1cd31d45cf216e98ec9c67611d6085d74ea88de641",
+    "uv.lock": "853ab5bc869e40d53a8e831b95f0575ed2f3782889eb709f543224da13c2330d",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/reference.py": "869cfdad9e3289bcf6d1f499a90c5e7031d10c2ad9546c4057140117eb961dbc",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a",
+    "experiments/001.json": "d5c31eb0a36979a78411a2f0ef68a776802b3e85f39d02c15c01265acaffe207",
+    "results/001/manifest.json": "0d4ec2611f648f058bfe8a68704e5a168dec506b0b92fc00bd80321b5bc0dc0f",
+    "results/001/panels/credit-3000-0.npz": "563d5605080476c452418ec29f87a30bfc6b8731d9a6c493c2d53759ab081cba",
+    "results/001/panels/credit-3000-1.npz": "c44a9418ef7f8afecfa7057501e23093e9903eff86f04057e16920ae935dd494",
+    "results/001/panels/credit-3000-2.npz": "701f3504c2295b98869993f2a4a4f39a25521aa1258df545fed94b50331ace87",
+    "results/001/panels/credit-3000-3.npz": "4d639b7cfb34d7e3e498d493ec169f31c96e69018a1ca39ad1efb59dbd8c463d",
+    "results/001/panels/credit-3000-4.npz": "179e5616a76d78faa87157d14c3c6a503bbf5ad8960a92eef7d546dfca3e3aae",
+    "results/001/panels/credit-3000-5.npz": "588a4f7635f9164e5e8fb59fa9b7da8a2a4fb646d463fbf80615149a63065e6f",
+    "results/001/panels/credit-3000-6.npz": "9c2c2ba4332702270fe68861d9788d1e10dcc2538c6c7e5dad53bb26bd5b32cc",
+    "results/001/panels/credit-3000-7.npz": "e96ddda0f25664c6015730a77637c50ffb950ef36ec566c79a59b7cb370ac695"
+  }
+}

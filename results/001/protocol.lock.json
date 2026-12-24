@@ -1,0 +1,14 @@
+{
+  "frozen_utc": "2026-12-24T03:29:24.852814+00:00",
+  "protocol_sha256": "b578cd9aaaec5929795bfa12d927ea6486a6724a8f5cff78b3ca62f64c902be6",
+  "inputs": {
+    "experiments/001.json": "d5c31eb0a36979a78411a2f0ef68a776802b3e85f39d02c15c01265acaffe207",
+    "research/protocols/001.md": "77a3e8d8df31a439623d3ab99278572341e6d1e71e757b30a57d54de229e4715",
+    "uv.lock": "853ab5bc869e40d53a8e831b95f0575ed2f3782889eb709f543224da13c2330d",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a"
+  }
+}

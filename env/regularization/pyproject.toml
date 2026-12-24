@@ -1,0 +1,14 @@
+[project]
+name = "boostpaths-regularization"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "boostpaths",
+  "numba>=0.62,<0.68",
+  "xgboost==3.4.1",
+  "lightgbm==4.7.0",
+  "pytest==8.4.2",
+]
+
+[tool.uv.sources]
+boostpaths = {path = "../..", editable = true}

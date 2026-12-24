@@ -1,0 +1,31 @@
+# BoostPaths
+
+[Русская версия](README.md) · [Experiment index](README.md#карта-проекта) · [Training algorithm](research/trajectory-method.md) · [Prior work](research/trajectory-prior-art.md)
+
+BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
+
+## Findings from experiments 001–012
+
+- [Instability and interpretation](research/findings.md). Comparing two prediction paths explains which trees changed the score when an input changed. Predicting sensitivity to retraining is a separate task.
+- [Transfer across datasets and boosters](research/transfer-findings.md). When the target dataset and boosting library were both excluded from diagnostic training, adding leaf information raised top-decile recall from 32.08% to 37.54%. Adding tree order yielded 37.33%. The 96 groups reuse rows and datasets.
+- [Training interventions](research/regularization-findings.md). The adaptive penalty reduced curvature in every one of 16 simulated credit trials. Expected log loss improved in eight. In a separate label-noise study, penalizing excess path length improved expected log loss in 71 of 72 comparisons at 20% corruption. The average advantage disappeared after calibration on 300 separate clean labels.
+
+![Expected loss difference before and after calibration](results/012/calibration.png)
+
+The blue points show loss differences before calibration and green points after calibration. Negative values favor the excess-length penalty. Error bars summarize paired resampling within the three synthetic data generators.
+
+## Quick start
+
+From the repository root, use Python 3.13 and uv. The original numerical runs used Windows and CPython 3.13.1. Exact output bytes can depend on the platform and package versions.
+
+```sh
+uv sync --project env/regularization --frozen --python 3.13
+uv run --project env/regularization --frozen python -m pytest -q
+uv run --project env/regularization --frozen python -m boostpaths.cycle3 verify 011
+```
+
+The last command checks the recorded files and reconstructs the comparisons from saved predictions. See the [reproduction guide](README.md#регуляризация-траектории) for full refits. The [EpistemeOS audit](integration/regularization.md) runs separately and requires a pinned local checkout. It checks calculations on the same data. The work has not been independently peer reviewed.
+
+## Data
+
+We use [South German Credit](data/public/README.md) and [three further UCI datasets](data/public/transfer/README.md). Their source files are redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit-limit changes are entirely [simulated](research/worlds.md). The results cannot establish creditworthiness or a safe lending limit for any real applicant.

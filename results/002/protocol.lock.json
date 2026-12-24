@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-12-24T03:30:22.318116+00:00",
+  "protocol_sha256": "6aded941a2761b89926bcfbe49e33df50a9e3fe360beddc90278b4bf08c4db0e",
+  "inputs": {
+    "experiments/002.json": "db830c5d64a65d596387445044f4895cc03f8739af61c46b62b3b0d44d523b47",
+    "research/protocols/002.md": "17e95a5b4f60beea4a48ad69b872befc03b7daa4de29bcbf61ca02a0d54587ca",
+    "uv.lock": "853ab5bc869e40d53a8e831b95f0575ed2f3782889eb709f543224da13c2330d",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/credit.py": "78df19218b0142a8088cfe089de301848d009ca7c016560fada9f7b2e1ec22ae"
+  }
+}

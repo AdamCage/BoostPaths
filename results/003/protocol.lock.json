@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-12-24T03:34:40.011930+00:00",
+  "protocol_sha256": "8dfe0dd3634440a1226ea3cdd4256138dc40cac5b15504c59780fc412b65566f",
+  "inputs": {
+    "experiments/003.json": "a1c76f35b5ebcef6c05e63b9a0f653d133808119acfac2bd71063fbafc47d1e4",
+    "research/protocols/003.md": "4999ef5525894590466914f9c21fde27f97acf7020e95af2f6850d01f20884a5",
+    "uv.lock": "853ab5bc869e40d53a8e831b95f0575ed2f3782889eb709f543224da13c2330d",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a",
+    "data/public/SouthGermanCredit.asc": "5f363343f356ca38a0236baab849e472846399b2176ccc5bd686483dd8a7562f"
+  }
+}

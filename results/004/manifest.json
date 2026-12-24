@@ -1,0 +1,36 @@
+{
+  "id": "004",
+  "started_utc": "2026-12-24T03:36:30.818770+00:00",
+  "finished_utc": "2026-12-24T03:37:08.777176+00:00",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2"
+  },
+  "protocol_sha256": "ead05fffeb1802d113b03ec6fffb8bcb3fafea77b716f0f95a42fdcccc1ab903",
+  "protocol_lock_sha256": "d8b495f53ee77852336ea215f5c0ffdefa31598c094ccf33fe7cd1325b0739ac",
+  "scores_sha256": null,
+  "files": {
+    "sensitivity.csv": "94bf43722f9bbf4a032259f79457f783888b444c4283dfd112f5f24bb8a4f283",
+    "reference.npz": "1cb2d60b34077fc965af56d4af408034dc3b745f42b27eb20aa03e029e65d0a3"
+  },
+  "outcome": {
+    "overlap_15": 0.2875,
+    "overlap_30": 0.35,
+    "overlap_75": 0.43124999999999997,
+    "overlap_150": 0.6000000000000001,
+    "score": 0.30625,
+    "tail": 0.384375,
+    "bag": 0.459375,
+    "order": 0.415625,
+    "shuffle": 0.33125,
+    "leaves": 0.50625,
+    "combined": 0.553125,
+    "full": 0.54375,
+    "permuted": 0.525,
+    "old_reference": 0.465625
+  }
+}

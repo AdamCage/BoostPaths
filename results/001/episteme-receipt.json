@@ -1,0 +1,21 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-7ca2ff1a76354546",
+  "pack": "boosting_trajectories_v1",
+  "pack_sha256": "1c654aa02d1eb7d47c15c999aa26e48aa478bc0630a0d0b1a395a1fb97f44acc",
+  "verify": "matched",
+  "analysis": "8714c528ed4a634d5b03df3b3a7c27c5a16eeb19c3e815a86d86b8a853bc000d",
+  "details": {
+    "cohorts": 48,
+    "domain": "boosting_trajectories_v1",
+    "full_minus_combined": -0.0010416666666666673,
+    "full_minus_permuted": 0.002083333333333334,
+    "protocol_sha256": "b578cd9aaaec5929795bfa12d927ea6486a6724a8f5cff78b3ca62f64c902be6",
+    "rows": 19200,
+    "scores_sha256": "81c24ce0f49ac415a7ad1458b186df7e235f1c8c5dac5f44c028ab2bc7371cc0"
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

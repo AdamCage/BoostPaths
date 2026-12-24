@@ -1,0 +1,22 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-043c27ae297d4bff",
+  "pack": "transfer_audit_v1",
+  "pack_sha256": "0cf492296326738124344049cb5ecc84c34fa9e52ef1adc83df066767c3aaf92",
+  "verify": "matched",
+  "analysis": "6aecb0bc10560b77b604d7808a21ef8c37dd24a8d8f5b75e88e9ee41655639f3",
+  "details": {
+    "cohorts": 96,
+    "domain": "transfer_audit_v1",
+    "full_minus_permuted": -0.005,
+    "full_minus_support": -0.0020833333333333333,
+    "protocol_sha256": "5ea7d9883c3246eddbc08b4bb2a562981304a3de658d8ffe8b1df3dc78c9fb95",
+    "rows": 24000,
+    "scores_sha256": "ec9d25de001af4fb292329c84b14fdcc9fa1b7b2299a750f395d8fb30fd09953",
+    "support_minus_base": 0.05458333333333333
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

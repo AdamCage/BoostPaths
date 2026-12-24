@@ -1,0 +1,19 @@
+{
+  "id": "001",
+  "started_utc": "2026-12-24T03:29:24.941622+00:00",
+  "finished_utc": "2026-12-24T03:30:11.343414+00:00",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2"
+  },
+  "protocol_sha256": "b578cd9aaaec5929795bfa12d927ea6486a6724a8f5cff78b3ca62f64c902be6",
+  "protocol_lock_sha256": "2546f6eb471b34be40a7ad375eefe23657903c965a5fd2eb1993149504730164",
+  "scores_sha256": "81c24ce0f49ac415a7ad1458b186df7e235f1c8c5dac5f44c028ab2bc7371cc0",
+  "files": {
+    "scores.csv": "81c24ce0f49ac415a7ad1458b186df7e235f1c8c5dac5f44c028ab2bc7371cc0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "frozen_utc": "2026-12-24T03:50:36.293171+00:00",
+  "protocol_sha256": "5ea7d9883c3246eddbc08b4bb2a562981304a3de658d8ffe8b1df3dc78c9fb95",
+  "inputs": {
+    "experiments/005.json": "4042a2e38318fbed343808007ad32caf65815820cc039eca7c43c8d617ce60c3",
+    "research/protocols/005.md": "bf69afa807c3839cbf2cb74244f32ba027dc33433b5e3718e614cd1ae9bed133",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/transfer/pyproject.toml": "fb3411389e5a2bc3821d56672d6de590b9f2dd4e986aab112b917f70f8d9e772",
+    "env/transfer/uv.lock": "af894be76ed527ae7e435a8050856cec71870981828a56f3ce77f8373a84e382",
+    "experiments/003.json": "a1c76f35b5ebcef6c05e63b9a0f653d133808119acfac2bd71063fbafc47d1e4",
+    "data/public/SouthGermanCredit.asc": "5f363343f356ca38a0236baab849e472846399b2176ccc5bd686483dd8a7562f",
+    "data/public/transfer/bank.csv": "dc8d576e9bda0f41ee891251bd84bab9a39ce576cba715aac08adc2374a01fde",
+    "data/public/transfer/data_banknote_authentication.txt": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+    "data/public/transfer/winequality-red.csv": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/cycle2.py": "411f6b8f8a6311676b542bb5eaa1f2765436c63b5decf0ae3f8295faa0c882d2",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/cohorts.py": "c49960786d27b70af6fccc4281ecca7ae0470d21aa330a9eac755271b92e7080",
+    "src/boostpaths/transfer.py": "52002a5b7210268c0cb47489030369bbea14642e26d36d6b6c6953bcbf2377b6",
+    "src/boostpaths/transfer_metrics.py": "e89da2a9ccdecf9c33a62808abaacf2fc14dd046b76d5e1883584be43d0a0a65"
+  }
+}

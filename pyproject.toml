@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boostpaths"
+version = "0.1.0"
+description = "Local instability diagnostics from gradient boosting trajectories"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy==2.3.2",
+  "catboost==1.2.10",
+  "scipy==1.15.2",
+  "scikit-learn==1.8.0",
+  "matplotlib==3.10.8",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[project.scripts]
+boostpaths = "boostpaths.cli:main"

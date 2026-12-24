@@ -1,0 +1,841 @@
+{
+  "id": "005",
+  "started_utc": "2026-12-24T03:50:36.379838+00:00",
+  "finished_utc": "2026-12-24T03:51:16.468960+00:00",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2"
+  },
+  "protocol_sha256": "5ea7d9883c3246eddbc08b4bb2a562981304a3de658d8ffe8b1df3dc78c9fb95",
+  "protocol_lock_sha256": "464feb19c8f059a9bfbfb05aa2b4208273d1e3b87a62faa6a346248d109b0982",
+  "files": {
+    "metrics.csv": "6e3f6758176274d4e2db3e18a158ebf98a72a216ade176b91b67c15d8511ac46",
+    "panels/bank-catboost-300-0.npz": "cb5692c099b13493e646115c1dbc9453dceb0231fe494241f6615bdd4ba3e735",
+    "panels/bank-catboost-300-1.npz": "937ca063330e0cc5c5d33f3fd19a8e41ad0b3a3efb63a5b030fdd45d634f4958",
+    "panels/bank-catboost-300-2.npz": "4e64b09ecefada895893de2d54bf73737e4f230478b5367832fdcfb690d7b254",
+    "panels/bank-catboost-300-3.npz": "416676deb79cccc495b1bf5a325b897ecd384c5ac1c341ff0dcb360b9f661111",
+    "panels/bank-catboost-700-0.npz": "d1bcc26f60b6c2403ce4948420ff98bb029f6a14d1dc6199954d84baf697b48e",
+    "panels/bank-catboost-700-1.npz": "c50b305cbe13fbf625df533a00ba959f160c3feb5e59a7a4b4c2e48f89b06623",
+    "panels/bank-catboost-700-2.npz": "9ded8404897b3e77959e65f5385220f878450341c432b45985f764d6918ea654",
+    "panels/bank-catboost-700-3.npz": "ef4d03d8f51153cdae43b9362f398bde432e55cf8769e5ba58c9c59e607fee54",
+    "panels/bank-lightgbm-300-0.npz": "4525844ec8ce63dc7638dffcfb8e1b1e82e5194a126887fb3904b8ca92a8ead9",
+    "panels/bank-lightgbm-300-1.npz": "aa2864fcde84bf750d327742bd387a7e81b0c74c1e7d0df15907da4efebdfda8",
+    "panels/bank-lightgbm-300-2.npz": "70d488e0a7bff0dbc626a45bf4166c69dee0dbdbe5a4b4bd75ee1887e3ad5b0b",
+    "panels/bank-lightgbm-300-3.npz": "65211037954695c134dc0b3e19e050d2d88ec9a9503b63f7f3e9aa5203472e72",
+    "panels/bank-lightgbm-700-0.npz": "671dcf8ef749a89e9edc851a0cd2768f6cfbd74baaf0ac5c883c320da64ab297",
+    "panels/bank-lightgbm-700-1.npz": "859da1328bec91b5aa4b614f3f63079f34a6cee3495d61a82e8746a93762b297",
+    "panels/bank-lightgbm-700-2.npz": "0b4105b5b7936254a49260d7e52dc8e2e145008dc67e13c821cdbf715085fbaa",
+    "panels/bank-lightgbm-700-3.npz": "c0e81a95654017d4106a6e366840c919ea9ea3c47264044f6cc128e31e43d90d",
+    "panels/bank-xgboost-300-0.npz": "c931b6c84d710ae144c5d720d02b778a42610967030ee7e59a9da33d0334fd2d",
+    "panels/bank-xgboost-300-1.npz": "1b1fb92b4c2664633d1da54eb8cd1681ee2eeb65af9328c3bb2df269d2a134cf",
+    "panels/bank-xgboost-300-2.npz": "637bc597577b49d52ec26be122d84a00ae7bb243eadf0c6b0fa1a3fbbc012d30",
+    "panels/bank-xgboost-300-3.npz": "65567123f6fb70152d48fea71a29f83058c5ddd4d21aa1394cebc2e99563c87b",
+    "panels/bank-xgboost-700-0.npz": "9be82e2cb9deee8224f1e9d9cc3d616ed721083e39c5027bbe86dd94e659760b",
+    "panels/bank-xgboost-700-1.npz": "f349b71726ad9ce593cf48a8e23b20a6eeb3bae57a79884a286ee0296bc91066",
+    "panels/bank-xgboost-700-2.npz": "8f73079f4a4398e31737b1a34834539862b755fa85f5b8b74784f9c9a7d8faea",
+    "panels/bank-xgboost-700-3.npz": "fbf9d10a884263f9d2a28c3dccd7c617293aaa739a46221ce34192a2ceb5b4fe",
+    "panels/banknote-catboost-300-0.npz": "08aea030548a2289bb97682589e8788d5b1ee95167230dfd6af4c3d07fbc4f83",
+    "panels/banknote-catboost-300-1.npz": "b477cdbf5c1f246beaf70af54f8cde574e16abcbab027169e14314b957d01377",
+    "panels/banknote-catboost-300-2.npz": "0f47e9092b5c5c45e5032be0a6eb8a36c071af2f561de58b42ef7dfe9262f5b9",
+    "panels/banknote-catboost-300-3.npz": "079f4240921d3535a0cf20dcef932c9de6fac83a3e70a0e235a7bcade69af3b6",
+    "panels/banknote-catboost-700-0.npz": "571d217a2fd76130fb6479dbf75c6da9830660dd39ce2d350dbac82f6de94644",
+    "panels/banknote-catboost-700-1.npz": "296334a52b21620226ff074aedda19e6eeac8770858c6d21dff9800e334efd61",
+    "panels/banknote-catboost-700-2.npz": "f232b72df6a0364bbdf4f0d8788f9335eead8e18c90d336b252a2c48b873f1f0",
+    "panels/banknote-catboost-700-3.npz": "8582d43976c212e5ad7d52394447b92fbcd307540636cb20c16942243f62962e",
+    "panels/banknote-lightgbm-300-0.npz": "ae442ce1f2d9490cc423809f288209ea45ed6a79cf8bb36c91fe3ef8bc4aa0ad",
+    "panels/banknote-lightgbm-300-1.npz": "8a43bdb09b713567742af85df113aaf50551cf8428bf5e4adbe10d6ed2cd6e80",
+    "panels/banknote-lightgbm-300-2.npz": "cd38897016ce2225627c791f7f4c23d77fff8307caed2c50a604b1215fa1f776",
+    "panels/banknote-lightgbm-300-3.npz": "21b7edc5c58df37110a8eb57f65d54dfcb47411e20fb5fa0b56abaac966b9f63",
+    "panels/banknote-lightgbm-700-0.npz": "e6cff015ff8e06ee08f9e9fcedcf7a1f185a362a21d0db149d9ed952f9ccc168",
+    "panels/banknote-lightgbm-700-1.npz": "1d43cea73acd91a2aae9c2128b30ff45adce361753fc7a01324ba10b539cb572",
+    "panels/banknote-lightgbm-700-2.npz": "b072892e23c5b57a19413ebdd25064f7c7c76241bab202661b86711406bac042",
+    "panels/banknote-lightgbm-700-3.npz": "0c434be4ad359a3589c5b54e244b3c7e21a114614a665a7e2492bc65d9e976db",
+    "panels/banknote-xgboost-300-0.npz": "3580b4c0dcadd0a166d9c15219bb4d2f1cfbe8f8367fb94445fe043519566799",
+    "panels/banknote-xgboost-300-1.npz": "7a1cf9e1cf4ca793af0039ed32198a9b4c7fffa42f2dfa682ce02198533a06d1",
+    "panels/banknote-xgboost-300-2.npz": "36c6ff025e9bfa2ec044da528cc2960c5f4aa83df154e77ffd69f946a9f346a2",
+    "panels/banknote-xgboost-300-3.npz": "18528b3173e3627cc18db2513fc2030b0525083cbb62740411ac3aaecb670e04",
+    "panels/banknote-xgboost-700-0.npz": "4a73840154dd40d710766215bb576cb42beaeb39222ffb7eef72362222860230",
+    "panels/banknote-xgboost-700-1.npz": "f980cdc591cc11b203ac66d60976e8998f1061433eb382b757523ca74dc32d27",
+    "panels/banknote-xgboost-700-2.npz": "f735661a0876053334ec74195eaf3062a1057fa2c18d822b4c60c1eccf6289ca",
+    "panels/banknote-xgboost-700-3.npz": "fbd16a7df6e2cc241795254786fc0ca2e6b5030b9dcc93affecf7a9486eda214",
+    "panels/german-catboost-300-0.npz": "98bc57a98deb0654032f4fe97d28dfca7c342e62e620cd77ff8b717fa87d95b7",
+    "panels/german-catboost-300-1.npz": "419486286a74df303afbcc9e04b76d98489fcf596117b1d9366240b1536eee4e",
+    "panels/german-catboost-300-2.npz": "6f6f780a0b237a4a996c30f566bb0f23b000317b7dbf3fcf0a0110f9000a7e25",
+    "panels/german-catboost-300-3.npz": "43b6738eb7f6d85772d1b04e42c77fda7a27f0e2109f10441f4411af645db342",
+    "panels/german-catboost-700-0.npz": "880140be3ab20733d9e758960489c389b5a6ab0e9582bcfaf416cafcaef2d608",
+    "panels/german-catboost-700-1.npz": "02ec2db2479d717c72374893ef895c619d8131cb32295e85807ec9f07350e0e5",
+    "panels/german-catboost-700-2.npz": "bb443bb3f304ebcae06aa19fe2949d25eb0bc54dee83c5f70cc241befb0914f0",
+    "panels/german-catboost-700-3.npz": "c8c8055f7710196057ff3264f8504d0c8ca08a82468ed06026306d8e92b98065",
+    "panels/german-lightgbm-300-0.npz": "e44010644b6205b6122af2175d22b5acbe98d665795a914414f5a56c258e67a0",
+    "panels/german-lightgbm-300-1.npz": "b40f0c2551b835dabc7be4762d372c5a9252939c673b9bd0d95575f161de5270",
+    "panels/german-lightgbm-300-2.npz": "75dd8d2fcaddfbdbf4eee60134bb44b7ad600079f8f5babd1a006a24fd7c8f25",
+    "panels/german-lightgbm-300-3.npz": "dc5633ee84ed829a0f7aee94ee37505c413170f6b1bb9d8592433e707c7275c4",
+    "panels/german-lightgbm-700-0.npz": "6a472c359b1e2013b9c08ebba2a207dc067e9ea1235c45257923e1e96687a30c",
+    "panels/german-lightgbm-700-1.npz": "df837b4612488759d8816b6aab1ffea0295e9678950666345ab98a9f46cc0945",
+    "panels/german-lightgbm-700-2.npz": "a39113da3f4cb55f5b711ba5d701f72b3bc34a192d0562b6bac03b3be460b0d4",
+    "panels/german-lightgbm-700-3.npz": "54a5c3d189a325ec4ad134bc68f8ed71d46e8f57e8bc0cc2bf46483368a706d0",
+    "panels/german-xgboost-300-0.npz": "ffaad5be26c782cc7e656b66f3c92500b14b084ebfc5f25c1f0697f037ec7914",
+    "panels/german-xgboost-300-1.npz": "8fff75393cb652976c8ad45f46548b5b542e8531c566c806ee9438628fb47b8a",
+    "panels/german-xgboost-300-2.npz": "644fad5537d56351487b72c89b868a48ad76eb046b5b0995afbcb14ab22e67c0",
+    "panels/german-xgboost-300-3.npz": "b35fef404b9cc889e10679b30ec54ebdd37cf751c7ffc9e4e99358f3992ad5d5",
+    "panels/german-xgboost-700-0.npz": "0c638b461e9f6fc6ca892ce1638ff143d89cac4198bb2e59158490f3d1bd2a5a",
+    "panels/german-xgboost-700-1.npz": "b1bd74d8c1d40d42dd2006fce513be5606c642503f1122a5f643c80941cf714e",
+    "panels/german-xgboost-700-2.npz": "b1ceb5e2b99ff724814657e29aab4c8b6c4319690a0336fd3b1ca2e211705c60",
+    "panels/german-xgboost-700-3.npz": "84cc07b3fbdb118833aa626c9b94841989fba6a761b231546a7690b3f71d2e80",
+    "panels/wine-catboost-300-0.npz": "2175740fc7cdabc2a9cd30848181bc927a400c916c9dfaaa19b606cdea349507",
+    "panels/wine-catboost-300-1.npz": "6953ff627e7f4f25faa7492a3f2d150a9125faf518e611c684d9db46aebe8611",
+    "panels/wine-catboost-300-2.npz": "6cf6a5bf0d50f76b058f07ac04ab70a020557dc195bb977d2ddea9fd86076fdb",
+    "panels/wine-catboost-300-3.npz": "2fdd73ba0aedc8384f7ffb47071788e451ab592dd48e815ca13e3c31594cf605",
+    "panels/wine-catboost-700-0.npz": "6ab9886293e4035714168b94dde42d4c1621a5c2a7ed6ac2a101cb32bcd98543",
+    "panels/wine-catboost-700-1.npz": "37a27ead5c7ee850317e7942793249c2c59d9be5ded366f19b6991baa61fb655",
+    "panels/wine-catboost-700-2.npz": "fa41b88abe7fd3b01e672e87f364a8207e8448d9ee28bfd416ed6171943c03a8",
+    "panels/wine-catboost-700-3.npz": "608b1ddf72839b4510223101d0d3f8ca870143d1d1979f6604f3ff345cfdeb1e",
+    "panels/wine-lightgbm-300-0.npz": "5ecb2be26e7a111bc050d67afed014f6204ac16a0ebed2cd7ab7c820bcb4406a",
+    "panels/wine-lightgbm-300-1.npz": "230e984eedeb94e00594374ab2ddfb12355ff85dc60b0fbc7affa41923cfff30",
+    "panels/wine-lightgbm-300-2.npz": "050cf5048b18cdc9f9db5a0b8274d1c42abff3fc22d1e458d45dd8a03e63006d",
+    "panels/wine-lightgbm-300-3.npz": "2d6bc5b23c5f0867440c457350eea582c5ecbe58c19a98a201d300a79fe3783c",
+    "panels/wine-lightgbm-700-0.npz": "9fe4911a7005b19f0ce62c566c3ccaecc527354f64248b52c168d50924a87228",
+    "panels/wine-lightgbm-700-1.npz": "8bb8f55850d940b21a44d71ce10c5303066dec7fef900e4bbfe71b5857863661",
+    "panels/wine-lightgbm-700-2.npz": "e95cb1a6a53a81cd55d953507af8e93c459e3277250e41491778c6aade6d757f",
+    "panels/wine-lightgbm-700-3.npz": "2ecbf4bdd1aec990b92a34e92490359c265d2913960855d3f7b9ea7667771827",
+    "panels/wine-xgboost-300-0.npz": "c3373a6b6913ad549e4cf21f0990c8dc508719b18c1da8d26d2cf0da6a07c588",
+    "panels/wine-xgboost-300-1.npz": "95328e5c8e1e5a25bda2a6bb3607cc15ae4e3cf3b3e221e42988ad74872b9fcf",
+    "panels/wine-xgboost-300-2.npz": "c66e3b6e48cd80e6cb310cc1c24607b2feaac8103b0047664c921e3e48037788",
+    "panels/wine-xgboost-300-3.npz": "14a7763321f8d181f9538aeae1b1e43e7ae2958b77fb9cf7690a151e290e9b40",
+    "panels/wine-xgboost-700-0.npz": "1050d9507b1533d987f69f3835fa9530e83b19ee46035c3e00cb2146feab6105",
+    "panels/wine-xgboost-700-1.npz": "97c631d1af47197400b40170a468ed2c979428ea51a6abc3463276879dd39dd8",
+    "panels/wine-xgboost-700-2.npz": "0f30b3c3a352799382ed598628ec234f4c150ba49088961c05fd9690c16ad23e",
+    "panels/wine-xgboost-700-3.npz": "46b29be46f456778a876f2acddf219a2002fae5866bcb03fea487603a474f11a",
+    "scores.csv": "ec9d25de001af4fb292329c84b14fdcc9fa1b7b2299a750f395d8fb30fd09953"
+  },
+  "scores_sha256": "ec9d25de001af4fb292329c84b14fdcc9fa1b7b2299a750f395d8fb30fd09953",
+  "outcome": {
+    "groups": 96,
+    "recall": {
+      "score": 0.21708333333333338,
+      "distance": 0.2816666666666667,
+      "shap": 0.26875,
+      "bag": 0.35166666666666674,
+      "order": 0.27416666666666667,
+      "leaves": 0.3425,
+      "base": 0.32083333333333336,
+      "support": 0.37541666666666673,
+      "full": 0.37333333333333335,
+      "permuted": 0.37833333333333335
+    },
+    "spearman": {
+      "score": 0.5996577408776248,
+      "distance": 0.6140225778207234,
+      "shap": 0.5753733050389664,
+      "bag": 0.6518328428065162,
+      "order": 0.6174772013599827,
+      "leaves": 0.674414329102491,
+      "base": 0.6542745823989247,
+      "support": 0.7083803878930056,
+      "full": 0.7083987426245306,
+      "permuted": 0.7073652484031875
+    },
+    "differences": {
+      "support_minus_base": {
+        "mean": 0.05458333333333333,
+        "net_hits": 131,
+        "positive": 58,
+        "equal": 20,
+        "negative": 18
+      },
+      "full_minus_support": {
+        "mean": -0.0020833333333333333,
+        "net_hits": -5,
+        "positive": 30,
+        "equal": 30,
+        "negative": 36
+      },
+      "full_minus_permuted": {
+        "mean": -0.005,
+        "net_hits": -12,
+        "positive": 26,
+        "equal": 36,
+        "negative": 34
+      }
+    },
+    "half_overlap": 0.49541666666666667,
+    "by_dataset": {
+      "bank": {
+        "groups": 24,
+        "recall": {
+          "score": 0.2066666666666667,
+          "distance": 0.3499999999999999,
+          "shap": 0.48833333333333334,
+          "bag": 0.35000000000000003,
+          "order": 0.27499999999999997,
+          "leaves": 0.47666666666666674,
+          "base": 0.3833333333333333,
+          "support": 0.4566666666666666,
+          "full": 0.45166666666666666,
+          "permuted": 0.465
+        },
+        "spearman": {
+          "score": 0.5872975150795251,
+          "distance": 0.6207694184390365,
+          "shap": 0.6575034120251866,
+          "bag": 0.6461696461594967,
+          "order": 0.6233676530124124,
+          "leaves": 0.6928670639632729,
+          "base": 0.6770200054092322,
+          "support": 0.7230294564713035,
+          "full": 0.7231098465873087,
+          "permuted": 0.72148498375974
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.07333333333333333,
+            "net_hits": 44,
+            "positive": 16,
+            "equal": 4,
+            "negative": 4
+          },
+          "full_minus_support": {
+            "mean": -0.005,
+            "net_hits": -3,
+            "positive": 8,
+            "equal": 6,
+            "negative": 10
+          },
+          "full_minus_permuted": {
+            "mean": -0.013333333333333334,
+            "net_hits": -8,
+            "positive": 6,
+            "equal": 7,
+            "negative": 11
+          }
+        },
+        "half_overlap": 0.5533333333333333
+      },
+      "banknote": {
+        "groups": 24,
+        "recall": {
+          "score": 0.2966666666666667,
+          "distance": 0.38833333333333336,
+          "shap": 0.19166666666666668,
+          "bag": 0.5466666666666667,
+          "order": 0.455,
+          "leaves": 0.34333333333333343,
+          "base": 0.315,
+          "support": 0.37333333333333335,
+          "full": 0.39166666666666666,
+          "permuted": 0.4033333333333333
+        },
+        "spearman": {
+          "score": 0.7361421006155794,
+          "distance": 0.740050094563359,
+          "shap": 0.558565858404859,
+          "bag": 0.7848416688727161,
+          "order": 0.7443113864188198,
+          "leaves": 0.780353355168326,
+          "base": 0.7267673748029492,
+          "support": 0.8186685432128818,
+          "full": 0.8241831540709482,
+          "permuted": 0.8196388398277362
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.058333333333333334,
+            "net_hits": 35,
+            "positive": 15,
+            "equal": 4,
+            "negative": 5
+          },
+          "full_minus_support": {
+            "mean": 0.018333333333333333,
+            "net_hits": 11,
+            "positive": 12,
+            "equal": 5,
+            "negative": 7
+          },
+          "full_minus_permuted": {
+            "mean": -0.011666666666666667,
+            "net_hits": -7,
+            "positive": 6,
+            "equal": 7,
+            "negative": 11
+          }
+        },
+        "half_overlap": 0.7233333333333335
+      },
+      "german": {
+        "groups": 24,
+        "recall": {
+          "score": 0.14333333333333334,
+          "distance": 0.17166666666666666,
+          "shap": 0.18666666666666668,
+          "bag": 0.20666666666666667,
+          "order": 0.15166666666666667,
+          "leaves": 0.2416666666666667,
+          "base": 0.26333333333333336,
+          "support": 0.3033333333333334,
+          "full": 0.2866666666666667,
+          "permuted": 0.2933333333333334
+        },
+        "spearman": {
+          "score": 0.47331517516976085,
+          "distance": 0.4874444663281658,
+          "shap": 0.48576976163672336,
+          "bag": 0.5264539936261035,
+          "order": 0.49291360242434656,
+          "leaves": 0.5713307603774751,
+          "base": 0.5534664130743229,
+          "support": 0.6066329918924492,
+          "full": 0.601947348981699,
+          "permuted": 0.6060503906129466
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.04,
+            "net_hits": 24,
+            "positive": 12,
+            "equal": 8,
+            "negative": 4
+          },
+          "full_minus_support": {
+            "mean": -0.016666666666666666,
+            "net_hits": -10,
+            "positive": 6,
+            "equal": 8,
+            "negative": 10
+          },
+          "full_minus_permuted": {
+            "mean": -0.006666666666666667,
+            "net_hits": -4,
+            "positive": 7,
+            "equal": 9,
+            "negative": 8
+          }
+        },
+        "half_overlap": 0.2783333333333334
+      },
+      "wine": {
+        "groups": 24,
+        "recall": {
+          "score": 0.22166666666666668,
+          "distance": 0.21666666666666667,
+          "shap": 0.20833333333333334,
+          "bag": 0.30333333333333334,
+          "order": 0.215,
+          "leaves": 0.30833333333333335,
+          "base": 0.3216666666666667,
+          "support": 0.36833333333333335,
+          "full": 0.3633333333333333,
+          "permuted": 0.3516666666666666
+        },
+        "spearman": {
+          "score": 0.6018761726456339,
+          "distance": 0.6078263319523322,
+          "shap": 0.599654188089097,
+          "bag": 0.6498660625677485,
+          "order": 0.6093161635843524,
+          "leaves": 0.6531061369008896,
+          "base": 0.6598445363091948,
+          "support": 0.6851905599953879,
+          "full": 0.6843546208581666,
+          "permuted": 0.6822867794123274
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.04666666666666667,
+            "net_hits": 28,
+            "positive": 15,
+            "equal": 4,
+            "negative": 5
+          },
+          "full_minus_support": {
+            "mean": -0.005,
+            "net_hits": -3,
+            "positive": 4,
+            "equal": 11,
+            "negative": 9
+          },
+          "full_minus_permuted": {
+            "mean": 0.011666666666666667,
+            "net_hits": 7,
+            "positive": 7,
+            "equal": 13,
+            "negative": 4
+          }
+        },
+        "half_overlap": 0.4266666666666667
+      }
+    },
+    "by_algorithm": {
+      "catboost": {
+        "groups": 32,
+        "recall": {
+          "score": 0.20500000000000002,
+          "distance": 0.28125,
+          "shap": 0.2625,
+          "bag": 0.38,
+          "order": 0.24125000000000005,
+          "leaves": 0.35375,
+          "base": 0.3325,
+          "support": 0.37625000000000003,
+          "full": 0.385,
+          "permuted": 0.395
+        },
+        "spearman": {
+          "score": 0.4819167189183675,
+          "distance": 0.5078712843697347,
+          "shap": 0.48000210262128407,
+          "bag": 0.5781651485870629,
+          "order": 0.5236145304921314,
+          "leaves": 0.5958528021059086,
+          "base": 0.5766512951616161,
+          "support": 0.6443518949328819,
+          "full": 0.6420765277192559,
+          "permuted": 0.6407570441042226
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.04375,
+            "net_hits": 35,
+            "positive": 18,
+            "equal": 8,
+            "negative": 6
+          },
+          "full_minus_support": {
+            "mean": 0.00875,
+            "net_hits": 7,
+            "positive": 13,
+            "equal": 11,
+            "negative": 8
+          },
+          "full_minus_permuted": {
+            "mean": -0.01,
+            "net_hits": -8,
+            "positive": 9,
+            "equal": 12,
+            "negative": 11
+          }
+        },
+        "half_overlap": 0.51
+      },
+      "lightgbm": {
+        "groups": 32,
+        "recall": {
+          "score": 0.225,
+          "distance": 0.2875,
+          "shap": 0.2775,
+          "bag": 0.345,
+          "order": 0.28875,
+          "leaves": 0.34625,
+          "base": 0.31500000000000006,
+          "support": 0.37750000000000006,
+          "full": 0.36375,
+          "permuted": 0.3675
+        },
+        "spearman": {
+          "score": 0.6600871536123277,
+          "distance": 0.6694686948316252,
+          "shap": 0.6293930666630431,
+          "bag": 0.6906832194809054,
+          "order": 0.6688524682010684,
+          "leaves": 0.7150817110332603,
+          "base": 0.6942024849127646,
+          "support": 0.7399777220610864,
+          "full": 0.7409859369557792,
+          "permuted": 0.7396107030652646
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.0625,
+            "net_hits": 50,
+            "positive": 19,
+            "equal": 6,
+            "negative": 7
+          },
+          "full_minus_support": {
+            "mean": -0.01375,
+            "net_hits": -11,
+            "positive": 8,
+            "equal": 9,
+            "negative": 15
+          },
+          "full_minus_permuted": {
+            "mean": -0.00375,
+            "net_hits": -3,
+            "positive": 9,
+            "equal": 12,
+            "negative": 11
+          }
+        },
+        "half_overlap": 0.4875
+      },
+      "xgboost": {
+        "groups": 32,
+        "recall": {
+          "score": 0.22125,
+          "distance": 0.27625,
+          "shap": 0.26625,
+          "bag": 0.33,
+          "order": 0.2925,
+          "leaves": 0.3275,
+          "base": 0.315,
+          "support": 0.3725,
+          "full": 0.37125,
+          "permuted": 0.37250000000000005
+        },
+        "spearman": {
+          "score": 0.6569693501021792,
+          "distance": 0.6647277542608101,
+          "shap": 0.6167247458325722,
+          "bag": 0.6866501603515802,
+          "order": 0.6599646053867485,
+          "leaves": 0.7123084741683037,
+          "base": 0.6919699671223938,
+          "support": 0.7408115466850484,
+          "full": 0.742133763198557,
+          "permuted": 0.7417279980400755
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.0575,
+            "net_hits": 46,
+            "positive": 21,
+            "equal": 6,
+            "negative": 5
+          },
+          "full_minus_support": {
+            "mean": -0.00125,
+            "net_hits": -1,
+            "positive": 9,
+            "equal": 10,
+            "negative": 13
+          },
+          "full_minus_permuted": {
+            "mean": -0.00125,
+            "net_hits": -1,
+            "positive": 8,
+            "equal": 12,
+            "negative": 12
+          }
+        },
+        "half_overlap": 0.48875
+      }
+    },
+    "by_n_train": {
+      "300": {
+        "groups": 48,
+        "recall": {
+          "score": 0.2733333333333334,
+          "distance": 0.2625,
+          "shap": 0.29333333333333333,
+          "bag": 0.3316666666666667,
+          "order": 0.2966666666666667,
+          "leaves": 0.31166666666666665,
+          "base": 0.31,
+          "support": 0.3308333333333333,
+          "full": 0.34,
+          "permuted": 0.3408333333333333
+        },
+        "spearman": {
+          "score": 0.6731949098247805,
+          "distance": 0.6767888790648887,
+          "shap": 0.658876724902568,
+          "bag": 0.702890893909883,
+          "order": 0.6902744056942066,
+          "leaves": 0.7021767399281255,
+          "base": 0.6989004054781517,
+          "support": 0.7270840998598352,
+          "full": 0.7283505205557095,
+          "permuted": 0.7257079015296588
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.020833333333333332,
+            "net_hits": 25,
+            "positive": 23,
+            "equal": 12,
+            "negative": 13
+          },
+          "full_minus_support": {
+            "mean": 0.009166666666666667,
+            "net_hits": 11,
+            "positive": 19,
+            "equal": 15,
+            "negative": 14
+          },
+          "full_minus_permuted": {
+            "mean": -0.0008333333333333334,
+            "net_hits": -1,
+            "positive": 15,
+            "equal": 14,
+            "negative": 19
+          }
+        },
+        "half_overlap": 0.48583333333333334
+      },
+      "700": {
+        "groups": 48,
+        "recall": {
+          "score": 0.16083333333333333,
+          "distance": 0.30083333333333334,
+          "shap": 0.24416666666666664,
+          "bag": 0.37166666666666676,
+          "order": 0.25166666666666665,
+          "leaves": 0.37333333333333335,
+          "base": 0.3316666666666667,
+          "support": 0.4200000000000001,
+          "full": 0.40666666666666673,
+          "permuted": 0.41583333333333333
+        },
+        "spearman": {
+          "score": 0.5261205719304692,
+          "distance": 0.551256276576558,
+          "shap": 0.4918698851753649,
+          "bag": 0.6007747917031494,
+          "order": 0.5446799970257589,
+          "leaves": 0.6466519182768564,
+          "base": 0.6096487593196979,
+          "support": 0.6896766759261759,
+          "full": 0.6884469646933519,
+          "permuted": 0.6890225952767164
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.08833333333333333,
+            "net_hits": 106,
+            "positive": 35,
+            "equal": 8,
+            "negative": 5
+          },
+          "full_minus_support": {
+            "mean": -0.013333333333333334,
+            "net_hits": -16,
+            "positive": 11,
+            "equal": 15,
+            "negative": 22
+          },
+          "full_minus_permuted": {
+            "mean": -0.009166666666666667,
+            "net_hits": -11,
+            "positive": 11,
+            "equal": 22,
+            "negative": 15
+          }
+        },
+        "half_overlap": 0.505
+      }
+    },
+    "excluding": {
+      "german": {
+        "groups": 72,
+        "recall": {
+          "score": 0.2416666666666667,
+          "distance": 0.3183333333333333,
+          "shap": 0.2961111111111111,
+          "bag": 0.39999999999999997,
+          "order": 0.315,
+          "leaves": 0.37611111111111106,
+          "base": 0.34,
+          "support": 0.3994444444444445,
+          "full": 0.40222222222222226,
+          "permuted": 0.4066666666666667
+        },
+        "spearman": {
+          "score": 0.6417719294469129,
+          "distance": 0.6562152816515759,
+          "shap": 0.6052411528397141,
+          "bag": 0.6936257925333205,
+          "order": 0.6589984010051949,
+          "leaves": 0.7087755186774961,
+          "base": 0.6878773055071253,
+          "support": 0.7422961865598577,
+          "full": 0.7438825405054745,
+          "permuted": 0.7411368676666013
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.059444444444444446,
+            "net_hits": 107,
+            "positive": 46,
+            "equal": 12,
+            "negative": 14
+          },
+          "full_minus_support": {
+            "mean": 0.002777777777777778,
+            "net_hits": 5,
+            "positive": 24,
+            "equal": 22,
+            "negative": 26
+          },
+          "full_minus_permuted": {
+            "mean": -0.0044444444444444444,
+            "net_hits": -8,
+            "positive": 19,
+            "equal": 27,
+            "negative": 26
+          }
+        },
+        "half_overlap": 0.5677777777777777
+      },
+      "banknote": {
+        "groups": 72,
+        "recall": {
+          "score": 0.19055555555555556,
+          "distance": 0.24611111111111109,
+          "shap": 0.2944444444444445,
+          "bag": 0.2866666666666667,
+          "order": 0.2138888888888889,
+          "leaves": 0.3422222222222222,
+          "base": 0.32277777777777783,
+          "support": 0.37611111111111106,
+          "full": 0.36722222222222217,
+          "permuted": 0.37
+        },
+        "spearman": {
+          "score": 0.5541629542983065,
+          "distance": 0.5720134055731781,
+          "shap": 0.5809757872503356,
+          "bag": 0.6074965674511161,
+          "order": 0.5751991396737037,
+          "leaves": 0.6391013204138791,
+          "base": 0.63011031826425,
+          "support": 0.6716176694530469,
+          "full": 0.6698039388090582,
+          "permuted": 0.6699407179283381
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.05333333333333334,
+            "net_hits": 96,
+            "positive": 43,
+            "equal": 16,
+            "negative": 13
+          },
+          "full_minus_support": {
+            "mean": -0.008888888888888889,
+            "net_hits": -16,
+            "positive": 18,
+            "equal": 25,
+            "negative": 29
+          },
+          "full_minus_permuted": {
+            "mean": -0.002777777777777778,
+            "net_hits": -5,
+            "positive": 20,
+            "equal": 29,
+            "negative": 23
+          }
+        },
+        "half_overlap": 0.41944444444444445
+      },
+      "wine": {
+        "groups": 72,
+        "recall": {
+          "score": 0.21555555555555558,
+          "distance": 0.30333333333333334,
+          "shap": 0.2888888888888889,
+          "bag": 0.36777777777777776,
+          "order": 0.2938888888888889,
+          "leaves": 0.3538888888888889,
+          "base": 0.32055555555555554,
+          "support": 0.3777777777777778,
+          "full": 0.3766666666666667,
+          "permuted": 0.3872222222222222
+        },
+        "spearman": {
+          "score": 0.5989182636216217,
+          "distance": 0.6160879931101871,
+          "shap": 0.5672796773555895,
+          "bag": 0.6524884362194387,
+          "order": 0.6201975472851928,
+          "leaves": 0.681517059836358,
+          "base": 0.6524179310955014,
+          "support": 0.7161103305255448,
+          "full": 0.7164134498799853,
+          "permuted": 0.7157247380668077
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.05722222222222222,
+            "net_hits": 103,
+            "positive": 43,
+            "equal": 16,
+            "negative": 13
+          },
+          "full_minus_support": {
+            "mean": -0.0011111111111111111,
+            "net_hits": -2,
+            "positive": 26,
+            "equal": 19,
+            "negative": 27
+          },
+          "full_minus_permuted": {
+            "mean": -0.010555555555555556,
+            "net_hits": -19,
+            "positive": 19,
+            "equal": 23,
+            "negative": 30
+          }
+        },
+        "half_overlap": 0.5183333333333333
+      },
+      "bank": {
+        "groups": 72,
+        "recall": {
+          "score": 0.2205555555555556,
+          "distance": 0.2588888888888889,
+          "shap": 0.19555555555555557,
+          "bag": 0.3522222222222222,
+          "order": 0.2738888888888889,
+          "leaves": 0.29777777777777775,
+          "base": 0.3,
+          "support": 0.34833333333333333,
+          "full": 0.3472222222222222,
+          "permuted": 0.34944444444444445
+        },
+        "spearman": {
+          "score": 0.603777816143658,
+          "distance": 0.6117736309479523,
+          "shap": 0.5479966027102264,
+          "bag": 0.6537205750221894,
+          "order": 0.6155137174758395,
+          "leaves": 0.6682634174822302,
+          "base": 0.6466927747288223,
+          "support": 0.703497365033573,
+          "full": 0.7034950413036047,
+          "permuted": 0.7026586699510033
+        },
+        "differences": {
+          "support_minus_base": {
+            "mean": 0.04833333333333333,
+            "net_hits": 87,
+            "positive": 42,
+            "equal": 16,
+            "negative": 14
+          },
+          "full_minus_support": {
+            "mean": -0.0011111111111111111,
+            "net_hits": -2,
+            "positive": 22,
+            "equal": 24,
+            "negative": 26
+          },
+          "full_minus_permuted": {
+            "mean": -0.0022222222222222222,
+            "net_hits": -4,
+            "positive": 20,
+            "equal": 29,
+            "negative": 23
+          }
+        },
+        "half_overlap": 0.47611111111111115
+      }
+    },
+    "decision": "advance"
+  }
+}

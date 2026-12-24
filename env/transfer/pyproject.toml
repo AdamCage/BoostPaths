@@ -1,0 +1,13 @@
+[project]
+name = "boostpaths-transfer"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "boostpaths",
+    "lightgbm==4.7.0",
+    "xgboost==3.4.1",
+    "pytest==8.4.2",
+]
+
+[tool.uv.sources]
+boostpaths = {path = "../..", editable = true}

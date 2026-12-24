@@ -1,0 +1,90 @@
+{
+  "scope": "Local same-code replay with original seeds, excluding manifests, timing and derived figures. Experiment 004 reuses the frozen 001 panels.",
+  "all_listed_files_identical": true,
+  "experiments": {
+    "001": {
+      "protocol_sha256": "b578cd9aaaec5929795bfa12d927ea6486a6724a8f5cff78b3ca62f64c902be6",
+      "original_finished_utc": "2026-12-24T03:30:11.343414+00:00",
+      "replay_finished_utc": "2026-12-24T03:38:28.563230+00:00",
+      "files": {
+        "scores.csv": "81c24ce0f49ac415a7ad1458b186df7e235f1c8c5dac5f44c028ab2bc7371cc0",
+        "panels/credit-300-0.npz": "515875602bbf0e30322ced09692103575e51fffd91bd14e5dff6156e36ddf758",
+        "panels/credit-300-1.npz": "eaa19464364e7b7fdb11e5df5f5d7fac4d159885f1d446e124d73b4f6b86a536",
+        "panels/credit-300-2.npz": "17096df9cd66d935db87695e717d75306d4bad10dc26f1c79045a938dc2279ff",
+        "panels/credit-300-3.npz": "ca36841af60cd8bbc9255d137656eec315f033d5903733ec5dab763e475be12b",
+        "panels/credit-300-4.npz": "b505f8be2ef1205f2b6644773fa8e3e5062679443e8514089060193c86a12338",
+        "panels/credit-300-5.npz": "71ee452ad8a17a17cf282f697c69da5a81eedb80a42e35f98d10667a1ae38d40",
+        "panels/credit-300-6.npz": "f873115d6679194fa9efbe2d77a4dd3bcba272a95f8aa4adcc6d83cb5cb394b6",
+        "panels/credit-300-7.npz": "3cebc62c2437603ef5630637c2c58c15a1d8aec6ea84c61634410a2103c4675c",
+        "panels/credit-3000-0.npz": "563d5605080476c452418ec29f87a30bfc6b8731d9a6c493c2d53759ab081cba",
+        "panels/credit-3000-1.npz": "c44a9418ef7f8afecfa7057501e23093e9903eff86f04057e16920ae935dd494",
+        "panels/credit-3000-2.npz": "701f3504c2295b98869993f2a4a4f39a25521aa1258df545fed94b50331ace87",
+        "panels/credit-3000-3.npz": "4d639b7cfb34d7e3e498d493ec169f31c96e69018a1ca39ad1efb59dbd8c463d",
+        "panels/credit-3000-4.npz": "179e5616a76d78faa87157d14c3c6a503bbf5ad8960a92eef7d546dfca3e3aae",
+        "panels/credit-3000-5.npz": "588a4f7635f9164e5e8fb59fa9b7da8a2a4fb646d463fbf80615149a63065e6f",
+        "panels/credit-3000-6.npz": "9c2c2ba4332702270fe68861d9788d1e10dcc2538c6c7e5dad53bb26bd5b32cc",
+        "panels/credit-3000-7.npz": "e96ddda0f25664c6015730a77637c50ffb950ef36ec566c79a59b7cb370ac695",
+        "panels/interaction-300-0.npz": "edf0b51d8469b12d0b2af1e5929e4de1377cfb85eaba1eca2042e35a0cd84a77",
+        "panels/interaction-300-1.npz": "ed79a9c44e7b097ffe9e5cf4a9131add8cceb3500671b45de32ebad5cce96d57",
+        "panels/interaction-300-2.npz": "d22e7e41edd82f853e6b1d18cbccfa761ea20528aeda10a0bee8088d47d9cad1",
+        "panels/interaction-300-3.npz": "589adb7ba5fd8a0e05270249937e4839f9f1207d567b8c6aabceab408592a43e",
+        "panels/interaction-300-4.npz": "e7b71a3bca8c393df85ec2bbe46ef15a9d46efded004c9a71aa751dea46d0188",
+        "panels/interaction-300-5.npz": "7406c73a100e0a4502e28136a07c027f08c4ce3e59b6ee218bb748c2148c522d",
+        "panels/interaction-300-6.npz": "61bd9fa1f67b121a59470db92545122579a9c38336ad2366f629117197ebf3ac",
+        "panels/interaction-300-7.npz": "b865076c86a85da928788e607ad9fc01b2818460108a512fa3913ff50fd56d93",
+        "panels/interaction-3000-0.npz": "f53956acaf0a55d3be504673ce84cad100fcbd046df2e75bc667cf0f9ecd00bd",
+        "panels/interaction-3000-1.npz": "a3c31a648ca9810c4b3e73017fb06231d5a73cd482f3318ffeaecdc112e92f3e",
+        "panels/interaction-3000-2.npz": "cf320adde7afbe9c3cf9b1af1e8d2f2742af04d2d31ef31c1e284c4533cb3397",
+        "panels/interaction-3000-3.npz": "c63c7ebc1a464a603fc1d38e581a0ac397651df74eb79e9182c38f242520a224",
+        "panels/interaction-3000-4.npz": "8722ca57500d80a2158223f8249e13f578bea8a2d9f036955bfa198d65124ff0",
+        "panels/interaction-3000-5.npz": "d99a1c5bc08b26acefdecf887e1eae700aecd7545aae223e3688cc9ce432d0b2",
+        "panels/interaction-3000-6.npz": "e65510f2d55839f2ad1345a59bcbfd94058dc81207dce65b33c5da78f4178761",
+        "panels/interaction-3000-7.npz": "5d1da2254f95d9d38166959002206a2da6b64b6c14524c4271d20a8b30c57c58",
+        "panels/linear-300-0.npz": "30a24a6be456a522c524f9dd77466ddf15bd8d638902d72d0cb7f6ea85f5cec4",
+        "panels/linear-300-1.npz": "b8bffa084a003d087b4879be5ee9445dc558c3c98409e58ad25c404b1cf218d2",
+        "panels/linear-300-2.npz": "83a6cf521ee932491f81d74931a39af44735fc7c9bd84efd66bb57d4a88f1ec0",
+        "panels/linear-300-3.npz": "b8557834b4384226c909094279086ad9f8ebd7803f2e74fe4ac6d8d896049fbb",
+        "panels/linear-300-4.npz": "b3590e2ac0d39d9c2a4047a1941b121e7691f2fb69d772af2d547baab6209aa7",
+        "panels/linear-300-5.npz": "56820106d4a611826e6590f4cf9c919d0cc345e6a2d2d4162811ae4ecb0124fa",
+        "panels/linear-300-6.npz": "85696e33f571a4c25e92a83b9628feb1b1c233c655c5fc9491ddc901638c5277",
+        "panels/linear-300-7.npz": "2a488e7fa9d9b0a0f37ecadc73a07f56e5871037c24bf7e46d25671bbfe3444e",
+        "panels/linear-3000-0.npz": "b870c7d7aad23842ac9e7bd441fc422f895860019d2896645ea728cd683241c8",
+        "panels/linear-3000-1.npz": "880bfcac6e3620b8697e1962c2303a57683ad27b0277695acc3666c2fcaa6ed3",
+        "panels/linear-3000-2.npz": "c484186b7fe567d8f3f1b96d38a82aa06f1cce94c5e6f6d1adca01e40b0adea4",
+        "panels/linear-3000-3.npz": "7c42ff170e55fe36bb2df73933d4efe0dcf456b37fd9bed63791adc92c3408ca",
+        "panels/linear-3000-4.npz": "e0786f6204e4406a58ed49908eef5d4ad914959651cffeaa2a9fee38e820aa3c",
+        "panels/linear-3000-5.npz": "ee9ecdd1e5362d9fef8d26e90b6e7217bb3f797c9dfb94970e78471f0c9e173c",
+        "panels/linear-3000-6.npz": "21f5c608df922789acbd86cc979baa3a0998e83886ddee58c6c57faf75cc3a5b",
+        "panels/linear-3000-7.npz": "b4d853e8142caad34fca4804a901911585564247ba81fbe2401ad72d77218641"
+      }
+    },
+    "002": {
+      "protocol_sha256": "6aded941a2761b89926bcfbe49e33df50a9e3fe360beddc90278b4bf08c4db0e",
+      "original_finished_utc": "2026-12-24T03:31:06.309733+00:00",
+      "replay_finished_utc": "2026-12-24T03:38:58.271578+00:00",
+      "files": {
+        "credit_replicates.csv": "6599ecf3cfe49427350ba500ae51a38b323020dbde39740a70e001b25aba91dc",
+        "credit_rows.csv": "0f9aaa792cbe4b7ef1bf129ddde29e297f6017b6d097bcd0cf612837bfba4207",
+        "credit_summary.csv": "07e26d3c6b85c25a53488f7a460bc8dbbee0b4d794774a3c3a70f5c7fd34d2e7"
+      }
+    },
+    "003": {
+      "protocol_sha256": "8dfe0dd3634440a1226ea3cdd4256138dc40cac5b15504c59780fc412b65566f",
+      "original_finished_utc": "2026-12-24T03:35:34.726561+00:00",
+      "replay_finished_utc": "2026-12-24T03:39:29.041603+00:00",
+      "files": {
+        "public_replicates.csv": "5ea497c85b0724590891282f26f6f29402160f7855b35c5393aef2fcb8025f3e",
+        "public_rows.csv": "c4687f804020f65be84f43de34804e3752e229cecdbee018c9abf29c9c583565"
+      }
+    },
+    "004": {
+      "protocol_sha256": "ead05fffeb1802d113b03ec6fffb8bcb3fafea77b716f0f95a42fdcccc1ab903",
+      "original_finished_utc": "2026-12-24T03:37:08.777176+00:00",
+      "replay_finished_utc": "2026-12-24T03:39:54.399655+00:00",
+      "files": {
+        "sensitivity.csv": "94bf43722f9bbf4a032259f79457f783888b444c4283dfd112f5f24bb8a4f283",
+        "reference.npz": "1cb2d60b34077fc965af56d4af408034dc3b745f42b27eb20aa03e029e65d0a3"
+      }
+    }
+  }
+}
