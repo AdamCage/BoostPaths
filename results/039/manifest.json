@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/temporal-plan.md": "1926eb7bb0e9e15285a8c9794faa0e609abb4b25cb1caf05ac06a0f19395caa3",
+    "research/temporal-metrics.md": "442d5b3a399fc13e50553189abaccbb3b0cc3a045d13c14630bab7c78f1de1db",
+    "research/protocols/039.md": "6885767eb7dc6a1ad41504acd60b0874fb6b0a75b4e743ceb4b7016aa7f64cc9",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/temporal_sim.py": "52f1841c5e25f29791d294d25fd73b26df1a191990b7ef55df46002b9a614f57",
+    "src/boostpaths/temporal_inference.py": "33e2b35aea8da0261b4f3aba3fd4bf1a989ed1d6220330ac0322a8ea3031350c",
+    "src/boostpaths/temporal_treatments.py": "661cbbb374bd211b3a2c87770a82d4b0cfaf8867968f4d0f2be3ea09ffa29880",
+    "src/boostpaths/lgb_history.py": "b6252bea7bcac99a92fb08be678734a66e8508c82c63ff0031e8e152eb2f61e8",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/permutation_average.py": "08248f5a1a304d662adfdb5466ed3bf7fbdeed4ceefd341c1810e4cc84f361e5",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/expected_priority.py": "0b30b61e7cb00a019920c960801c718a97d9e08a64dfba6833ebedc530378ec6"
+  },
+  "stage": 39,
+  "jobs": 15,
+  "seconds": 15.386142899980769,
+  "histories": 72,
+  "fits": 1296,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2"
+  },
+  "files": {
+    "metrics.csv.gz": "d8bf93de25ba52f54ec18bd2e24cd6a8e645c57cfe3ad8e2ef7eba009e45b2e3",
+    "gaps.csv.gz": "d1b6d583b4b8ed2f505b27f1a4b6c4c51be38c95376e6bd49c6a4bb4dc41cf61",
+    "drift.csv": "f036457b5bd266fd1bd41cfc35c6d4727d365b518c649d8dada56758f33cc51a",
+    "validation.csv": "b6ac39efcbf8ed4f387115684ccee454431fc97b1ae058655b7d59fbc6b800fd",
+    "summary.json": "29b90428a8e2e8ad6a54836bab42f64df72d06cb1fe655300f2fb8fbeeb6dc1f",
+    "means.csv": "46c4eb3cce3b4e704d689509533aa05e4a41f914d2e5dd7e09d76a658a7728b3",
+    "histories.csv.gz": "622bd6278704634240a571f3eb68328baac6b5baec1b891aa09d47be31238d12",
+    "contrasts.csv.gz": "7b281dcf6c69c0f9e998a08ab29038698b6de31477ace1fb35ed313618574d39"
+  }
+}

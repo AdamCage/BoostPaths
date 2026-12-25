@@ -18,6 +18,8 @@
 
 **[038. Прогноз будущего разрыва](research/038.md)**. Избыточная длина траектории и её кривизна почти не улучшили прогноз модуля изменения Test–Holdout по сравнению с обычными сведениями о модели.
 
+**[039. Прямой штраф в LightGBM](research/039.md)**. Кривизна снизилась на 81%. Разрыв с обучением сократился при ухудшении потерь и на обучении, и на холдауте. Совместный критерий устойчивости не выполнен.
+
 ## Почему помогла перестановка поправок?
 
 **[Итоги экспериментов 029–035](research/random-findings.md)** · [Прямой опыт с перестановками](research/034.md) · [Сравнение на 42 задачах](research/035.md)
@@ -148,6 +150,7 @@
 | 036. Четыре периода без дрейфа | [Протокол](research/protocols/036.md) | [Отчёт](research/036.md), [результаты](results/036), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.17.0) |
 | 037. Дрейф признаков | [Протокол](research/protocols/037.md) | [Отчёт](research/037.md), [результаты](results/037), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.18.0) |
 | 038. Прогноз будущего разрыва | [Протокол](research/protocols/038.md) | [Отчёт](research/038.md), [результаты](results/038), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.19.0) |
+| 039. Прямой штраф в LightGBM | [Протокол](research/protocols/039.md) | [Отчёт](research/039.md), [результаты](results/039), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.20.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
