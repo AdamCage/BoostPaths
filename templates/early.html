@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoostPaths · 045 · Что видно до появления исходов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#143249;font:15px/1.49 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,.inner{width:min(1160px,94%);margin:auto}header{background:#102e42;color:#fff;padding:26px 0 42px}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.28;margin:10px 0;letter-spacing:-.7px}small{font-size:12px;letter-spacing:1.6px;color:#91efdf;font-weight:700}
+h2{font-size:19px;margin:0 0 6px}p{margin:4px 0 12px;color:#516779}header p{color:#d6e5ec;margin:0;max-width:90ch}
+nav,section{background:white;border:1px solid #dfe7ed;border-radius:12px;padding:20px;min-width:0}
+nav{display:grid;grid-template-columns:1.35fr .87fr 1fr 1.1fr;gap:12px;margin-top:-22px}
+label{color:#425d72;font-size:13px;font-weight:600;min-width:0}select{font:600 14px "Segoe UI",sans-serif;color:#142e44;display:block;width:100%;margin-top:5px;border:1px solid #c0cfda;background:#f9fbfc;padding:10px;border-radius:6px}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:14px 0}.stats section{padding:14px 20px}
+.stats b{font-size:26px;display:block;margin-top:3px}.stats span{color:#4a6276;font-size:13px}.grid{grid-template-columns:1.06fr 1fr;align-items:start}
+#scatter{max-width:520px;margin:auto}svg{display:block;width:100%}svg text{font:13px "Segoe UI",sans-serif;fill:#445f73}
+circle{cursor:pointer;opacity:.76;stroke:white;stroke-width:1.1}circle:hover,circle.on{stroke:#112f45;stroke-width:2.5;opacity:1}
+#history{background:#e8f4f2;padding:11px 14px;border-radius:7px;min-height:77px;color:#164e4b}
+#compare{display:grid;gap:12px}#compare .bar{background:#eff3f5;height:9px;margin:4px 0;border-radius:3px}
+#compare i{display:block;height:100%;background:#a0b1c2;border-radius:3px}#compare b{float:right}#rank{margin-top:13px}
+.explain{color:#506779;font-size:13px}.callout{padding:14px 16px;background:#fff3e9;color:#70380e;border-radius:7px;margin:15px 0 8px}
+button{color:#145958;background:white;border:1px solid #a4c9c4;border-radius:6px;margin:4px 0 0;padding:9px 14px;cursor:pointer;font:600 14px "Segoe UI",sans-serif}button:hover{background:#e8f4f2}
+footer{padding:4px 8px 27px;color:#526b7d;font-size:13px}#tip{margin-top:10px}#case{font-size:13px;padding:5px;width:auto;display:inline;margin:4px 5px}
+@media(max-width:850px){nav,.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.stats b{font-size:21px}}
+@media(max-width:530px){section,nav,.stats section{padding:12px}nav{grid-template-columns:1fr}.stats,.grid{gap:9px}.stats b{font-size:19px}.stats span{font-size:12px}svg text{font-size:16px}body{font-size:14px}}
+</style></head>
+<body><header><div class="inner"><small>BOOSTPATHS &nbsp; / &nbsp; ИССЛЕДОВАНИЕ 045</small>
+<h1>Что видно до появления исходов</h1>
+<p>Прогнозируем изменение разницы в Log Loss двух моделей от теста к холдауту. При R &gt; 0 свободная модель теряет позиции относительно консервативной. При R &lt; 0 она их улучшает.</p></div></header>
+<main><nav aria-label="Фильтры">
+<label>Сценарий<select id="scenario">
+<option value="far">Нагрузка +1,25</option><option value="joint">Нагрузка +1,25 и новый риск</option><option value="near">Нагрузка +0,625</option><option value="h0">Без сдвига</option><option value="concept">Новый риск при тех же X</option><option value="noise">Сдвиг шумового признака</option><option value="dependence">Иная зависимость признаков</option></select></label>
+<label>Симуляции<select id="world"><option value="all">Все три семейства</option><option value="consumer">Consumer</option><option value="business">Business</option><option value="proxy">Proxy</option></select></label>
+<label>Оценка R<select id="target"><option value="expected">Ожидаемые потери</option><option value="observed">По исходам</option></select></label>
+<label>Прогноз на графике<select id="method"><option value="order">С порядком деревьев</option><option value="base">Без порядка</option><option value="plugin">По вероятности события</option><option value="weighted">Перевзвешивание</option><option value="zero">Нулевое изменение</option></select></label>
+</nav>
+<div class="stats">
+<section><span>Средний прогноз R</span><b style="color:#00786f" id="pred"></b></section>
+<section><span>Среднее R после проверки</span><b id="actual"></b></section>
+<section><span>Ошибка прогноза RMSE</span><b id="error"></b></section>
+<section><span>Знак R совпал</span><b id="sign"></b></section>
+</div>
+<div class="grid">
+<section><h2>Прогноз и результат по историям</h2><p class="explain">На диагонали прогноз точен. Бирюзовые точки показывают совпадение знака, рыжие — несовпадение.</p>
+<div id="scatter"></div>
+<label>История<select id="case"></select></label><div id="history" aria-live="polite"></div></section>
+<section><h2>Сравнение ошибок</h2><p class="explain">Чем меньше RMSE, тем точнее прогноз. Серые полосы показывают остальные методы.</p>
+<div id="compare"></div><p class="explain" id="rank"></p>
+<div id="cross" class="callout"></div><button id="switch" type="button"></button>
+<p id="tip" class="explain"></p></section>
+</div>
+<footer>Все значения агрегированы по независимым синтетическим историям. Сценарии внутри истории используют общие исходные случайные числа. Ожидаемые потери рассчитаны по известным вероятностям симулятора только при проверке. Для восьми перестановок усреднены квадраты ошибок. Прогноз нулевого изменения не задаёт направление. В проекте не принимались решения о выдаче кредитов.</footer>
+</main><script>
+const data=__PANEL__;
+const el=k=>document.getElementById(k), v=k=>el(k).value;
+const names={base:"Без порядка",order:"С порядком деревьев",plugin:"По вероятности события",weighted:"Перевзвешивание",zero:"Нулевое изменение",shuffle:"После перестановок"};
+const avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+const fmt=(x,n=6)=>x.toFixed(n).replace(".",",").replace("-","−");
+const twin={far:"joint",joint:"far",concept:"h0",h0:"concept"};
+const group=s=>data[s].filter(r=>v("world")==="all"||r.world===v("world"));
+const label=r=>r.world+" · "+String(r.rep).padStart(2,"0");
+const correct=(a,b)=>Math.sign(a)===Math.sign(b);
+let shown=[];
+function detail(i){
+ let r=shown[i], t=v("target"), m=v("method");
+ el("case").value=i;
+ el("history").innerHTML="<strong>"+label(r)+"</strong> · прогноз "+fmt(r[m])+" · результат "+fmt(r[t])+"<br>Разность потерь на Test "+fmt(r[t+"_test"])+", на Holdout "+fmt(r[t+"_holdout"])+".";
+ document.querySelectorAll("circle").forEach((a,k)=>a.classList.toggle("on",k===i));
+}
+function scatter(t,m){
+ const z=shown.flatMap(r=>[r[m],r[t]]), a=Math.min(0,...z), b=Math.max(0,...z);
+ const lo=a-(b-a)*.09, hi=b+(b-a)*.09, x=k=>80+390*(k-lo)/(hi-lo),y=k=>403-390*(k-lo)/(hi-lo);
+ let svg='<svg role="img" aria-label="По горизонтали проверенное R, по вертикали прогноз R" viewBox="0 0 500 471">';
+ for(let j=0;j<5;j++){
+  const k=lo+(hi-lo)*j/4;
+  svg+='<path stroke="#e1e9ed" d="M80 '+y(k)+'H470 M'+x(k)+' 13V403"/><text x="70" y="'+(y(k)+4)+'" text-anchor="end">'+fmt(k,4)+'</text><text x="'+x(k)+'" y="426" text-anchor="middle">'+fmt(k,4)+'</text>';
+ }
+ svg+='<path stroke="#9eafba" d="M80 '+y(0)+'H470 M'+x(0)+' 13V403"/><path stroke="#244558" stroke-width="1.7" stroke-dasharray="6,5" d="M80 403L470 13"/><text x="273" y="460" text-anchor="middle">R после проверки</text><text transform="translate(14 205) rotate(-90)" text-anchor="middle">Прогноз R</text>';
+ shown.forEach((r,i)=>{svg+='<circle cx="'+x(r[t])+'" cy="'+y(r[m])+'" r="5.1" fill="'+(correct(r[t],r[m])?"#00786f":"#c15b29")+'"><title>'+label(r)+" · "+fmt(r[m])+" / "+fmt(r[t])+'</title></circle>';});
+ el("scatter").innerHTML=svg+'</svg>';
+ document.querySelectorAll("circle").forEach((a,i)=>{a.onclick=()=>detail(i);a.onmouseenter=()=>detail(i);});
+}
+function render(){
+ const s=v("scenario"),t=v("target"),m=v("method");
+ let prev=shown[Number(v("case"))];
+ shown=group(s);
+ const stats=Object.keys(names).map(k=>[k,Math.sqrt(avg(shown.map(r=>avg([r[k]].flat().map(x=>(x-r[t])**2))))) ]).sort((a,b)=>a[1]-b[1]);
+ const den=stats[stats.length-1][1];
+ el("pred").textContent=fmt(avg(shown.map(r=>r[m])));
+ el("actual").textContent=fmt(avg(shown.map(r=>r[t])));
+ el("error").textContent=fmt(stats.find(r=>r[0]===m)[1]);
+ el("sign").textContent=shown.filter(r=>correct(r[t],r[m])).length+" из "+shown.length;
+ el("compare").innerHTML=stats.map(([k,a])=>'<div><b>'+fmt(a)+'</b>'+names[k]+'<div class="bar"><i style="width:'+100*a/den+'%;background:'+(m===k?"#00786f":"#afbfcb")+'"></i></div></div>').join("");
+ el("rank").textContent="Свободная модель потеряла позиции в "+shown.filter(r=>r[t]>0).length+" из "+shown.length+" историй. Частоту совпадения знака полезно сравнить с этой долей.";
+ const pair=twin[s];
+ if(pair){
+  const other=group(pair);
+  const count=shown.filter((r,i)=>!correct(r[t],other[i][t])).length;
+  el("cross").textContent="При тех же признаках X можно изменить зависимость исхода от X. Все прогнозы сохранятся, а знак R изменится в "+count+" из "+shown.length+" историй.";
+  el("switch").textContent="Показать те же X с другим законом риска";
+ }else{
+  el("cross").textContent="Для этого сценария нет парного варианта с теми же X. Для проверки границы метода выберите основной сдвиг нагрузки или стационарный сценарий.";
+  el("switch").textContent="Вернуться к основному сдвигу";
+ }
+ el("tip").textContent="Основная проверка проведена для нагрузки +1,25 по ожидаемым потерям на 96 историях. Порядок деревьев не прошёл ни одного из десяти условий. Прочие разрезы описательные.";
+ el("case").innerHTML=shown.map((r,i)=>'<option value="'+i+'">'+label(r)+'</option>').join("");
+ scatter(t,m);
+ detail(Math.max(0,shown.findIndex(r=>prev&&r.world===prev.world&&r.rep===prev.rep)));
+}
+el("switch").onclick=()=>{el("scenario").value=twin[v("scenario")]||"far";render();};
+for(const id of ["scenario","world","method","target"])el(id).onchange=render;
+el("case").onchange=()=>detail(Number(v("case")));
+render();
+</script></body></html>

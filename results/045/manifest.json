@@ -1,0 +1,38 @@
+{
+  "stage": 45,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.8.0"
+  },
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/early-plan.md": "ba161f31f6300d0228ffc12ad0849cee66622748b4fc81ba5b4eac1fc93d4d54",
+    "research/protocols/045.md": "1a4844a447a5dffd571604d8f5f45e792ce9c632e743e8ed03bce2c590f93a26",
+    "results\\043\\models.csv": "e26af3b2cdf83d3f0abb664c8ffa1ac338ba82ecbfb7cedbea0a9f31c5720926",
+    "results/043/pilot.csv": "3835517be25a4b90245c9008e360ecc898936eec801c281168d0e201b2f6c6f6",
+    "results/043/pilot.json": "d9c033af8e959dcf0f815b569d809f52c49e444f34e09f417d0dbc7a599d4d96",
+    "research/early-paths.md": "d052288ce9dd96095799e49cf07f9f478880141073d7c9a69afd3422288a0204",
+    "src/boostpaths/early_core.py": "1230fa8e872719c2c64f41c9b586a58a8d81c9c0e7169b6d31819fac71a9c81e",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/early_archive.py": "53cc96996200bf38cbe53377405bbb114c8cacd1addb257d2affc42cf5582cde",
+    "src/boostpaths/early_paths.py": "b68a3a849ad42c701bce81167f927f1537346ddceff8ad9ca3658f545c5f0b15",
+    "src/boostpaths/early_diagnostics.py": "61ab15b2cb276b34cffbf18765eadaae35220880cdfee2e52de2b3a0e2756ccd",
+    "src/boostpaths/early_forecast.py": "77f59b54f4d5e90343c429f5e787f1cb03d7441a4f650c8a45bba9edda0157e5",
+    "src/boostpaths/early_scoring.py": "02d2a73164f1a6f711780b5b6b5754a8ca0e041c5e1806909b90d1520d6c0a58"
+  },
+  "files": {
+    "forecasts.csv": "e1b8380b328c5cfbd482ac4db983d9b3c09780206bf161aba5500ff372af0013",
+    "freeze.json": "b67a83d68d438463daa3026890356718ad85b8038ff11c1c39b9b9565db1e7df",
+    "metrics.csv.gz": "d2ebd94b58b2fa077eea9a330541195f92d6a05caf0838a57312a2852cf3823a",
+    "gaps.csv.gz": "1d96d5ca0d6c420f0ee55eab5e3ea1589ef9789c5b66341539c8de0fc2ac72a0",
+    "targets.csv": "6718446107d61eb041059900a96fd5311fa4bbab3e7dc638c7148047f14e0263",
+    "errors.csv": "72f0638f8c154cf22c25b629913ce74b563bbc1d0fcff6e4614e2269950fb3f1",
+    "criteria.csv": "02f8021ceeb3030102d20272978da36c3a9ae8481a9ff0b27a7c2ae15ee571cc",
+    "means.csv": "b205b5d92348b0cda1dc0944683f55df8dd7b7ed8c52ba29fc40ee183b2be858",
+    "summary.json": "d66aa18eec6f132ce1879c690f9461502a161c18b75e6780fed3febbe74e95d0"
+  }
+}
