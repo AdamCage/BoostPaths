@@ -1,0 +1,49 @@
+{
+  "stage": 52,
+  "records": 31104,
+  "fits": 5184,
+  "primary": [
+    {
+      "source": "sim",
+      "horizon": "shift",
+      "n": "1000",
+      "mode": "fixed",
+      "units": 144,
+      "S": -0.0016872830608313492,
+      "D": -0.0018732081480828517,
+      "holdout_loss": -0.0023432266343173195,
+      "holdout_auc": 0.0025229580166873326,
+      "holdout_C": -0.03919854580909177,
+      "train_loss": 0.0026324540624144744,
+      "validation_loss": -0.0005162111810437708,
+      "test_loss": -0.0004700184862344677,
+      "auc_gap": -0.007291983642898372,
+      "auc_sd": -0.0027928234384628206,
+      "holdout_brier": -0.0007107944382875324,
+      "future": -0.0018732081480828517,
+      "S_vs_zero": 0.00044863469901646597,
+      "S_vs_shuffle": 0.0002999538330373026,
+      "S_vs_weak": -0.0013591171695879105,
+      "S_vs_l2": 0.017358012713598273,
+      "S_wins": 106,
+      "D_wins": 88,
+      "holdout_loss_wins": 94,
+      "holdout_auc_wins": 96,
+      "holdout_C_wins": 144
+    }
+  ],
+  "checks": {
+    "sim": {
+      "spread": true,
+      "future": true,
+      "loss": true,
+      "auc": true,
+      "zero": false,
+      "shuffle": false,
+      "stable": true,
+      "specific": false
+    }
+  },
+  "stable": true,
+  "specific": false
+}

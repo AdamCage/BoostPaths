@@ -8,6 +8,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [051. Native threshold search](research/051.md) adds an incremental curvature cost before the numerical threshold argmax in CPU LightGBM 4.7.0. The [patch](native/lightgbm-4.7.0.patch) preserves tree structures and all 5,040,000 tested prefix logits when disabled. Independent enumeration confirmed 45 winning decisions in targeted cases.
 
+[052. Small training samples](research/052.md) compares LightGBM, CatBoost, XGBoost and sklearn histogram boosting. At 1,000 training rows and 80 trees under simulated covariate shift, the penalty reduced dispersion and absolute future change in log loss. The two controls gave similar stability despite substantially higher curvature.
+
 ## Which labels matter for small-sample monitoring?
 
 The [interactive report](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) covers 048–050. Open `results/050/explorer.html` offline to vary one sample size at a time and compare absolute and relative changes. The [two-booster interface](src/boostpaths/score_monitor.py) takes an independent labeled diagnostic sample and two unlabeled feature matrices. The simulations do not justify switching models based on trajectory shape.

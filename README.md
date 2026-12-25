@@ -12,6 +12,10 @@
 
 [051. Нативный штраф, сборка и проверка](research/051.md) · [Код патча](native/lightgbm-4.7.0.patch) · [Сравнение четырёх движков](research/penalty-engines.md)
 
+[052. Стабильность на 1 000–10 000 строк](research/052.md) · [Парные сравнения](results/052/intervals.csv)
+
+![Штраф и разброс потерь на симуляциях](results/052/stability.png)
+
 ## Когда мало меток, что важнее для прогноза деградации?
 
 [Итоги 048–050](research/factorial-findings.md) · [Скачать интерактивный отчёт](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) · [Пример для двух моделей LightGBM](research/050.md)
