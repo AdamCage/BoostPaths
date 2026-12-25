@@ -16,6 +16,8 @@
 
 **[043. Скоринг при сдвиге долговой нагрузки](research/043.md)**. После калибровки консервативный профиль прошёл совместную проверку устойчивости в 96 новых историях. Разброс четырёх потерь ниже на 0,01098, потеря на дальнем горизонте ниже на 0,00658.
 
+**[044. Выбор старта до новых выдач](research/044.md)**. На 96 новых историях правило с кривизной увеличило дальний Log Loss на 0,001301 относительно выбора по валидации. Полезный выигрыш против обоих контролей исключён.
+
 ## Насколько устойчив скоринг во времени?
 
 [Предложение для 042–046](research/temporal-agenda.md) · [Рецензия на 036–041](research/peer-review-036-041.md) · [Записка научного руководителя](research/supervision-after-041.md) · [Проверка расчётов](research/temporal-review-checks.md)
@@ -173,6 +175,7 @@
 | 041. Выдачи SBA и Prosper | [Протокол](research/protocols/041.md) | [Отчёт](research/041.md), [результаты](results/041), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.22.0) |
 | 042. Почему получалось 0,5 | [Протокол](research/protocols/042.md) | [Отчёт](research/042.md), [результаты](results/042), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.23.0) |
 | 043. Скоринг при сдвиге долговой нагрузки | [Протокол](research/protocols/043.md) | [Отчёт](research/043.md), [результаты](results/043), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.24.0) |
+| 044. Выбор старта до новых выдач | [Протокол](research/protocols/044.md) | [Отчёт](research/044.md), [результаты](results/044), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.25.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
