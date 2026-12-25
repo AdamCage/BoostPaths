@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Can scoring deterioration be detected before labels arrive?
+
+[042](research/042.md). A common initial logit eliminated the zero-penalty discrepancies across all 62 cases. The original failures arose on the first attempt, before the trajectory penalty took effect.
+
 ## How stable is credit scoring over time?
 
 The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.

@@ -1,0 +1,60 @@
+{
+  "inputs": {
+    "research/protocols/042.md": "808d57432d5507f12e32775a54d80471308310c1f41f28bc8b5a97bf513622af",
+    "research/protocols/024.md": "bd446cb37cff68d0723c7eb839420632a494b416bb16ccbc773a0b2eafb64aea",
+    "research/protocols/041.md": "76e19070a82e6b8e344d9e9ee244ac11bf8539857cc1c9a5c40b311cbfa38098",
+    "research/temporal-sba.md": "81f7e240f1e8e6944a4368c2750cc1d697823541c6306c307bc71d5eb0e94288",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/regularization/pyproject.toml": "a73be719aff09b00960893893e080f515557a7cd888456c97f3a6726bc7551d1",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "tests/test_early_audit.py": "9edbfa34d8ebc00a5d893872e648ec5ac21e3da61c9d97cff50c6223f0285652",
+    "src/boostpaths/__init__.py": "df7648648faf046eae1dd6694e132a94b8dbe2abed60381eb28f216f49ebddb3",
+    "src/boostpaths/early_audit.py": "30df3cd32c92214f0b918e467d8072ad138ff98f561286c81784f3adc1b7020e",
+    "src/boostpaths/early_audit_models.py": "c7c110c2005759245c020fab5f14745728c42f80afc9a2cab695841814fde377",
+    "src/boostpaths/cohorts.py": "c49960786d27b70af6fccc4281ecca7ae0470d21aa330a9eac755271b92e7080",
+    "src/boostpaths/expected_priority.py": "0b30b61e7cb00a019920c960801c718a97d9e08a64dfba6833ebedc530378ec6",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/instability.py": "72b4e0d0e6f2686887acfceee8fc0eb2bb82e939f85cf8641114d2998b0f156f",
+    "src/boostpaths/lgb_history.py": "b6252bea7bcac99a92fb08be678734a66e8508c82c63ff0031e8e152eb2f61e8",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/permutation_average.py": "08248f5a1a304d662adfdb5466ed3bf7fbdeed4ceefd341c1810e4cc84f361e5",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/temporal_consumer.py": "dacd932c8bb181a625d4231627892f4a76b62f25d598ca2ddd4a23909581d429",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/temporal_real.py": "a062112b6e737b055379a6b75d4e4a4c64220e8eb3ecdc577622f72451f22efc",
+    "src/boostpaths/temporal_sba.py": "62d5abbd7205565563991ae7c1ca29c3681aa700ff181c76b76e6cd7af2f5b4a",
+    "src/boostpaths/temporal_treatments.py": "661cbbb374bd211b3a2c87770a82d4b0cfaf8867968f4d0f2be3ea09ffa29880",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "data/public/transfer/bank.csv": "dc8d576e9bda0f41ee891251bd84bab9a39ce576cba715aac08adc2374a01fde",
+    "results/024/scores.npz": "5860eb98be21c2200f235b75c03c7f11c5d102c3d084eb41e907f41c583a4483",
+    "results/041/validation.csv": "da520e5826941e3d5cf799a9d6ec8dc9b387048a900c33fbd331637346cc1f92",
+    "results/041/metrics.csv": "368e389ee38bc6ae4c4b992f4c252c0f01064446e655bf8ce087c014922fc6f4"
+  },
+  "stage": 42,
+  "jobs": 10,
+  "fits": 620,
+  "panels": {
+    "sba": "6745455933805465a85816d32af32c7942ecdfd4be32de65815e12f12daa3a44"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2"
+  },
+  "files": {
+    "fits.csv": "8714279338d1716c31f5acdc52c54debdd253a85b5e7c1496b8aa7f9263713f9",
+    "prefixes.csv.gz": "6ceccb14902b8a3693c53fa0755fe3dc16cbea6b54b8015d82b2a7af48333d89",
+    "validation.csv": "3c781c935c7bdaca41c3532bd6948ebbc5f0359a0bbb4c0ee19729974eef5f1d",
+    "metrics.csv": "45b2d2472ca572ab4a088a7951b98c7825228d7b435165e5a70ad1f4aa550a72",
+    "selected.csv": "c34bfaa6395edbbf3748f07c3d4a2b01834d6c0b7b7767d8d60c473354f2c3ff",
+    "means.csv": "3e8ad125c19d7e163c0627d01f9bebb6a26ac47ecaf8414b34a3ea367894b83d",
+    "summary.json": "cf1ae597b3f6d09302ee4d6cde3b4328c8e1001326a56c4489f5e23e3ff1e9a9"
+  }
+}

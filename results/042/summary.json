@@ -1,0 +1,84 @@
+{
+  "archive_max_loss_error": {
+    "024_validation": 0.0,
+    "041_validation": 0.0,
+    "041_periods": 0.0
+  },
+  "fits": 620,
+  "attempts": 74400,
+  "periods": 2600,
+  "results": {
+    "bank_original": {
+      "profiles": 2,
+      "mismatches": 2,
+      "explained": 2,
+      "native_max": 5.695183269452248,
+      "custom_max": 0.0,
+      "aligned": 0,
+      "aligned_max": null
+    },
+    "bank_prior": {
+      "profiles": 2,
+      "mismatches": 0,
+      "explained": 0,
+      "native_max": 0.0,
+      "custom_max": 0.0,
+      "aligned": 2,
+      "aligned_max": 5.329070518200751e-15
+    },
+    "sba_original": {
+      "profiles": 12,
+      "mismatches": 12,
+      "explained": 12,
+      "native_max": 10.30407174886468,
+      "custom_max": 0.0,
+      "aligned": 0,
+      "aligned_max": null
+    },
+    "sba_prior": {
+      "profiles": 12,
+      "mismatches": 0,
+      "explained": 0,
+      "native_max": 0.0,
+      "custom_max": 0.0,
+      "aligned": 12,
+      "aligned_max": 1.4210854715202004e-14
+    },
+    "null_original": {
+      "profiles": 24,
+      "mismatches": 24,
+      "explained": 24,
+      "native_max": 7.559355678393659,
+      "custom_max": 0.0,
+      "aligned": 0,
+      "aligned_max": null
+    },
+    "null_prior": {
+      "profiles": 24,
+      "mismatches": 0,
+      "explained": 0,
+      "native_max": 0.0,
+      "custom_max": 0.0,
+      "aligned": 24,
+      "aligned_max": 1.2434497875801753e-14
+    },
+    "signal_original": {
+      "profiles": 24,
+      "mismatches": 24,
+      "explained": 24,
+      "native_max": 7.359925227916703,
+      "custom_max": 0.0,
+      "aligned": 0,
+      "aligned_max": null
+    },
+    "signal_prior": {
+      "profiles": 24,
+      "mismatches": 0,
+      "explained": 0,
+      "native_max": 0.0,
+      "custom_max": 0.0,
+      "aligned": 24,
+      "aligned_max": 1.2434497875801753e-14
+    }
+  }
+}
