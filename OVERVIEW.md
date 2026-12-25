@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Does a wider search help under balanced classes?
+
+[057. Balance-dependent noise](research/057.md) improved upon the previous rule by 0.009190 on fresh paired histories at 128 labels and 40 steps. Only four of seven [prespecified comparisons](results/057/gate.csv) passed. The advantage over random thresholds reversed when the rare-event mechanism was omitted. The study stopped development of this version before external testing.
+
 ## Does row-level noise improve split selection?
 
 [056. Conditional risks](research/056.md) compares 15 procedures on 384 histories across six synthetic mechanisms. At 128 labels and 40 steps, perturbing near-best splits with a shared Gaussian vector reduced expected log loss by 0.001564 versus greedy search but lost by 0.008315 to random thresholds and 0.009847 to randomized CatBoost. Exact duplication invariance held in a separate fixed-root test. The candidate failed six of seven prespecified comparisons. [Numerical results](results/056) and [implementation](src/boostpaths/noise_tree.py).
