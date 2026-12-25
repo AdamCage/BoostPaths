@@ -14,6 +14,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [039](research/039.md). The trajectory penalty cut curvature by 81%. The training-to-holdout gap narrowed while both losses increased. The joint stability criterion failed.
 
+[040](research/040.md). One permutation lowered test and holdout loss compared with the mean of 64 penalties. The joint stability criterion was not met.
+
 ## Why did shuffled updates rank first?
 
 **[Experiments 029–035](research/random-findings.md)** traced the initial result to a combination of split randomization, tuning and task composition. One permutation per tree outperformed a lower-variance estimate of the same penalty on the first 22 tasks. The effect remained uncertain on a second panel of 20 tasks. The direct comparison on that second panel favored tuned LightGBM.
