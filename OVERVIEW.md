@@ -18,6 +18,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [047](research/047.md). With 1,000 labeled rows, the train–holdout AUC gap reached 0.292 versus 0.116 at 10,000. Adding tree order to a ridge model reduced deterioration RMSE by 3.13% at the smallest budget. Predicting zero change still had about half the error.
 
+[048](research/048.md). Across 288 fresh histories, a 16-cell factorial design separated training, tuning, calibration and diagnostic sample sizes. The small-sample advantage of tree order did not replicate. All six simultaneous intervals included zero.
+
 ## How stable is credit scoring over time?
 
 The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.

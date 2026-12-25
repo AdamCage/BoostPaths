@@ -28,6 +28,8 @@
 
 **[047. Малые выборки от 1 000 до 10 000 строк](research/047.md)**. При 1 000 доступных меток разрыв AUC Train–H вырос до 0,292 против 0,116 при 10 000. Добавление порядка деревьев к базовой регрессии снизило RMSE на 3,13% только на самом малом бюджете. Прогноз нулевого изменения оказался почти вдвое точнее.
 
+**[048. Четыре независимых размера выборки](research/048.md)**. В 288 новых историях прежний выигрыш от порядка деревьев не воспроизвёлся. При всех малых объёмах RMSE прогноза относительной деградации 0,022684 без порядка и 0,022794 с ним.
+
 ## Насколько устойчив скоринг во времени?
 
 [Предложение для 042–046](research/temporal-agenda.md) · [Рецензия на 036–041](research/peer-review-036-041.md) · [Записка научного руководителя](research/supervision-after-041.md) · [Проверка расчётов](research/temporal-review-checks.md)
@@ -189,6 +191,7 @@
 | 045. Прогноз до появления исходов | [Протокол](research/protocols/045.md) | [Отчёт](research/045.md), [результаты](results/045), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.26.0) |
 | 046. Два календаря SBA 504 | [Протокол](research/protocols/046.md) | [Отчёт](research/046.md), [результаты](results/046), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.27.0) |
 | 047. Малые выборки от 1 000 до 10 000 строк | [Протокол](research/protocols/047.md) | [Отчёт](research/047.md), [результаты](results/047), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.28.0) |
+| 048. Четыре независимых размера выборки | [Протокол](research/protocols/048.md) | [Отчёт](research/048.md), [результаты](results/048), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.29.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
