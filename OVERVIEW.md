@@ -10,6 +10,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [030](research/030.md). After nested retuning across three new splits, shuffled updates and LightGBM won 11 tasks each. The mean log loss difference was −0.000620 (95% interval −0.003276 to +0.001735).
 
+[031](research/031.md). With closely matched decision change rates, normalized Gaussian noise outperformed shuffled updates by 0.000961 expected log loss across 192 fresh simulations.
+
 ## Does prediction history help?
 
 **[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)

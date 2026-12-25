@@ -1,0 +1,19 @@
+{
+  "frozen_utc": "2026-12-25T10:48:37.885789+00:00",
+  "inputs": {
+    "research/protocols/031.md": "71d81cc14a2304bccc3a3f9a3f526acbfd9b016b7493acbd2281b2499e88d445",
+    "research/protocols/026.md": "90cdd98883b518a98732351f1337ebf77694460e6f47e15056f77768783b2515",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/priority_study.py": "f6c12c44f2ee39097de83dbd95ae1fe05512eb7cf514046f809c956905df7a66",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/random_priority_calibration.py": "b0aabd383bb4b0be6bf05a9209b298a9741fa9f96dee911b3c86407d82c7e111"
+  },
+  "jobs": 7,
+  "files": {
+    "calibration.csv": "daeb73d223b6b2ce1d5e1204975a8f4bcb7ace33f367eee21bd4cc12d9b131fb",
+    "calibration.json": "3cbd6a92db52e96867769ef3087df8a1d3d080b6beb9f68295ae5e6f96b9c221"
+  }
+}

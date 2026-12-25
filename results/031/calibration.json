@@ -1,0 +1,467 @@
+{
+  "k": 0.5,
+  "target": {
+    "k": "",
+    "same": 38126,
+    "other_split": 15059,
+    "other_leaf": 10279,
+    "stop": 40,
+    "total": 63504,
+    "changed": 25378,
+    "rate": 0.3996283698664651
+  },
+  "matched": {
+    "k": 0.5,
+    "same": 38180,
+    "other_split": 15339,
+    "other_leaf": 9984,
+    "stop": 1,
+    "total": 63504,
+    "changed": 25324,
+    "rate": 0.3987780297304107
+  },
+  "grid": [
+    {
+      "k": 0.0,
+      "same": 45200,
+      "other_split": 9628,
+      "other_leaf": 8676,
+      "stop": 0,
+      "total": 63504,
+      "changed": 18304,
+      "rate": 0.28823381204333587
+    },
+    {
+      "k": 0.025,
+      "same": 45101,
+      "other_split": 9716,
+      "other_leaf": 8687,
+      "stop": 0,
+      "total": 63504,
+      "changed": 18403,
+      "rate": 0.2897927689594356
+    },
+    {
+      "k": 0.05,
+      "same": 44967,
+      "other_split": 9860,
+      "other_leaf": 8677,
+      "stop": 0,
+      "total": 63504,
+      "changed": 18537,
+      "rate": 0.2919028722600151
+    },
+    {
+      "k": 0.075,
+      "same": 44796,
+      "other_split": 10008,
+      "other_leaf": 8700,
+      "stop": 0,
+      "total": 63504,
+      "changed": 18708,
+      "rate": 0.29459561602418743
+    },
+    {
+      "k": 0.1,
+      "same": 44571,
+      "other_split": 10232,
+      "other_leaf": 8701,
+      "stop": 0,
+      "total": 63504,
+      "changed": 18933,
+      "rate": 0.2981386999244142
+    },
+    {
+      "k": 0.125,
+      "same": 44283,
+      "other_split": 10466,
+      "other_leaf": 8755,
+      "stop": 0,
+      "total": 63504,
+      "changed": 19221,
+      "rate": 0.30267384731670444
+    },
+    {
+      "k": 0.15,
+      "same": 43983,
+      "other_split": 10737,
+      "other_leaf": 8784,
+      "stop": 0,
+      "total": 63504,
+      "changed": 19521,
+      "rate": 0.30739795918367346
+    },
+    {
+      "k": 0.175,
+      "same": 43561,
+      "other_split": 11113,
+      "other_leaf": 8830,
+      "stop": 0,
+      "total": 63504,
+      "changed": 19943,
+      "rate": 0.3140432098765432
+    },
+    {
+      "k": 0.2,
+      "same": 43210,
+      "other_split": 11406,
+      "other_leaf": 8888,
+      "stop": 0,
+      "total": 63504,
+      "changed": 20294,
+      "rate": 0.319570420760897
+    },
+    {
+      "k": 0.225,
+      "same": 42773,
+      "other_split": 11743,
+      "other_leaf": 8988,
+      "stop": 0,
+      "total": 63504,
+      "changed": 20731,
+      "rate": 0.32645187704711515
+    },
+    {
+      "k": 0.25,
+      "same": 42393,
+      "other_split": 12073,
+      "other_leaf": 9038,
+      "stop": 0,
+      "total": 63504,
+      "changed": 21111,
+      "rate": 0.3324357520786092
+    },
+    {
+      "k": 0.275,
+      "same": 41955,
+      "other_split": 12440,
+      "other_leaf": 9109,
+      "stop": 0,
+      "total": 63504,
+      "changed": 21549,
+      "rate": 0.33933295540438396
+    },
+    {
+      "k": 0.3,
+      "same": 41532,
+      "other_split": 12785,
+      "other_leaf": 9187,
+      "stop": 0,
+      "total": 63504,
+      "changed": 21972,
+      "rate": 0.3459939531368103
+    },
+    {
+      "k": 0.325,
+      "same": 41101,
+      "other_split": 13133,
+      "other_leaf": 9269,
+      "stop": 1,
+      "total": 63504,
+      "changed": 22403,
+      "rate": 0.3527809271856891
+    },
+    {
+      "k": 0.35,
+      "same": 40672,
+      "other_split": 13473,
+      "other_leaf": 9358,
+      "stop": 1,
+      "total": 63504,
+      "changed": 22832,
+      "rate": 0.35953640715545476
+    },
+    {
+      "k": 0.375,
+      "same": 40266,
+      "other_split": 13761,
+      "other_leaf": 9476,
+      "stop": 1,
+      "total": 63504,
+      "changed": 23238,
+      "rate": 0.3659297052154195
+    },
+    {
+      "k": 0.4,
+      "same": 39786,
+      "other_split": 14118,
+      "other_leaf": 9599,
+      "stop": 1,
+      "total": 63504,
+      "changed": 23718,
+      "rate": 0.3734882842025699
+    },
+    {
+      "k": 0.425,
+      "same": 39350,
+      "other_split": 14469,
+      "other_leaf": 9684,
+      "stop": 1,
+      "total": 63504,
+      "changed": 24154,
+      "rate": 0.38035399344923154
+    },
+    {
+      "k": 0.45,
+      "same": 38941,
+      "other_split": 14787,
+      "other_leaf": 9775,
+      "stop": 1,
+      "total": 63504,
+      "changed": 24563,
+      "rate": 0.38679453262786595
+    },
+    {
+      "k": 0.475,
+      "same": 38592,
+      "other_split": 15055,
+      "other_leaf": 9856,
+      "stop": 1,
+      "total": 63504,
+      "changed": 24912,
+      "rate": 0.3922902494331066
+    },
+    {
+      "k": 0.5,
+      "same": 38180,
+      "other_split": 15339,
+      "other_leaf": 9984,
+      "stop": 1,
+      "total": 63504,
+      "changed": 25324,
+      "rate": 0.3987780297304107
+    },
+    {
+      "k": 0.525,
+      "same": 37817,
+      "other_split": 15573,
+      "other_leaf": 10113,
+      "stop": 1,
+      "total": 63504,
+      "changed": 25687,
+      "rate": 0.40449420508944317
+    },
+    {
+      "k": 0.55,
+      "same": 37450,
+      "other_split": 15836,
+      "other_leaf": 10217,
+      "stop": 1,
+      "total": 63504,
+      "changed": 26054,
+      "rate": 0.41027336860670194
+    },
+    {
+      "k": 0.575,
+      "same": 37103,
+      "other_split": 16095,
+      "other_leaf": 10305,
+      "stop": 1,
+      "total": 63504,
+      "changed": 26401,
+      "rate": 0.41573759133282945
+    },
+    {
+      "k": 0.6,
+      "same": 36769,
+      "other_split": 16351,
+      "other_leaf": 10383,
+      "stop": 1,
+      "total": 63504,
+      "changed": 26735,
+      "rate": 0.4209971025447216
+    },
+    {
+      "k": 0.625,
+      "same": 36472,
+      "other_split": 16557,
+      "other_leaf": 10474,
+      "stop": 1,
+      "total": 63504,
+      "changed": 27032,
+      "rate": 0.4256739732930209
+    },
+    {
+      "k": 0.65,
+      "same": 36162,
+      "other_split": 16776,
+      "other_leaf": 10565,
+      "stop": 1,
+      "total": 63504,
+      "changed": 27342,
+      "rate": 0.4305555555555556
+    },
+    {
+      "k": 0.675,
+      "same": 35856,
+      "other_split": 17044,
+      "other_leaf": 10603,
+      "stop": 1,
+      "total": 63504,
+      "changed": 27648,
+      "rate": 0.43537414965986393
+    },
+    {
+      "k": 0.7,
+      "same": 35588,
+      "other_split": 17218,
+      "other_leaf": 10697,
+      "stop": 1,
+      "total": 63504,
+      "changed": 27916,
+      "rate": 0.43959435626102294
+    },
+    {
+      "k": 0.725,
+      "same": 35309,
+      "other_split": 17410,
+      "other_leaf": 10784,
+      "stop": 1,
+      "total": 63504,
+      "changed": 28195,
+      "rate": 0.4439877802973041
+    },
+    {
+      "k": 0.75,
+      "same": 35040,
+      "other_split": 17591,
+      "other_leaf": 10872,
+      "stop": 1,
+      "total": 63504,
+      "changed": 28464,
+      "rate": 0.4482237339380197
+    },
+    {
+      "k": 0.775,
+      "same": 34807,
+      "other_split": 17754,
+      "other_leaf": 10942,
+      "stop": 1,
+      "total": 63504,
+      "changed": 28697,
+      "rate": 0.4518927941546989
+    },
+    {
+      "k": 0.8,
+      "same": 34554,
+      "other_split": 17922,
+      "other_leaf": 11027,
+      "stop": 1,
+      "total": 63504,
+      "changed": 28950,
+      "rate": 0.45587679516250945
+    },
+    {
+      "k": 0.825,
+      "same": 34343,
+      "other_split": 18073,
+      "other_leaf": 11087,
+      "stop": 1,
+      "total": 63504,
+      "changed": 29161,
+      "rate": 0.4591994205089443
+    },
+    {
+      "k": 0.85,
+      "same": 34187,
+      "other_split": 18196,
+      "other_leaf": 11120,
+      "stop": 1,
+      "total": 63504,
+      "changed": 29317,
+      "rate": 0.4616559586797682
+    },
+    {
+      "k": 0.875,
+      "same": 33990,
+      "other_split": 18312,
+      "other_leaf": 11201,
+      "stop": 1,
+      "total": 63504,
+      "changed": 29514,
+      "rate": 0.4647581254724112
+    },
+    {
+      "k": 0.9,
+      "same": 33782,
+      "other_split": 18451,
+      "other_leaf": 11270,
+      "stop": 1,
+      "total": 63504,
+      "changed": 29722,
+      "rate": 0.4680335097001764
+    },
+    {
+      "k": 0.925,
+      "same": 33639,
+      "other_split": 18539,
+      "other_leaf": 11325,
+      "stop": 1,
+      "total": 63504,
+      "changed": 29865,
+      "rate": 0.47028533635676495
+    },
+    {
+      "k": 0.95,
+      "same": 33476,
+      "other_split": 18665,
+      "other_leaf": 11362,
+      "stop": 1,
+      "total": 63504,
+      "changed": 30028,
+      "rate": 0.4728521038044848
+    },
+    {
+      "k": 0.975,
+      "same": 33325,
+      "other_split": 18758,
+      "other_leaf": 11420,
+      "stop": 1,
+      "total": 63504,
+      "changed": 30179,
+      "rate": 0.4752299067775258
+    },
+    {
+      "k": 1.0,
+      "same": 33215,
+      "other_split": 18836,
+      "other_leaf": 11452,
+      "stop": 1,
+      "total": 63504,
+      "changed": 30289,
+      "rate": 0.4769620811287478
+    },
+    {
+      "k": 1.25,
+      "same": 32050,
+      "other_split": 19600,
+      "other_leaf": 11852,
+      "stop": 2,
+      "total": 63504,
+      "changed": 31454,
+      "rate": 0.4953073822121441
+    },
+    {
+      "k": 1.5,
+      "same": 31444,
+      "other_split": 19938,
+      "other_leaf": 12120,
+      "stop": 2,
+      "total": 63504,
+      "changed": 32060,
+      "rate": 0.5048500881834215
+    },
+    {
+      "k": 2.0,
+      "same": 30865,
+      "other_split": 20237,
+      "other_leaf": 12400,
+      "stop": 2,
+      "total": 63504,
+      "changed": 32639,
+      "rate": 0.5139676240866717
+    }
+  ],
+  "audits": 6480,
+  "histories": 36
+}

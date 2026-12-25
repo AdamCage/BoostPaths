@@ -14,6 +14,8 @@
 
 **[030. Повторный подбор и новые разбиения](research/030.md)**. После трёх новых разбиений и подбора всех методов shuffle и LightGBM выиграли по 11 задач. Разность −0,000620 меняет знак без diabetes.
 
+**[031. Шум без памяти](research/031.md)**. При сопоставимой частоте смены разбиений шум без истории выиграл у shuffle на 0,000961 ожидаемого Log Loss в 192 симуляциях.
+
 ## Когда полезна история поправок?
 
 **[Итоги экспериментов 021–028](research/leafwise-findings.md)** · [Сравнение на 22 новых задачах](research/028.md) · [Источники и лицензии](research/holdout-sources.md)
@@ -109,6 +111,7 @@
 | 028. Новые задачи UCI | [Протокол](research/protocols/028.md) | [Отчёт](research/028.md), [численные результаты](results/028) |
 | 029. Роль случайного запуска и настроек | [Протокол](research/protocols/029.md) | [Отчёт](research/029.md), [результаты](results/029), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.10.0) |
 | 030. Повторный подбор и новые разбиения | [Протокол](research/protocols/030.md) | [Отчёт](research/030.md), [результаты](results/030), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.11.0) |
+| 031. Шум без памяти | [Протокол](research/protocols/031.md) | [Отчёт](research/031.md), [результаты](results/031), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.12.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

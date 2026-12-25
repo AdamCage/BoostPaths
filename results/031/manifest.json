@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "research/protocols/031.md": "71d81cc14a2304bccc3a3f9a3f526acbfd9b016b7493acbd2281b2499e88d445",
+    "research/protocols/026.md": "90cdd98883b518a98732351f1337ebf77694460e6f47e15056f77768783b2515",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/priority_study.py": "f6c12c44f2ee39097de83dbd95ae1fe05512eb7cf514046f809c956905df7a66",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/random_priority_calibration.py": "b0aabd383bb4b0be6bf05a9209b298a9741fa9f96dee911b3c86407d82c7e111",
+    "src/boostpaths/random_priority_study.py": "3b9ec3bf7e07809e7a306da8276e0acb766db44f63b6d79576a0a96307f16102",
+    "calibration.lock.json": "959358209f7d3ef54a372e8c9b1d95b819dfb7c7bdea1957f7fe964d99e3f7dc",
+    "calibration.csv": "daeb73d223b6b2ce1d5e1204975a8f4bcb7ace33f367eee21bd4cc12d9b131fb",
+    "calibration.json": "3cbd6a92db52e96867769ef3087df8a1d3d080b6beb9f68295ae5e6f96b9c221"
+  },
+  "started_utc": "2026-12-25T10:50:07.140602+00:00",
+  "jobs": 7,
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2"
+  },
+  "finished_utc": "2026-12-25T10:50:26.456787+00:00",
+  "files": {
+    "metrics.csv": "04790a89ff94f6bfdf13903c9ba189656d5d1e38e07efdda941e32c7a8092c32",
+    "histories.csv": "9987dbac65d3a7c249d9600711f2bb7a2d10a4e0e455f9772bd56fb081dc1870",
+    "events.csv": "999f6de7d7988d97f598d90d6d8a6a897b6291734568d9eddebe5dd50232f41f",
+    "summary.json": "deca8adeeefb59645f37c533730ffaa149ba053945391e9e02418bdc4d5d468f",
+    "linear.npz": "ea7e402d3ff35dc481008c77c4921bb3e1ba2f38fd9140129191ab692bf8c3d8",
+    "interaction.npz": "0e826276569bfbc43dfdafaf735cd50e1b88f7f1d9a0a2b50e3407a0255085d9",
+    "credit.npz": "bf12d7c9453235501d3b99db4ab36c917ef3cbbb8d594417759b269bd638b1f3"
+  }
+}
