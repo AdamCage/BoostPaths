@@ -10,7 +10,11 @@
 
 ## Насколько устойчив скоринг во времени?
 
-[План проверки](research/temporal-plan.md) · [Что измеряем](research/temporal-metrics.md)
+[Итоги 036–041](research/temporal-findings.md) · [План проверки](research/temporal-plan.md) · [Что измеряем](research/temporal-metrics.md) · [Данные и интерактивный отчёт](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip)
+
+![Разрыв ROC-AUC на двух кредитных выборках](results/041/ranking.png)
+
+Для сравнения по годам распакуйте архив и откройте `results/041/credit.html` локально. Выберите период теста и «Профили LightGBM», чтобы увидеть помесячную динамику на тесте и двух холдаутах.
 
 **[036. Четыре периода без дрейфа](research/036.md)**. У LightGBM в консервативном режиме разрыв Train–Holdout уменьшился с 0,1416 до 0,0659. При одинаковых параметрах большая кривизна связана с дополнительным разрывом Test–Train на 0,000613.
 
@@ -21,6 +25,8 @@
 **[039. Прямой штраф в LightGBM](research/039.md)**. Кривизна снизилась на 81%. Разрыв с обучением сократился при ухудшении потерь и на обучении, и на холдауте. Совместный критерий устойчивости не выполнен.
 
 **[040. Случайные приоритеты при дрейфе](research/040.md)**. Одна перестановка несколько снизила тестовую и будущую потери относительно среднего 64 штрафов. Убедительного уменьшения разброса четырёх потерь нет.
+
+**[041. Выдачи SBA и Prosper](research/041.md)**. Свободный LightGBM терял в среднем 0,098 и 0,124 ROC-AUC между обучением и дальним холдаутом. Связь кривизны с нестабильностью зависит от источника и от первого дерева.
 
 ## Почему помогла перестановка поправок?
 
@@ -154,6 +160,7 @@
 | 038. Прогноз будущего разрыва | [Протокол](research/protocols/038.md) | [Отчёт](research/038.md), [результаты](results/038), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.19.0) |
 | 039. Прямой штраф в LightGBM | [Протокол](research/protocols/039.md) | [Отчёт](research/039.md), [результаты](results/039), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.20.0) |
 | 040. Случайные приоритеты при дрейфе | [Протокол](research/protocols/040.md) | [Отчёт](research/040.md), [результаты](results/040), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.21.0) |
+| 041. Выдачи SBA и Prosper | [Протокол](research/protocols/041.md) | [Отчёт](research/041.md), [результаты](results/041), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.22.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

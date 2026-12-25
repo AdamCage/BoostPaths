@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoostPaths · 041 · Устойчивость скоринга</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e44;background:#f3f6f7;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,96%);margin:0 auto 46px}header{background:#102f45;color:white;padding:28px 0 42px}header div{width:min(1160px,91%);margin:auto}h1{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:10px 0}
+h2{font-size:20px;margin:0 0 5px}p{margin:4px 0 10px;color:#4a6276}header p{color:#d5e6f1;margin:0}
+small{font-size:12px;letter-spacing:1.9px;color:#82dfcd;font-weight:700}
+section,nav{background:white;border:1px solid #dfe7ed;border-radius:12px;padding:20px 24px;margin-top:14px}
+nav{display:grid;grid-template-columns:1.05fr 1.45fr 1.7fr 1fr;gap:14px;margin-top:-22px}
+label{color:#475f72;font-size:13px;font-weight:600;min-width:0}select{width:100%;margin-top:5px;border:1px solid #c0cfda;background:#f9fbfc;color:#16344b;padding:10px;border-radius:6px;font:600 14px "Segoe UI",sans-serif}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}section{min-width:0}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;white-space:nowrap;width:100%}td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #e6ecf0}th{font-size:12px;color:#465f70}th:first-child,td:first-child{text-align:left;padding-left:1px}th:last-child,td:last-child{padding-right:1px}tbody tr:hover{background:#f2f8f8}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px "Segoe UI",sans-serif;fill:#536a7b}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#key{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13px;font-weight:600;margin:6px 0}
+.meta{color:#597084;font-size:13px;line-height:1.48;margin:12px 0 0}#note{background:#e8f4f2;color:#19554c;padding:9px 14px;border-radius:6px;font-size:14px}
+footer{padding:10px 16px;font-size:13px;color:#53697c}
+@media(max-width:910px){.grid{grid-template-columns:1fr;gap:0}nav{grid-template-columns:1fr 1fr}section,nav{padding:16px}}
+@media(max-width:530px){nav{grid-template-columns:1fr;gap:7px}.scroll{padding-bottom:4px}main{width:97%}section{padding:14px}td,th{padding:7px 4px}#key,#cohorts table{font-size:12px}#chart text{font-size:17px}#timeline text{font-size:24px}#values td:first-child,#values th:first-child{position:sticky;left:0;background:white;white-space:normal;min-width:90px}}
+</style></head>
+<body><header><div><small>BOOSTPATHS &nbsp; / &nbsp; ИССЛЕДОВАНИЕ 041</small>
+<h1>Как меняется качество скоринга на новых выдачах</h1>
+<p>Одна модель на обучении, валидации, тесте и двух следующих когортах. В отчёте только агрегаты.</p>
+</div></header>
+<main><nav aria-label="Фильтры отчёта">
+<label>Источник<select id="source"><option value="sba">SBA · малый бизнес</option><option value="prosper">Prosper · займы</option></select></label>
+<label>Период теста<select id="window"></select></label>
+<label>Сравнение<select id="family"><option value="profiles">Профили LightGBM</option><option value="tuned">Штраф в LightGBM</option><option value="split">Приоритеты разбиений</option></select></label>
+<label>Метрика<select id="metric"><option value="loss">Log Loss</option><option value="auc">ROC-AUC</option><option value="gini">Gini</option><option value="brier">Brier</option><option value="calibration">Смещение</option><option value="slope">Наклон</option></select></label>
+</nav>
+<div class="grid"><section><h2 id="heading"></h2><p id="desc"></p><div id="key"></div><div class="scroll"><div class="plot" id="chart"></div></div><p id="note"></p></section>
+<section><h2>Состав когорт</h2><p id="outcome"></p><div class="scroll" id="cohorts"></div><p class="meta" id="drift"></p></section></div>
+<section><h2>По периодам</h2><p>Первые пять значений относятся к выбранной метрике. Разрыв AUC равен ROC-AUC на обучении минус ROC-AUC на дальнем холдауте. S и |Δ| рассчитаны по Log Loss.</p>
+<div class="scroll" id="values"></div><p class="meta">S — стандартное отклонение потерь на Train, Validation, Test и дальнем холдауте. |Δ| — модуль разности дальнего холдаута и теста. Сначала считаем показатели для каждого запуска. В среднем по окнам S и |Δ| нельзя восстановить из столбцов со средними потерями.</p></section>
+<section id="months"><h2>Помесячная динамика</h2><p>Показаны замороженные лидеры валидации для каждого профиля LightGBM. Вертикальные линии отделяют следующие когорты выдачи.</p><div class="scroll"><div class="plot" id="timeline"></div></div></section>
+<footer>Окна перекрываются. Выборки включают выданные кредиты. У SBA ключ заёмщика приблизительный. Исходы разных источников и сроки наблюдения различаются. Оценки описывают исторические данные и не задают правил выдачи.</footer>
+</main><script>
+"use strict";
+const raw=__REPORT__;
+const rows=k=>raw[k].map(a=>Object.fromEntries(raw[k+"_keys"].map((f,i)=>[f,a[i]])));
+const windowsData=rows("windows"), driftData=rows("drift"), monthData=rows("monthly");
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const methods={profiles:["free","bounded","conservative"],tuned:["lgb_standard","lgb_history","lgb_zero"],split:["standard","one","avg64","gaussian","expected"]};
+const labels={free:"Свободный", bounded:"Глубина до 4",conservative:"Консервативный",lgb_standard:"Обычная цель",lgb_history:"История",lgb_zero:"Нулевой центр",standard:"Без штрафа",one:"Одна перестановка",avg64:"Среднее 64",gaussian:"Шум",expected:"Средний штраф"};
+const colors=["#bc4a23","#345caa","#00766e","#8d4a9f","#8b690d"];
+const help={loss:"Log Loss · меньше лучше",auc:"ROC-AUC · больше лучше",gini:"Gini · больше лучше",brier:"Brier · меньше лучше",calibration:"Прогноз минус доля событий · ориентир 0",slope:"Наклон калибровки · ориентир 1"};
+const names=["Train","Validation","Test","Ближний","Дальний"], phases=["train","validation","test","near","far"];
+const avg=x=>x.reduce((s,n)=>s+n,0)/x.length;
+const fmt=(x,n=4)=>x==null?"—":x.toFixed(n).replace(".",",").replace("-","−");
+const date=m=>Math.floor(m/12)+"-"+String(m%12+1).padStart(2,"0");
+const label=(s,i)=>s==="sba"?String(2007+i):"2011 H"+(i+1);
+const dot=i=>'<span class="swatch" style="background:'+colors[i]+'"></span>';
+const table=(cols,data)=>"<table><thead><tr>"+cols.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+data.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+function plot(id,series,ticks,borders=[]){
+ const many=id==="timeline", W=many?1030:640,H=many?252:258;
+ const all=series.flat().filter(Number.isFinite), bottom=Math.min(...all), top=Math.max(...all);
+ const pad=Math.max((top-bottom)*.13,.00003), low=bottom-pad, high=top+pad;
+ const x=i=>84+i*(W-125)/(ticks.length-1),y=d=>H-38-(d-low)/(high-low)*(H-58);
+ let svg='<svg role="img" aria-label="'+help[val("metric")]+'" viewBox="0 0 '+W+" "+H+'">';
+ if(!many)svg+='<rect x="'+x(2.5)+'" width="'+(W-x(2.5)-8)+'" y="12" height="'+(H-42)+'" fill="#ebf5f4"/>';
+ for(let i=0;i<5;i++){let d=low+(high-low)*i/4;svg+='<path stroke="#dce5eb" d="M75 '+y(d)+'H'+(W-20)+'"/><text x="66" y="'+(y(d)+4)+'" text-anchor="end">'+fmt(d,high-low<.002?5:4)+'</text>';}
+ for(let i of borders)svg+='<path stroke="#869aa9" stroke-dasharray="4,4" d="M'+x(i)+' 12V'+(H-33)+'"/>';
+ ticks.forEach((v,i)=>{if(!many || i%Math.ceil(ticks.length/(innerWidth<531?5:9))===0)svg+='<text x="'+x(i)+'" y="'+(H-9)+'" text-anchor="middle">'+v+'</text>';});
+ series.forEach((line,j)=>{
+  let points="",marks="";
+  line.forEach((v,i)=>{if(v===null)return;points+=x(i)+","+y(v)+" ";marks+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(many?3.5:5)+'" stroke="white" fill="'+colors[j]+'"><title>'+labels[methods[val("family")][j]]+" · "+ticks[i]+" · "+fmt(v,6)+'</title></circle>';});
+  svg+='<polyline points="'+points+'" fill="none" stroke="'+colors[j]+'" stroke-width="'+(many?2.2:2.7)+'" stroke-linejoin="round"/>'+marks;
+ });
+ el(id).innerHTML=svg+"</svg>";
+}
+function render(){
+ const s=val("source"), w=val("window"),family=val("family"),metric=val("metric"), list=methods[family];
+ const filter=r=>r.source===s&&(w==="all"||r.window===Number(w));
+ const records=windowsData.filter(filter),drift=driftData.filter(filter);
+ const title=s==="sba"?"SBA 7(a)":"Prosper";
+ const periods=phases.map(p=>drift.filter(r=>r.period===p));
+ const terms=periods.map((g,i)=>w==="all"?names[i]:names[i]+" · "+date(g[0].begin)+" — "+date(g[0].end-1));
+ el("heading").textContent=title+" · "+(w==="all"?"среднее по "+(s==="sba"?"14 окнам":"двум окнам"):"тест "+label(s,Number(w)));
+ el("desc").textContent=help[metric]+". Холдауты "+(s==="sba"?"через один и два года.":"через 6 и 12 месяцев.");
+ el("key").innerHTML=list.map((m,i)=>"<span>"+dot(i)+labels[m]+"</span>").join("");
+ const get=(m,h,f)=>avg(records.filter(r=>r.method===m&&r.horizon===h).map(r=>r[f]));
+ const lines=list.map(m=>phases.map((p,i)=>get(m,p==="near"?"near":"far",(i<3?p:"holdout")+(metric==="loss"?"":"_"+metric))));
+ plot("chart",lines,names);
+ el("values").innerHTML=table(["Метод",...names,"Разрыв AUC","S","|Δ|"],list.map((m,i)=>[dot(i)+labels[m],...lines[i].map(a=>fmt(a,5)),fmt(get(m,"far","train_auc")-get(m,"far","holdout_auc"),5),fmt(get(m,"far","spread"),5),fmt(get(m,"far","absolute"),5)]));
+ el("outcome").textContent=s==="sba"?"Списание в первые 24 месяца после выдачи.":"Закрытие со статусом Chargedoff или Defaulted за первый год.";
+ const sub=family==="split"?"sub_":"";
+ el("cohorts").innerHTML=table(["Период",w==="all"?"Ср. строк":"Строк","События","PSI"],periods.map((g,i)=>[terms[i],Math.round(avg(g.map(a=>a[sub+"n"]))).toLocaleString("ru"),fmt(100*avg(g.map(a=>a[sub+"events"]/a[sub+"n"])),2)+"%",fmt(avg(g.map(a=>a.psi_mean)),3)]));
+ el("drift").textContent="PSI — средний сдвиг признаков относительно полного обучения. В режиме средних каждое окно имеет одинаковый вес. Дата относится к выдаче договора.";
+ el("note").textContent={profiles:"В каждом профиле выбран лучший из восьми запусков по валидации. Модель заморожена до теста.",tuned:"В каждой ветви параметры и длина выбраны по валидации среди 30 вариантов.",split:"Фиксированные настройки. Обучение ограничено 16 000 строками. Для случайных методов усреднены метрики четырёх запусков."}[family];
+ if(family==="profiles"&&w!=="all"){
+  el("months").hidden=false;
+  const monthly=monthData.filter(filter), first=monthly.filter(r=>r.method===list[0]);
+  const per=first.length/3;
+  plot("timeline",list.map(m=>monthly.filter(r=>r.method===m).map(r=>r[metric])),first.map(r=>date(r.month)),[per-.5,2*per-.5]);
+ }else{el("months").hidden=true;el("drift").textContent+=" Для помесячного графика выберите год или полугодие и «Профили LightGBM».";}
+}
+function options(){
+ const s=val("source");
+ el("window").innerHTML='<option value="all">Все окна · среднее</option>'+Array.from({length:s==="sba"?14:2},(_,i)=>'<option value="'+i+'">'+label(s,i)+'</option>').join("");
+ render();
+}
+el("source").addEventListener("change",options);
+matchMedia("(max-width:530px)").addEventListener("change",render);
+for(const id of ["window","family","metric"])el(id).addEventListener("change",render);
+options();
+</script></body></html>

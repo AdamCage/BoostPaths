@@ -6,6 +6,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 ## How stable is credit scoring over time?
 
+The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.
+
 [036](research/036.md). In stationary credit simulations, more curved paths had a 0.000613 larger test–train loss gap within matched LightGBM profiles. Most of it came from better training fit.
 
 [037](research/037.md). Severe covariate drift produced 7.51 percentage points of mean underprediction in conservative LightGBM. Matched curvature did not reliably identify extra deterioration.
@@ -15,6 +17,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 [039](research/039.md). The trajectory penalty cut curvature by 81%. The training-to-holdout gap narrowed while both losses increased. The joint stability criterion failed.
 
 [040](research/040.md). One permutation lowered test and holdout loss compared with the mean of 64 penalties. The joint stability criterion was not met.
+
+[041](research/041.md). On SBA and Prosper, the mean train-to-distant-holdout ROC-AUC gap was 0.098 and 0.124 for the unrestricted profile. A conservative profile narrowed both gaps, mostly through lower training AUC. The link between path curvature and temporal instability did not replicate across sources.
 
 ## Why did shuffled updates rank first?
 
