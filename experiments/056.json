@@ -1,0 +1,79 @@
+{
+  "stage": 56,
+  "series": 0,
+  "role": "simulation_development",
+  "worlds": [
+    "null",
+    "linear",
+    "interaction",
+    "additive",
+    "rare",
+    "proxy"
+  ],
+  "sizes": [
+    128,
+    512,
+    2048
+  ],
+  "dimensions": [
+    10,
+    100
+  ],
+  "repeats": 64,
+  "test": 16384,
+  "steps": [
+    5,
+    20,
+    40,
+    80
+  ],
+  "primary": {
+    "size": 128,
+    "step": 40,
+    "left": "shared",
+    "right": [
+      "plain",
+      "independent",
+      "uniform",
+      "extra",
+      "quadratic",
+      "lgb_extra",
+      "cat_random"
+    ],
+    "direction": "negative_against_each",
+    "require_leave_one_world_sign": true,
+    "rare_margin": 0.001
+  },
+  "modes": [
+    "plain",
+    "shared",
+    "independent",
+    "uniform",
+    "extra",
+    "quadratic",
+    "delete",
+    "delete_half"
+  ],
+  "other": [
+    "constant",
+    "lgb",
+    "lgb_extra",
+    "cat_random",
+    "xgb",
+    "logit",
+    "spline"
+  ],
+  "settings": {
+    "epsilon": 0.1,
+    "tau": 0.25,
+    "depth": 3,
+    "leaves": 6,
+    "min_data": 10,
+    "min_hessian": 1,
+    "l2": 3,
+    "eta": 0.07
+  },
+  "bins": 16,
+  "seed": 56000000,
+  "model_seed": 56010000
+}
