@@ -25,7 +25,9 @@ def _edge(c: Candidate, profiles):
                   feature=c.feature, bin_id=c.bin_id, threshold=c.threshold,
                   n_left=c.n_left, n_right=c.n_right, estimated_right=c.estimated_right,
                   h_left=c.h_left, h_right=c.h_right, status=c.status, raw=c.raw,
-                  actual_cost=c.cost, actual_net=c.net, error=c.error)
+                  actual_cost=c.cost, actual_net=c.net, error=c.error,
+                  direct_net=c.direct_net, recorded_net=c.recorded_net,
+                  arithmetic_error=c.arithmetic_error)
     for j, (name, cfg) in enumerate(zip(POLICIES[1:], profiles[1:], strict=True)):
         delta = c.delta[j] if c.raw is not None else None
         result["delta_" + name] = delta

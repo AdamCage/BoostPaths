@@ -1,0 +1,7 @@
+world,method,delay_interaction,se
+proxy,history,0.125,0.06493281020616497
+proxy,zero,0.03125,0.021921011700381302
+proxy,shuffle,0.1875,0.08873840188021175
+duplicate,history,-0.015625,0.015625
+duplicate,zero,0.0,0.0
+duplicate,shuffle,-0.015625,0.015625

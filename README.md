@@ -8,6 +8,12 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Что остаётся после замены одного порога?
+
+[055. Механизм штрафа](research/055.md) · [Нативная проверка](native/trace.md) · [Данные](results/055)
+
+На одинаковых состояниях LightGBM штраф за историю изменил 183 из 1 063 решений с доступным разбиением. В отдельном опыте с пнями одиночная замена обычно меняла порядок двух соседних шагов. Полный путь со штрафом задерживал переход ко второму полезному признаку примерно на один шаг.
+
 ## Какой бустинг нужно превзойти при 128 метках?
 
 [054. Бюджет разметки](research/054.md) · [Научное ревью 001–053](research/scientific_review/README.md) · [План](research/scientific_review/plan.md) · [Реестр источников](research/development-registry.md)
@@ -232,6 +238,7 @@
 | 052. Четыре движка и малые выборки | [Протокол](research/protocols/052.md) | [Отчёт](research/052.md), [результаты](results/052), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.33.0) |
 | 053. Штраф на реальных выдачах SBA и Prosper | [Протокол](research/protocols/053.md) | [Отчёт](research/053.md), [результаты](results/053), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.34.0) |
 | 054. Бюджет 128 меток и случайность бустинга | [Протокол](research/protocols/054.md) | [Отчёт](research/054.md), [результаты](results/054), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.35.0) |
+| 055. Порог, очередь, остановка и повтор корня | [Протокол](research/protocols/055.md) | [Отчёт](research/055.md), [результаты](results/055), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.36.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

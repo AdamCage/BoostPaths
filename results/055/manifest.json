@@ -1,0 +1,50 @@
+{
+  "stage": 55,
+  "inputs": {
+    "research/protocols/055.md": "c65d40111e3be0ee1533e8aa8dbdaca90e8791a9e01da1743f7b7ba605767632",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "native/build.py": "ecc1aba94551f1db75ec1b6b746a8db4cdaf7c697353a04468486e52be49866f",
+    "native/lightgbm-4.7.0.patch": "a990bf6451f3a9b6b03f6b16060f270e10d037ff45d17b17f134d5ccc0ed4aad",
+    "native/trace.patch": "465da98a11f595c100e88602c022eef9d6ecf563fcad8ba94139ebc00bcec97e",
+    "native/trace.hpp": "923b6b99b368a46b5cd984564f533ec9055f3c31089682ca69629ce3e58bbc19",
+    "native/trace_build.py": "4ba19d4ad5dae7af6e88e585d5fc23d2b30498d73486c2b7cf617ff36c787d5f",
+    "research/figure_055.py": "9b011b8456da50d1a2f33b05343772004051bfce91fe4badcaaa7fe494f70324",
+    "src/boostpaths/trace_capture.py": "2dc73619589bef05885f8f4eea0857a076c10f9efa144bf5261cc4fe9e458046",
+    "src/boostpaths/trace_oracle.py": "f20fb85f260e81af25daef4401ec7205c86ba3d312a0b1ca624059f44e6b2a1a",
+    "src/boostpaths/trace_decisions.py": "07293eafdb94f1740d5072a097d41a2ecc986570bcc7e04887455ca85d03d431",
+    "src/boostpaths/trace_study.py": "aa95f594439dc19296b273089e56142cb0ebdc57aecb8ecde483896cd0e0bd74",
+    "src/boostpaths/trace_costs.py": "e75774bb56f826c9d21ac9d210485cad9d4a15c425ee62dde56f9ce5369ff5dc",
+    "src/boostpaths/stump_control.py": "6760b63433741e0ac4671d2b9a3eeb2a49ede7a7aac1cc86f5af40e9a755653e",
+    "src/boostpaths/mechanism_design.py": "51f1ed1ff899a1aab15093516a0db9222c2c191895aa470c2eab461168b71c5c",
+    "src/boostpaths/stump_study.py": "b9c3b623afb30c850848d7b6bfa65d35579b62a4d9f8cfd3c0517f9416caa92f",
+    "src/boostpaths/mechanism_verify.py": "8e351ee2dce94aebdca162eaa1351da9edc1c35206ccc71d46f8148d64010f2f"
+  },
+  "artifacts": {
+    "observations.jsonl.gz": "f0904b7fe918936c466758ee4abca1602e4003cb993e693d6925d6e8819105c0",
+    "edges.csv.gz": "7b03b4c093892ecd0264be047ea3599fc8c81d1710a260ba17fa1955b3f586d2",
+    "decisions.csv.gz": "2c0849927913aba46485619324c8ca0ce895289be92e7164affc101df4804099",
+    "trace_fits.csv": "69b6bef70dee7c013e02340fb8c418f5c9fd718b9942cb6cc464892bd8c3aaa7",
+    "trace_policy.csv": "1c701571fa668dbf5da20c937c97616bed08d3e9abc68891d967516a13b8723f",
+    "trace_world_policy.csv": "f4da786cadd9db680f677a169361247fb7be20a72eaf08131aeb6a80aa8a8b6a",
+    "trace_source_policy.csv": "74114fb8b6b0f3e52f76b18627d0fdfeaac0a4cb0fcdb3fe65edab83d8dcf088",
+    "trace_world_source_policy.csv": "35456c53d79644ef20e7771c4808fae05d81299deb09c6e90092ea71c9ff2f12",
+    "stumps.csv": "9a49300f847102356bfc6fc041903848b98381c91b716b0d0485067f66c2064e",
+    "matched.csv": "4dfe97fe595eccccb4077b4a57da4bbe6e37d0f44a4e052dfacd67545af1ca3d",
+    "interventions.csv": "b700d8b705741122cdc4eb62735bf3691d2a0b7733b5143e7afc7ff43c9adb19",
+    "delays.csv": "22b4bbe9b554717f4a8a3ac3da88eee3c601f157b5b3cffb087aa2fe7f90b4fa",
+    "paths.jsonl.gz": "0a821bc36fcf2075802066c1085b5486a03ce04e9de40f749539e66cfdfc27f7",
+    "mechanism.png": "3fe36c8c4daf51e1c3b6c077768740d452a517329c4c8a70f4746d80cb5825d3",
+    "costs.csv": "e84254b073bb6daabb7647e414a5f1d502bf8067de6f2e013c8aab67df599d63"
+  },
+  "environment": {
+    "python": "3.13.1",
+    "system": "Windows",
+    "versions": {
+      "numpy": "2.3.2",
+      "scipy": "1.15.2",
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.10.8"
+    },
+    "binary": "3b4a17b49a488a66c830058342b13de6cf731012e7ae4da7125a5596b62e454c"
+  }
+}
