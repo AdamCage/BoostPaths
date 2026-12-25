@@ -1,0 +1,162 @@
+{
+  "histories": 96,
+  "fits": 12288,
+  "forecasts": 2304,
+  "primary": [
+    {
+      "contrast": "spread_fixed_free",
+      "small": 0.1129396841888845,
+      "large": 0.07599579731703208,
+      "delta": 0.03694388687185242,
+      "lower": 0.032883130207879946,
+      "low": 0.0332134597120025,
+      "high": 0.0408479611427379,
+      "passed": 1
+    },
+    {
+      "contrast": "restriction_gain",
+      "small": 0.01358028507560124,
+      "large": 0.005739396193988079,
+      "delta": 0.007840888881613162,
+      "lower": 0.00590248513903274,
+      "low": 0.006057749020849383,
+      "high": 0.009680825149424073,
+      "passed": 1
+    },
+    {
+      "contrast": "order_gain",
+      "small": 0.0007970249778254113,
+      "large": -4.4702870856202885e-05,
+      "delta": 0.0008417278486816141,
+      "lower": 0.00013402172039456985,
+      "low": 0.00018798606272807042,
+      "high": 0.0015320412806625573,
+      "passed": 1
+    }
+  ],
+  "practical_1000": false,
+  "count_passed": 1,
+  "excluded": true,
+  "criteria": [
+    {
+      "source": "expected",
+      "control": "zero",
+      "criterion": "relative",
+      "delta": 0.0004644597848486753,
+      "lower": 0.00017258170276323096,
+      "low": 0.0002258542444208179,
+      "high": 0.0007775707199362413,
+      "upper": 0.0008957293439147563,
+      "passed": 0,
+      "excluded": 1
+    },
+    {
+      "source": "expected",
+      "control": "zero",
+      "criterion": "absolute",
+      "delta": 0.012166832534883739,
+      "lower": 0.004046168939065426,
+      "low": 0.005809975917905317,
+      "high": 0.018950032514164113,
+      "upper": 0.020949192231355496,
+      "passed": 0,
+      "excluded": 1
+    },
+    {
+      "source": "expected",
+      "control": "base",
+      "criterion": "relative",
+      "delta": 2.317416633446372e-05,
+      "lower": -1.6090528290251544e-05,
+      "low": -7.903997561042067e-06,
+      "high": 6.261986418830282e-05,
+      "upper": 7.721781519751156e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "base",
+      "criterion": "absolute",
+      "delta": -0.0006970249778254112,
+      "lower": -0.001563763235978618,
+      "low": -0.0013406555811533063,
+      "high": -0.00011434811056282735,
+      "upper": 4.519734758041708e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "shuffle",
+      "criterion": "relative",
+      "delta": 1.6005361921403037e-05,
+      "lower": -2.407355959379473e-05,
+      "low": -1.5679622271298004e-05,
+      "high": 5.67051674016062e-05,
+      "upper": 7.229927614319817e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "shuffle",
+      "criterion": "absolute",
+      "delta": -0.0008526844225559404,
+      "lower": -0.0016671979069049704,
+      "low": -0.001480236537201336,
+      "high": -0.00026597622399978727,
+      "upper": -9.77448614202779e-05,
+      "passed": 1,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "weighted",
+      "criterion": "relative",
+      "delta": -0.0002967125762362036,
+      "lower": -0.0008601225761700318,
+      "low": -0.0007144201726194975,
+      "high": 8.119353576743283e-05,
+      "upper": 0.00019208653340901388,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "weighted",
+      "criterion": "absolute",
+      "delta": -0.006906274527042288,
+      "lower": -0.016406041212282865,
+      "low": -0.014079903083638146,
+      "high": 0.00025331186177554615,
+      "upper": 0.00241163337076487,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "source": "expected",
+      "control": "plugin",
+      "criterion": "relative",
+      "delta": 0.0005006562078877449,
+      "lower": 0.000238883077252152,
+      "low": 0.0002806970301491894,
+      "high": 0.0008053596534864088,
+      "upper": 0.00092324385588373,
+      "passed": 0,
+      "excluded": 1
+    },
+    {
+      "source": "expected",
+      "control": "plugin",
+      "criterion": "absolute",
+      "delta": 0.013878237204989208,
+      "lower": 0.008361529376161319,
+      "low": 0.009363373442899347,
+      "high": 0.019483149385978504,
+      "upper": 0.021541737954506167,
+      "passed": 0,
+      "excluded": 1
+    }
+  ]
+}

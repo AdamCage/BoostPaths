@@ -10,7 +10,7 @@
 
 ## Можно ли заметить ухудшение скоринга до появления меток?
 
-[Итоги 042–046](research/early-findings.md) · [Общий протокол](research/early-plan.md) · [Скачать интерактивный отчёт 045](https://github.com/AdamCage/BoostPaths/releases/download/v0.26.0/BoostPaths-v0.26.0-045.zip)
+[Итоги 042–046](research/early-findings.md) · [Малые выборки 047](research/047.md) · [Общий протокол](research/early-plan.md) · [Скачать интерактивный отчёт 045](https://github.com/AdamCage/BoostPaths/releases/download/v0.26.0/BoostPaths-v0.26.0-045.zip)
 
 ![Сопоставление прогнозов до меток с результатами после раскрытия](results/045/prediction.png)
 
@@ -25,6 +25,8 @@
 **[045. Прогноз до появления исходов](research/045.md)**. При сдвиге долговой нагрузки RMSE изменения относительного качества двух моделей составила 0,007230 с учётом порядка деревьев, 0,007202 без него и 0,004163 по оценке вероятности события. Из десяти условий переноса выполнено ноль.
 
 **[046. Два календаря SBA 504](research/046.md)**. В серии B после калибровки разброс потерь свободной модели снизился с 0,1863 до 0,0895, а дальний Log Loss вырос с 0,0201 до 0,1199. В обоих холдаутах B всего 16 событий, что ограничивает выводы.
+
+**[047. Малые выборки от 1 000 до 10 000 строк](research/047.md)**. При 1 000 доступных меток разрыв AUC Train–H вырос до 0,292 против 0,116 при 10 000. Добавление порядка деревьев к базовой регрессии снизило RMSE на 3,13% только на самом малом бюджете. Прогноз нулевого изменения оказался почти вдвое точнее.
 
 ## Насколько устойчив скоринг во времени?
 
@@ -186,6 +188,7 @@
 | 044. Выбор старта до новых выдач | [Протокол](research/protocols/044.md) | [Отчёт](research/044.md), [результаты](results/044), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.25.0) |
 | 045. Прогноз до появления исходов | [Протокол](research/protocols/045.md) | [Отчёт](research/045.md), [результаты](results/045), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.26.0) |
 | 046. Два календаря SBA 504 | [Протокол](research/protocols/046.md) | [Отчёт](research/046.md), [результаты](results/046), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.27.0) |
+| 047. Малые выборки от 1 000 до 10 000 строк | [Протокол](research/protocols/047.md) | [Отчёт](research/047.md), [результаты](results/047), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.28.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

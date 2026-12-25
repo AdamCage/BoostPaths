@@ -11,7 +11,7 @@ def verify(stage, root=Path(".")):
     if manifest["stage"] != stage or not manifest["files"] or not manifest["inputs"]:
         raise ValueError(f"Bad manifest {stage}")
     docs = [manifest]
-    if stage in (44,45):
+    if stage in (44,45,47):
         docs.append(json.loads((folder/"freeze.json").read_bytes()))
     for doc in docs:
         for field, where in [("inputs",root), ("files",folder)]:
