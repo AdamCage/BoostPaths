@@ -1,0 +1,16 @@
+{
+  "id": "018",
+  "protocol": "research/protocols/018.md",
+  "seed": 180025701,
+  "algorithms": ["catboost", "xgboost", "lightgbm"],
+  "replicates": 48,
+  "worlds": {"null": [0, 0], "repeat": [1, 1], "fade": [1, -1], "new": [0, 1]},
+  "ceilings": [12.5, 25, 50],
+  "window": 3000,
+  "early": 9,
+  "matured": 600,
+  "queries": 400,
+  "iterations": 100,
+  "regressor": {"n_estimators": 48, "min_samples_leaf": 24, "max_features": 1.0},
+  "bootstrap_resamples": 10000
+}

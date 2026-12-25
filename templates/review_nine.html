@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Одна из девяти · BoostPaths 020</title>
+<style>
+:root{color-scheme:light;--ink:#172e42;--muted:#526679;--line:#d7e1e6;--teal:#08685f;--wash:#e6f4f0;--blue:#28578b;--rust:#8b4617}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#f4f7f8;font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,94%);margin:auto;padding:21px 0 32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,37px);line-height:1.13;letter-spacing:-.034em;margin:14px 0 7px}
+h2{font-size:18px;line-height:1.24;letter-spacing:-.015em}
+small,.small{font-size:13px;color:var(--muted)}
+.top,.between,.pair,.action{display:flex;align-items:center;gap:10px}
+.top{color:var(--muted);gap:14px;font-size:13px}
+.brand{font-weight:750;color:var(--ink);font-size:16px;letter-spacing:-.02em}
+.mark{display:inline-grid;grid-template-columns:repeat(3,5px);gap:2px;vertical-align:-2px;margin-right:8px}
+.mark i{height:5px;border-radius:1px;background:var(--teal)}
+.mark i:nth-child(3),.mark i:nth-child(6),.mark i:nth-child(2){background:#91c7bb}
+.mark i:nth-child(5){background:#e2a35a}
+.top span:last-child{margin-left:auto}
+.sub{color:var(--muted);font-size:16px}
+.controls{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.65fr;gap:14px;margin:21px 0 16px}
+label,.label{font-weight:600;font-size:13px}
+label{display:block;color:var(--muted)}
+button,select{background:white;border:1px solid #b8c8d1;border-radius:8px;color:var(--ink);padding:0 10px;cursor:pointer;font:600 14px/1.25 "Segoe UI",system-ui,sans-serif;min-height:40px}
+select{display:block;width:100%;margin-top:5px;padding-right:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3475cd;outline-offset:3px}
+button:hover:enabled,select:hover{border-color:var(--teal)}
+button[disabled]{opacity:.55;cursor:default}
+.pair{gap:5px;margin-top:5px}
+.pair select{margin-top:0;text-align:center;min-width:0}
+.pair button{padding:0;width:40px;flex-shrink:0;font-size:21px;font-weight:400}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 309px;gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 2px 6px #19344a05;overflow:hidden}
+.between,.action{justify-content:space-between}
+.heading{padding:15px 18px 13px}
+.status{color:var(--teal);font-size:13px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;border-top:1px solid #e1e8ec;padding:0 11px;height:42px}
+thead th{height:39px;background:#f7f9fa;font-size:12px;color:var(--muted);font-weight:600;line-height:1.24}
+th:first-child{text-align:left;padding-left:17px}
+td:last-child,th:last-child{padding-right:17px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f1f8f8}
+tbody tr.active{background:var(--wash);box-shadow:inset 4px 0 var(--teal)}
+tbody label{display:flex;align-items:center;gap:8px;height:40px;cursor:pointer;color:var(--ink);font-size:14px}
+input[type=radio]{accent-color:var(--teal);margin:0;width:16px;height:16px}
+.metric{width:24%}
+.meter{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.track{flex:1;background:#e6edf1;height:6px;border-radius:4px;overflow:hidden;min-width:20px}
+.track i{display:block;height:100%;background:#83a7bd;border-radius:4px}
+.meter output{min-width:61px}
+.suggested{color:var(--teal);font-weight:700}
+.suggested i{background:var(--teal)}
+.foot{border-top:1px solid var(--line);padding:11px 17px;font-size:12px;color:var(--muted)}
+.hint,.decision{padding:18px}
+.hint{background:#f9fbfc}
+.hint p{margin:10px 0 14px;font-size:14px;color:var(--muted)}
+.decision{border-top:1px solid var(--line)}
+.decision p{font-size:14px;color:var(--muted);margin:9px 0 15px}
+.hint button,.decision button{width:100%}
+.hint button{border:1px solid #94beb5;color:var(--teal)}
+.primary{background:var(--teal);color:white;border-color:var(--teal);min-height:43px}
+.primary:hover:enabled{background:#07574f}
+.primary:disabled{background:#dae4e8;color:#496071;opacity:1;border-color:#dae4e8}
+.key{color:var(--teal);font-weight:700}
+.result{font-size:13px;margin:10px 0;padding:10px 11px;background:#eff5fb;border-radius:8px;color:#294a69}
+.result.fade{background:#fcf2e7;color:#76431f}
+.result b{display:block;font-size:14px;margin-bottom:3px}
+.repeat{color:var(--blue)}
+.fade{color:var(--rust)}
+.best{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.details{margin:14px 0;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;font-size:14px;display:list-item}
+details p{max-width:92ch;margin:9px 0;font-size:14px}
+#answerNote{font-size:13px}
+@media(min-width:1001px) and (max-width:1150px){
+.layout{grid-template-columns:minmax(0,1fr) 278px}
+th,td{padding:0 7px}
+.meter{gap:6px}
+}
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+aside{display:grid;grid-template-columns:1fr 1fr}
+.decision{border-top:0;border-left:1px solid var(--line)}
+.controls{grid-template-columns:1fr 1.1fr 1fr;gap:10px}
+.controls label:last-child{grid-column:1/-1}
+}
+@media(max-width:690px){
+.top{gap:7px;font-size:12px}.top span:last-child{display:none}
+main{padding-top:16px;width:calc(100% - 24px)}
+.sub{font-size:14px}
+.controls{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px}
+.controls label:nth-child(2){grid-column:1/-1;grid-row:2}
+.pair button{width:32px}
+.pair select{padding:0 1px}
+.pair{gap:3px}
+button,select{font-size:13px;padding:0 6px}
+table,tbody label{font-size:13px}
+th,td{padding:0 4px}
+thead th{font-size:11px}
+th:first-child{padding-left:9px}
+td:last-child,th:last-child{padding-right:8px}
+.heading{padding:12px 10px;gap:5px}
+h2{font-size:16px}
+.status{font-size:12px}
+.metric{width:auto}
+.revenue,.track,.revealed .volume,.revealed .relative{display:none}
+tbody label{gap:4px}
+.meter output{min-width:0}
+aside{display:block}
+.decision{border-left:0;border-top:1px solid var(--line)}
+.hint,.decision,.foot{padding:12px}
+}
+@media(max-width:390px){
+.top{font-size:11px}.heading{flex-wrap:wrap}
+table,tbody label{font-size:12px}
+.pair button{width:26px}
+input[type=radio]{width:14px;height:14px}
+.pair select{font-size:12px}
+thead th{font-size:10px}
+}
+@media(max-width:350px){.relative{display:none}.controls{grid-template-columns:1fr}.controls label:nth-child(2){grid-row:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top">
+<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>BoostPaths</span>
+<span>Эксперимент 020</span><span>576 групп · Синтетические данные</span>
+</div>
+<h1>Какую заявку проверить первой?</h1>
+<p class="sub">Лимит вырос с 25 до 50 млн. Выберите одну из первых девяти заявок, где прогноз модели может сильнее всего отличаться от истинной вероятности.</p>
+</header>
+<section class="controls" aria-label="Настройки эксперимента">
+<label for="engine">Скоринг<select id="engine"><option value="catboost">CatBoost</option><option value="xgboost">XGBoost</option><option value="lightgbm">LightGBM</option></select></label>
+<label for="law">Механизм риска<select id="law"><option value="credit">Исходный · credit</option><option value="threshold">Пороговый · threshold</option></select></label>
+<div>
+<label for="rep">Повтор</label>
+<div class="pair">
+<button type="button" id="prev" aria-label="Предыдущий повтор">‹</button>
+<select id="rep"></select>
+<button type="button" id="next" aria-label="Следующий повтор">›</button>
+</div>
+</div>
+<label for="method">Метод отбора<select id="method"></select></label>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="tableTitle">
+<div class="heading between">
+<h2 id="tableTitle">Девять заявок</h2>
+<span class="status" id="status">До раскрытия ошибок</span>
+</div>
+<table id="grid" aria-labelledby="tableTitle" aria-describedby="legend">
+<thead>
+<tr>
+<th scope="col">№</th>
+<th class="volume" scope="col">Сумма<br>млн</th>
+<th class="revenue" scope="col">Выручка<br>млн</th>
+<th class="relative" scope="col">Сумма /<br>выручка</th>
+<th scope="col">Прогноз<br>модели</th>
+<th class="metric" scope="col">Балл<br>метода</th>
+<th class="oracle repeat" scope="col" hidden>Ошибка<br>repeat</th>
+<th class="oracle fade" scope="col" hidden>Ошибка<br>fade</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="foot" id="legend"></div>
+</section>
+<aside class="panel" aria-label="Сравнение с методом">
+<section class="hint">
+<div class="between"><h2>Выбор метода</h2><strong id="pick" class="key"></strong></div>
+<p id="description"></p>
+<button type="button" id="accept">Выбрать эту заявку</button>
+</section>
+<section class="decision">
+<div role="status" aria-live="polite">
+<h2 id="yourChoice">Ваш выбор</h2>
+<p id="choiceInfo"></p>
+<div id="answers" hidden>
+<div id="repeat" class="result"></div>
+<div id="fade" class="result fade"></div>
+<p id="answerNote"></p>
+</div>
+</div>
+<button type="button" class="primary" id="toggle" aria-expanded="false" aria-controls="answers" disabled>Показать ошибки</button>
+</section>
+</aside>
+</div>
+<details class="details">
+<summary>Откуда известны ошибки и почему их две?</summary>
+<p>Прогноз скоринга и все баллы методов доступны до появления исходов. Диагностика обучалась на предыдущем расширении с 12,5 до 25 млн. Порядок заявок в таблице всегда исходный. Номера заявок и повторов начинаются с 1, в файлах эксперимента с 0.</p>
+<p>В симуляции можно вычислить истинную вероятность события. При повторном росте эффекта суммы (repeat) множитель шансов относительно базового закона возрастает с 2 при 25 млн до 4 при 50 млн. При ослаблении эффекта (fade) множитель снижается с 2 до 1. У одних и тех же заявок прогнозы и баллы методов одинаковы в обоих сценариях.</p>
+<p>Ошибка — модуль разности прогноза и истинной вероятности, в процентных пунктах. Успех означает, что выбрана заявка с наибольшей ошибкой. При равенстве точных значений выбирается меньший номер. Реальные исходы этих девяти компаний не наблюдались и не моделировались.</p>
+<p>Страница работает локально. Данные и формулы относятся только к эксперименту 020. Результаты не устанавливают кредитоспособность реальных компаний.</p>
+</details>
+<noscript>Для сравнения заявок нужен JavaScript. Страница работает без подключения к сети.</noscript>
+</main>
+<script type="application/json" id="experiment">__NINE_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("experiment").textContent);
+const methods = {
+  challenger: ["Сравнение с логистической моделью", "Расхождение прогноза скоринга с прогнозом логистической регрессии.", "п.п."],
+  ordered: ["Траектория · исходный порядок", "Ожидаемое смещение прогноза по модулю. Учтены контекст, листья, величина и порядок поправок.", "п.п."],
+  ratio: ["Сумма / выручка", "Чем больше доля запрошенной суммы в выручке, тем выше балл.", "%"],
+  context: ["Контекст заявки", "Ожидаемое смещение по модулю. Учтены финансовые коэффициенты, масштаб и прогноз при прежнем лимите.", "п.п."],
+  permuted: ["Траектория · перемешанный порядок", "В расчёте признаков траектории порядок деревьев перемешан. Итоговый прогноз сохранён.", "п.п."],
+  forest: ["Сравнение с ExtraTrees", "Расхождение прогноза скоринга с прогнозом дополнительной модели ExtraTrees.", "п.п."],
+  score: ["Прогноз скоринга", "Выбирается заявка с наибольшей прогнозируемой вероятностью события.", "%"],
+  step: ["Шаг относительно лимита", "Разница между суммой запроса и прежним лимитом 25 млн, делённая на выручку.", "%"],
+  amount: ["Сумма заявки", "Выбирается самый большой запрос в денежном выражении.", "млн"]
+};
+const scenarios = ["repeat", "fade"];
+const num = (x, digits=2) => x.toFixed(digits).replace(".", ",");
+const pct = x => num(100*x) + "%";
+const points = x => num(100*x) + " п.п.";
+const label = i => "№ " + (i+1);
+const rows = [];
+let panel, requests, selected = null, revealed = false;
+for (let i=0; i<data.histories; ++i) {
+  $("rep").add(new Option((i+1)+" из "+data.histories, i));
+}
+for (const [id, info] of Object.entries(methods)) $("method").add(new Option(info[0], id));
+for (let i=0; i<9; ++i) {
+  const tr = $("rows").insertRow();
+  tr.innerHTML = '<th scope="row"><label><input type="radio" name="request" aria-label="Заявка '+(i+1)+'">'+(i+1)+'</label></th>'+
+    '<td class="volume"></td><td class="revenue"></td><td class="relative"></td><td></td>'+
+    '<td class="metric"><div class="meter"><div class="track" aria-hidden="true"><i></i></div><output></output></div></td>'+
+    '<td class="oracle repeat" hidden></td><td class="oracle fade" hidden></td>';
+  const radio = tr.querySelector("input");
+  radio.onchange = () => choose(i);
+  tr.onclick = event => {
+    if (!event.target.closest("label")) {
+      radio.focus({preventScroll:true});
+      choose(i);
+    }
+  };
+  rows.push(tr);
+}
+function choose(index) {
+  selected = index;
+  update();
+}
+function loadPanel() {
+  panel = data.groups[[$("engine").value, $("rep").value, $("law").value].join("-")];
+  requests = panel.rows.map(row => Object.fromEntries(data.fields.map((name, j) => [name, row[j]])));
+  selected = null;
+  revealed = false;
+  $("prev").disabled = $("rep").selectedIndex === 0;
+  $("next").disabled = $("rep").selectedIndex === data.histories-1;
+  update();
+}
+function update() {
+  const method = $("method").value;
+  const pick = panel.picks[method];
+  const unit = methods[method][2];
+  const peak = requests[pick][method];
+  const err = (s,i) => Math.abs(requests[i].q-panel.truth[s].p[i]);
+  $("status").textContent = revealed ? "Показаны ошибки симулятора" : "До раскрытия ошибок";
+  $("grid").classList.toggle("revealed",revealed);
+  $("grid").querySelectorAll(".oracle").forEach(cell => {cell.hidden = !revealed;});
+  rows.forEach((tr,i) => {
+    const row = requests[i], cells = tr.cells;
+    tr.querySelector("input").checked = selected === i;
+    tr.classList.toggle("active",selected === i);
+    cells[1].textContent = num(row.amount);
+    cells[2].textContent = num(row.revenue);
+    cells[3].textContent = pct(row.ratio);
+    cells[4].textContent = pct(row.q);
+    const value = row[method];
+    cells[5].classList.toggle("suggested",i === pick);
+    tr.querySelector(".track i").style.width = (peak ? value/peak*100 : 0)+"%";
+    tr.querySelector("output").textContent = num(value * (unit==="млн" ? 1 : 100));
+    scenarios.forEach((s,j) => {
+      cells[6+j].textContent = revealed ? num(100*err(s,i)) : "";
+      cells[6+j].classList.toggle("best",revealed && i===panel.truth[s].best);
+    });
+  });
+  $("legend").textContent = (revealed ? "Ошибки в п.п. Максимум в каждом сценарии подчёркнут. " :
+    "Зелёным выделен наибольший балл. ") + "Единица балла — " + unit +
+    (unit === "п.п." ? " " : ". ") + "Расчёт до округления.";
+  $("pick").textContent = label(pick);
+  $("description").textContent = methods[method][1] + (method==="challenger" ?
+    " Для "+label(pick)+" логистическая модель даёт "+pct(requests[pick].logistic)+"." :
+    method==="forest" ? " Для "+label(pick)+" ExtraTrees даёт "+pct(requests[pick].trees)+"." : "");
+  $("accept").textContent = selected===pick ? "Выбрана заявка "+label(pick) : "Выбрать "+label(pick);
+  $("accept").disabled = selected===pick;
+  $("yourChoice").textContent = selected===null ? "Ваш выбор" : "Ваш выбор · "+label(selected);
+  $("choiceInfo").textContent = selected===null ?
+    "Отметьте одну строку в таблице или примите выбор метода. Затем сравните ошибки в двух сценариях." :
+    "Запрос "+num(requests[selected].amount)+" млн. Прогноз скоринга "+pct(requests[selected].q)+".";
+  $("toggle").disabled = selected===null;
+  $("toggle").textContent = revealed ? "Скрыть ошибки" : "Показать ошибки";
+  $("toggle").setAttribute("aria-expanded",String(revealed));
+  $("answers").hidden = !revealed;
+  for (const s of scenarios) {
+    $(s).replaceChildren();
+    if (!revealed) continue;
+    const best = panel.truth[s].best;
+    const title = document.createElement("b");
+    title.textContent = (s==="repeat" ? "Рост · repeat" : "Ослабление · fade") + " · "+points(err(s,selected));
+    $(s).append(title,"Истинная вероятность "+pct(panel.truth[s].p[selected])+". ",
+      selected===best ? "Вы нашли самую большую ошибку." :
+      "Максимум у "+label(best)+" — "+points(err(s,best)));
+  }
+  $("answerNote").textContent = !revealed ? "" : panel.truth.repeat.best===panel.truth.fade.best ?
+    "В обоих сценариях максимум у одной заявки." : "При том же скоринге в двух сценариях максимум у разных заявок.";
+}
+for (const id of ["engine","law","rep"]) $(id).onchange = loadPanel;
+$("prev").onclick = () => {$("rep").selectedIndex--; loadPanel();};
+$("next").onclick = () => {$("rep").selectedIndex++; loadPanel();};
+$("method").onchange = update;
+$("accept").onclick = () => choose(panel.picks[$("method").value]);
+$("toggle").onclick = () => {if (selected !== null) {revealed = !revealed; update();}};
+loadPanel();
+</script>
+</body>
+</html>

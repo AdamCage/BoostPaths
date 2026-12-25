@@ -6,6 +6,14 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+### Transfer from an earlier credit-limit expansion
+
+[Experiments 018–020](research/rollout-findings.md) train diagnostics using observed binary outcomes from an earlier simulated expansion, from 12.5 to 25 million. We evaluate them on requests above 25 and up to 50 million. True probabilities are reserved for simulation and evaluation. Under a continuing increase in risk and with 600 earlier outcomes, ranking by disagreement with a logistic regression recovered 62.53% of the largest probability errors under a 10% review budget. Ranking by the amount-to-revenue ratio recovered 53.33%, and a residual model with trajectory features recovered 31.02%.
+
+The [first-nine study](research/first-nine.md) evaluates one review before any outcomes from the new range are available. With a threshold-based risk function and a continued increase in risk, the logistic comparison picked the largest error in 12.50% of groups. A random choice would average 11.11%. Download the [offline exercise in Russian](results/020/review.html) and open it locally to explore all 576 groups and two possible risk scenarios.
+
+[Reproduction commands](README.md#перенос-между-расширениями-лимита) · [EpistemeOS audit of 018](integration/rollout.md)
+
 ### Credit-limit expansion and tree order
 
 [Experiments 015–017](research/support-findings.md) study credit scoring when models see ratios and the requested amount is available separately to the diagnostic. [Proportionally scaling the amount, revenue and debt](research/credit-twins.md) preserved every input, leaf, intermediate score and TreeSHAP attribution in 2,304 comparisons. Increasing only the amount changed the path for the same company.

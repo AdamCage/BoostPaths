@@ -8,6 +8,14 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+**[Шестой цикл. Перенос между двумя расширениями лимита](research/rollout-findings.md)**. Обучили диагностику только по наблюдаемым исходам перехода с 12,5 до 25 млн и проверили на 25–50 млн. В симуляции с повторным ростом риска и 600 историческими исходами расхождение со второй, логистической моделью помогло найти 62,53% крупнейших ошибок. Отношение суммы к выручке дало 53,33%, диагностика с траекторией — 31,02%. На пороговых зависимостях и при малой выборке преимущество второй модели оказалось гораздо слабее.
+
+[Интерактивная проверка первых девяти заявок](results/020/review.html) · [Разбор примера](research/first-nine.md) · [Аудит EpistemeOS](integration/rollout.md)
+
+Сохраните файл `review.html` из GitHub и откройте его в браузере. Внутри 576 синтетических групп. Выберите заявку до раскрытия ошибок и сравните свой выбор с результатами девяти методов в двух возможных сценариях.
+
+![Как часто диагностика указывает на крупнейшую ошибку из первых девяти](results/020/first-nine.png)
+
 **[Пятый цикл. Когда сумма скрыта за коэффициентами](research/support-findings.md)**. В [примере с двумя компаниями](research/credit-twins.md) заявки на 25 и 50 млн имеют одинаковые входы. Совпадают все промежуточные оценки и TreeSHAP. Если у первой компании удвоить только сумму запроса, сменятся листья 27 деревьев и прогноз вырастет с 16,14% до 24,39%.
 
 ![Промежуточные прогнозы при удвоении суммы и при изменении масштаба компании](results/016/paths.png)
@@ -49,6 +57,9 @@
 | 015. Редкость суммы и коэффициентов | [0, 9 и 100 дополнительных заявок](research/protocols/015.md) | [Полнота](results/015/metrics.csv), [девятки](results/015/batches.csv), [сводка](results/015/manifest.json), [аудит](results/015/episteme-receipt.json) |
 | 016. Совпадение траекторий | [128 пар компаний](research/protocols/016.md) | [Прогнозы](results/016/predictions.csv), [путь по деревьям](results/016/traces.csv), [разбор](research/credit-twins.md) |
 | 017. Проверка эффекта порядка | [16 повторных обучений диагностики](research/protocols/017.md) | [По блокам](results/017/blocks.csv), [сводка](results/017/manifest.json), [рисунок](results/017/order.png) |
+| 018. Перенос по наблюдаемым исходам | [Два последовательных расширения](research/protocols/018.md) | [Попадания](results/018/metrics.csv), [сводка](results/018/manifest.json), [аудит](results/018/episteme-receipt.json) |
+| 019. Объём разметки и масштаб компаний | [75–600 исторических исходов](research/protocols/019.md) | [Сводка](results/019/manifest.json), [график](results/019/budgets.png) |
+| 020. Выбор одной из девяти | [Пороговые зависимости](research/protocols/020.md) | [Выбор методов](results/020/choices.csv), [разбор](research/first-nine.md), [интерактив](results/020/review.html) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
@@ -123,6 +134,22 @@ model = fit(X_train, y_train, mode="adaptive", lam=5, eta=0.14, rounds=40)
 leaf_ids, increments = model.trace(X_test)
 logits_by_step = increments.cumsum(axis=1)
 ```
+
+## Перенос между расширениями лимита
+
+Для [018–020](research/rollout-findings.md) проверка повторно обучает скоринги и диагностики, сверяет численные архивы, таблицы и сводки. Используйте из корня проекта окружение с тремя библиотеками бустинга.
+
+```powershell
+uv sync --project env/transfer --frozen --python 3.13
+foreach ($module in 'historical_transfer','historical_budget','first_nine') {
+    uv run --project env/transfer --frozen python -m "boostpaths.$module" verify --jobs 9
+    if ($LASTEXITCODE -ne 0) { throw "Verification failed for $module" }
+}
+uv run --project env/transfer --frozen python -m boostpaths.rollout_figures
+uv run --project env/transfer --frozen python -m boostpaths.review_nine --verify
+```
+
+Для нового расчёта каждый из трёх модулей принимает действия `freeze`, `run`, `verify` с одинаковым для этих действий параметром `--out` и отдельным каталогом для каждого опыта. Команда `uv run --project env/transfer --frozen python -m boostpaths.review_nine` заново собирает интерактивную страницу из [шаблона](templates/review_nine.html) и [записей 020](results/020/scores.csv). [Пересчёт 018 в EpistemeOS](integration/rollout.md) запускается отдельно.
 
 ## Расширение кредитного лимита
 

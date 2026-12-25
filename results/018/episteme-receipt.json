@@ -1,0 +1,50 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-926f61bf16ff4b59",
+  "pack": "rollout_audit_v1",
+  "pack_sha256": "cc949931d3ac2d989e1803d94efd3c5f4ba165491e85e6c1b52c65c89f286507",
+  "verify": "matched",
+  "analysis": "30ce6fea433173da173ce9b044c0a3a84116791ef384b517c82cd480938e1d89",
+  "details": {
+    "differences": {
+      "fade": {
+        "ordered_context": -0.001388888888888889,
+        "ordered_permuted": 0.005555555555555556,
+        "ordered_scaled": -0.009375,
+        "scaled_raw": 0.005381944444444444
+      },
+      "new": {
+        "ordered_context": -0.03333333333333333,
+        "ordered_permuted": 0.0036458333333333334,
+        "ordered_scaled": -0.02013888888888889,
+        "scaled_raw": -0.0006944444444444445
+      },
+      "null": {
+        "ordered_context": -0.030208333333333334,
+        "ordered_permuted": 0.0019097222222222222,
+        "ordered_scaled": -0.016666666666666666,
+        "scaled_raw": -0.003472222222222222
+      },
+      "repeat": {
+        "ordered_context": 0.012847222222222222,
+        "ordered_permuted": 0.0036458333333333334,
+        "ordered_scaled": -0.002951388888888889,
+        "scaled_raw": 0.05017361111111111
+      }
+    },
+    "domain": "rollout_audit_v1",
+    "files": {
+      "manifest.json": "fa5780929f30dddecfbad3fcab7ea7ffa134be0d27a6162560ba077a084d43d5",
+      "metrics.csv": "621b350c483f99602425858dd14c544faa2e5f4ff0d81e52859db19886a4fb45",
+      "protocol.lock.json": "25010b92f214d64a21f850c39dc4fbb852f8a2f18d92845124fb6da69c2c45da"
+    },
+    "metrics_rows": 1152,
+    "pairs": 48,
+    "primary": "repeat_ordered_context",
+    "protocol_sha256": "829787bc0b8a9acdc1f8cb224135b8c39b86e3fd1df2d1359fe852b08dc7028c"
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

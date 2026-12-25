@@ -1,0 +1,9 @@
+{
+  "id": "020",
+  "protocol": "research/protocols/020.md",
+  "seed": 20018421,
+  "replicates": 96,
+  "laws": ["credit", "threshold"],
+  "scenarios": ["repeat", "fade"],
+  "example": {"law": "credit", "algorithm": "catboost", "replicate": 0}
+}

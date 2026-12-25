@@ -1,0 +1,23 @@
+{
+  "frozen_utc": "2026-12-25T05:02:23.072062+00:00",
+  "inputs": {
+    "experiments/018.json": "3b55a9f6c24ac5d9158530d1902735b58d5e8f2fba20d6e827a7b5233bd45138",
+    "research/protocols/018.md": "44fda125921d2ce0e2708f848922ba4cb62183d3b866e7a7ca7a9740f11c2858",
+    "research/worlds.md": "1c0ff0befdd6af6fbf97beb820ba0cf33d2ee63ac5b25a0195003d7fb9760366",
+    "research/engines.md": "fa667ffe270691fd03709d4f52ae6d8072164e5dae2a4d0ba04a87a8c17a28b6",
+    "research/features.md": "56352bb84b3d9266317bcfbb9a62728c8488f82e6a7178bcf7d534c9f034dde2",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/transfer/pyproject.toml": "fb3411389e5a2bc3821d56672d6de590b9f2dd4e986aab112b917f70f8d9e772",
+    "env/transfer/uv.lock": "af894be76ed527ae7e435a8050856cec71870981828a56f3ce77f8373a84e382",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/exposure.py": "74666ec69bb064e3e05d2f62069fceb9059753a992bc45e85daceea83f0dc16f",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/rollout.py": "f3d1968fb9046d8de17ff16db226a9db3475d22e4247075f59c7d6eb910bea05",
+    "src/boostpaths/rollout_io.py": "5779db841af5a0088c3425a9a6c365a3f7695f285b86a789a4b9ff86da7269c0",
+    "src/boostpaths/historical_transfer.py": "cb125760a41fd47ade95f65b9e857e41f55f06ad1cf1489113b7959f00fcc64a"
+  },
+  "protocol_sha256": "829787bc0b8a9acdc1f8cb224135b8c39b86e3fd1df2d1359fe852b08dc7028c"
+}

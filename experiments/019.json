@@ -1,0 +1,9 @@
+{
+  "id": "019",
+  "protocol": "research/protocols/019.md",
+  "seed": 190025347,
+  "replicates": 32,
+  "budgets": [75, 150, 300, 600],
+  "scales": {"original": 1.0, "double": 2.0},
+  "logistic": {"C": 0.1, "max_iter": 500, "solver": "lbfgs", "tol": 1e-8}
+}
