@@ -1,0 +1,49 @@
+{
+  "inputs": {
+    "research/protocols/034.md": "ec3b330712f93150a2ee006eedf42bb69eda9f2c51c0e7259772783058bcc8f1",
+    "research/protocols/033.md": "34c4cb9d04c8ad716bf9cabf653c1065351a358f4574f520990f0febef7f9c7c",
+    "research/protocols/029.md": "f6aa5d49415a23c1ee2a7d5b4ea14b2159a21eef1eec8ed81c4e45ca41b41e71",
+    "research/protocols/028.md": "4366b2dd6e0097749cae4b3b1f2189275b8b916bec21c907e72213be35474eb9",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/permutation_average.py": "08248f5a1a304d662adfdb5466ed3bf7fbdeed4ceefd341c1810e4cc84f361e5",
+    "src/boostpaths/permutation_study.py": "a3c3213c86768014d8358f22e15a414e76f60d3fd1e992426625e116a69d12ae",
+    "src/boostpaths/holdout_data.py": "951808fe3da13c6b05c6ea5834b12f8ff7e857f1acd8d247fcbd70ea8afdc697",
+    "src/boostpaths/holdout.py": "99493db732f2f1095a675b70e0727558f654687881ca13897cc404247321980c",
+    "src/boostpaths/shuffle_draws.py": "ec6c810592e44fb0e3102cb3adcec193f5eba39100960c16a287aec5e5dd0079",
+    "src/boostpaths/random_sources.py": "7f1e9b2b022ddbbcadec8935fea7232190ffdf4cd75e7b9b50e512eefb456d22",
+    "src/boostpaths/random_holdout.py": "4bf338015c4db458ea09f4ea860e8b73827c94ef21b545f7ba30b07384bfc5b7",
+    "src/boostpaths/selection.py": "b4ec17a12accc7817f665b2b55026070e187b283a0f61f19fec00683ad2e5709",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "results/028/panel.npz": "1e94aa9be40440308412b70975292d42db7c7c77def2be225aa60592bbc09b96",
+    "results/029/logits.npz": "52a74afe3c57f423adbf3da56f5ff84694b9064aa3cfdcbe65d347965b8f7149",
+    "results/029/crossed.npz": "1e8ffb04a189e5faccb992ecd490feaf8c32e3353c1109028faf86e585c8ca8a",
+    "results/033/panel.npz": "e59682bd06a1f9e8674f12307917881835a87fa22a49d1b579db3ffc5250b94d",
+    "results/034/panel.npz": "ea94baf3b13aa4eb098e23b895b0fc4d6e7613a87596714299de17967ef8b1b8",
+    "research/protocols/035.md": "3b32a2ec89d37831ad009aae014a1401d2f479227f15db90cdc7cdabf79a5e69",
+    "src/boostpaths/permutation_transfer.py": "f3feaa98c52b0b7b4f641eab900ca4c5def0ba18460a38ad09520573ba7083b7"
+  },
+  "arms": [
+    "one",
+    "avg64"
+  ],
+  "repetitions": 8,
+  "wall_seconds": 30.00174809998134,
+  "jobs": 17,
+  "fits": 4054,
+  "python": "3.13.1",
+  "packages": {
+    "numba": "0.67.0",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.8.0"
+  },
+  "files": {
+    "panel.npz": "8fa716a99bbb033c1cbaf099fad3d65d1cac14e8305a02ef1ebb8631879311da",
+    "summary.json": "80f1cf537fddbbba1bd767fd11be9a404e0a012bedcd1366f99c8cd687edec26",
+    "tasks.csv": "1c52a82d52d21da25553f7aa92d560edf92e52802955a3edf2b485004b342b85",
+    "repeats.csv": "bf250daa4fbaf4fe4b84f8ee4c43cbf54ab1e887aac34854ba82497acdf88c6f",
+    "profiles.csv": "4370a5d598bbd9f30d64984b57310b394d0d42291f6caa9eb0333543a1ec5f4b"
+  }
+}

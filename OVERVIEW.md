@@ -6,6 +6,13 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 ## Why did shuffled updates rank first?
 
+**[Experiments 029–035](research/random-findings.md)** traced the initial result to a combination of split randomization, tuning and task composition. One permutation per tree outperformed a lower-variance estimate of the same penalty on the first 22 tasks. The effect remained uncertain on a second panel of 20 tasks. The direct comparison on that second panel favored tuned LightGBM.
+
+The [matched experiment](research/035.md) used the same Newton leaf updates and the same settings for each pair. The two methods differed only in whether they used one random permutation or averaged the rectified penalty over 64 permutations before choosing a split. The settings came from selection for shuffle and zero, or a shared fixed profile. The 64-draw method had no separate tuning. Both panels had already been studied when this diagnostic was designed.
+
+<details>
+<summary>Results by experiment</summary>
+
 [029](research/029.md). On the 028 folds with profiles fixed, shuffled updates beat LightGBM on the 22-task average in all 64 fresh pairs of runs. The task bootstrap interval for the mean difference still covered zero.
 
 [030](research/030.md). After nested retuning across three new splits, shuffled updates and LightGBM won 11 tasks each. The mean log loss difference was −0.000620 (95% interval −0.003276 to +0.001735).
@@ -17,6 +24,10 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 [033](research/033.md). LightGBM beat shuffle on 15 of 20 new UCI tasks (+0.009186 for shuffle minus LightGBM). Noise beat the mean penalty on 15 tasks, but the 97.5% interval for the mean difference included zero.
 
 [034](research/034.md). Averaging 64 permutation penalties raised log loss by 0.003075 on the first 22 tasks under selected settings. On 20 other tasks with fixed settings, the estimated increase was 0.000387 and the interval included zero.
+
+[035](research/035.md). Using both regimes on each panel, the mean reductions were 0.000958 and 0.000387 with fixed settings, and 0.003075 and 0.002851 with selected settings. Both 97.5% intervals on the second panel included zero.
+
+</details>
 
 ## Does prediction history help?
 
