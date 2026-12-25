@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Does prediction history help?
+
+The [internal review](research/peer-review-001-020.md) and [research plan](research/leafwise-agenda.md) separate model selection from interventions during training. Each new experiment has a [GitHub release](https://github.com/AdamCage/BoostPaths/releases) with a result archive and checksum.
+
+[021 · Matching on training loss](research/021.md). Across 96 simulated training histories with 32 starts per engine, selecting the lower-curvature model changed test log loss by +0.000034 for CatBoost and −0.000106 for LightGBM. Both 95% intervals included zero.
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion

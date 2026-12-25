@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "research/protocols/021.md": "80016a9d089f836661ccf45ee32b153ba120cf74f781d5c736589a0cc65733e7",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/selection.py": "b4ec17a12accc7817f665b2b55026070e187b283a0f61f19fec00683ad2e5709"
+  },
+  "files": {
+    "candidates.csv": "e48506ba4db5aa42bc8ed61e89e6fe378ff305320c27bf3fde80e356a8d66c57",
+    "histories.csv": "f9c0a211f05083d24f1f1efb26647aac15fd23deea714b11833a7ee7beaa2a44",
+    "summary.json": "225812419cd4648429ef5b4454ce0af7befef865a35fcd929485953f8990240a"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2"
+  }
+}

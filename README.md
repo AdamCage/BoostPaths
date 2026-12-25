@@ -8,6 +8,14 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Когда полезна история поправок?
+
+[Внутренняя рецензия на 001–020](research/peer-review-001-020.md) · [План и формулы](research/leafwise-agenda.md) · [Численная проверка](research/leafwise-checks.md) · [Выпуски на GitHub](https://github.com/AdamCage/BoostPaths/releases)
+
+**[021. Выбор при близком Train Log Loss](research/021.md)**. Выбор модели с меньшей кривизной изменил тестовую потерю на +0,000034 у CatBoost и на −0,000106 у LightGBM. Для обеих оценок 95%-й интервал включает ноль.
+
+## Ранее в проекте
+
 **[Шестой цикл. Перенос между двумя расширениями лимита](research/rollout-findings.md)**. Обучили диагностику только по наблюдаемым исходам перехода с 12,5 до 25 млн и проверили на 25–50 млн. В симуляции с повторным ростом риска и 600 историческими исходами расхождение со второй, логистической моделью помогло найти 62,53% крупнейших ошибок. Отношение суммы к выручке дало 53,33%, диагностика с траекторией — 31,02%. На пороговых зависимостях и при малой выборке преимущество второй модели оказалось гораздо слабее.
 
 [Интерактивная проверка первых девяти заявок](results/020/review.html) · [Разбор примера](research/first-nine.md) · [Аудит EpistemeOS](integration/rollout.md)
@@ -60,6 +68,7 @@
 | 018. Перенос по наблюдаемым исходам | [Два последовательных расширения](research/protocols/018.md) | [Попадания](results/018/metrics.csv), [сводка](results/018/manifest.json), [аудит](results/018/episteme-receipt.json) |
 | 019. Объём разметки и масштаб компаний | [75–600 исторических исходов](research/protocols/019.md) | [Сводка](results/019/manifest.json), [график](results/019/budgets.png) |
 | 020. Выбор одной из девяти | [Пороговые зависимости](research/protocols/020.md) | [Выбор методов](results/020/choices.csv), [разбор](research/first-nine.md), [интерактив](results/020/review.html) |
+| 021. Сопоставимое обучение | [Протокол](research/protocols/021.md) | [Отчёт](research/021.md), [численные результаты](results/021) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
