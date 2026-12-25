@@ -1,0 +1,37 @@
+{
+  "stage": 46,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.8.0"
+  },
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/early-plan.md": "ba161f31f6300d0228ffc12ad0849cee66622748b4fc81ba5b4eac1fc93d4d54",
+    "research/protocols/046.md": "4452a067943b7988a4bb377ff43163bc359419f822734c60b366f0b059c41019",
+    "research/early-portfolio.md": "4c29c3da250cc07ba97b1a71b958efa280a03eb5b3e5132e6b50d0b193b08c68",
+    "results/044/summary.json": "97b6934c2b8a80553ae46aed97532f6a5a84ecbd050ce901597b7c0f071d1653",
+    "results/044/manifest.json": "f3a231d9b28f8cf9fda5662dea841b28c31c9580f55cac1e54f9db2789c4f7fc",
+    "results/045/summary.json": "d66aa18eec6f132ce1879c690f9461502a161c18b75e6780fed3febbe74e95d0",
+    "results/045/manifest.json": "b6d6841679605539ccf0e15d9a315431e3a2871c676022bdf06801e2ec4eb2e0",
+    "src/boostpaths/early_core.py": "1230fa8e872719c2c64f41c9b586a58a8d81c9c0e7169b6d31819fac71a9c81e",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/early_archive.py": "53cc96996200bf38cbe53377405bbb114c8cacd1addb257d2affc42cf5582cde",
+    "src/boostpaths/early_external.py": "ff0cd1bfde8112661ce4a34b93192f1f1ed9e6e147e4752c592868288a4a48de",
+    "src/boostpaths/early_evaluation.py": "de5ad081ac37ef46b2a1a742c7bcabe9d26e6a91dd05f2049a4cb3423554e1cf",
+    "src/boostpaths/early_portfolio.py": "439aff5bf3fe138844c03b6a340d7ba4163e138b777c3737634517217559c693",
+    "src/boostpaths/temporal_sba.py": "62d5abbd7205565563991ae7c1ca29c3681aa700ff181c76b76e6cd7af2f5b4a"
+  },
+  "files": {
+    "metrics.csv.gz": "bfcc6e6c70c9448e7a1f1ac76e95e3d7a44328d3ae6e217e2699cddb51cc859c",
+    "gaps.csv.gz": "a5d03ee11060a24281edfae83fa5872a29d3c0ab4e63f0365027c74a00a954f1",
+    "validation.csv.gz": "f594e4b658eaeb3ae4d40d9671304dcebfccf128e2e03c985f46942913082e9e",
+    "models.csv": "7cf380c71f644820c7a96b358330ac3a3c82435352e18ecce2ea6a085b7123e0",
+    "drift.csv": "827c83edfb4af12591f9d7f946e5b3ccfdf7a8cfa50101f9c52dce26e9d62162",
+    "means.csv": "588fa7102cc95983769b3cff359bfd1762176df06c18a3417514214a1fe6a3fc",
+    "summary.json": "925d9188c8ed02ede1240cf868d2b49565f09c0e4aa9998a14797d74237e1141"
+  }
+}

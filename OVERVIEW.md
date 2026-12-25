@@ -14,6 +14,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [045](research/045.md). On 96 simulated histories, the order-aware diagnostic missed all ten transfer criteria. RMSE was 0.007230 with tree order, 0.007202 without it and 0.004163 with a historical probability estimate. Predictions were committed before outcomes were generated.
 
+[046](research/046.md). On SBA 504 series B, recalibration reduced four-period loss dispersion from 0.1863 to 0.0895 while far-horizon loss rose from 0.0201 to 0.1199. Only 16 events per B holdout make this exploratory.
+
 ## How stable is credit scoring over time?
 
 The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.
