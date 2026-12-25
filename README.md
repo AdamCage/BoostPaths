@@ -16,6 +16,8 @@
 
 **[037. Дрейф признаков](research/037.md)**. При сильном сдвиге X средний риск в консервативном режиме оказался занижен на 7,51 п.п. В сопоставленных парах дополнительную деградацию по кривизне выявить не удалось.
 
+**[038. Прогноз будущего разрыва](research/038.md)**. Избыточная длина траектории и её кривизна почти не улучшили прогноз модуля изменения Test–Holdout по сравнению с обычными сведениями о модели.
+
 ## Почему помогла перестановка поправок?
 
 **[Итоги экспериментов 029–035](research/random-findings.md)** · [Прямой опыт с перестановками](research/034.md) · [Сравнение на 42 задачах](research/035.md)
@@ -145,6 +147,7 @@
 | 035. Обе панели в одинаковых режимах | [Протокол](research/protocols/035.md) | [Отчёт](research/035.md), [результаты](results/035), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.16.0) |
 | 036. Четыре периода без дрейфа | [Протокол](research/protocols/036.md) | [Отчёт](research/036.md), [результаты](results/036), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.17.0) |
 | 037. Дрейф признаков | [Протокол](research/protocols/037.md) | [Отчёт](research/037.md), [результаты](results/037), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.18.0) |
+| 038. Прогноз будущего разрыва | [Протокол](research/protocols/038.md) | [Отчёт](research/038.md), [результаты](results/038), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.19.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
