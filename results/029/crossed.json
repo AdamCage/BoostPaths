@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "research/protocols/028.md": "4366b2dd6e0097749cae4b3b1f2189275b8b916bec21c907e72213be35474eb9",
+    "research/holdout-sources.md": "bb3f91d8524357c9e4aa483e46fe0ff32c0c9d4f679e37d741bc403b4b56dee0",
+    "research/protocols/026.md": "90cdd98883b518a98732351f1337ebf77694460e6f47e15056f77768783b2515",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/holdout_data.py": "951808fe3da13c6b05c6ea5834b12f8ff7e857f1acd8d247fcbd70ea8afdc697",
+    "src/boostpaths/holdout.py": "99493db732f2f1095a675b70e0727558f654687881ca13897cc404247321980c",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/selection.py": "b4ec17a12accc7817f665b2b55026070e187b283a0f61f19fec00683ad2e5709",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/shuffle_draws.py": "ec6c810592e44fb0e3102cb3adcec193f5eba39100960c16a287aec5e5dd0079",
+    "research/protocols/029.md": "f6aa5d49415a23c1ee2a7d5b4ea14b2159a21eef1eec8ed81c4e45ca41b41e71",
+    "results/028/manifest.json": "1d071c03a9e64f632a58716de825724caf2a2c33b8bbe909ee497f65f07b1a23",
+    "src/boostpaths/shuffle_crossover.py": "10f9478d9b56aacae06660800459b8ab8e0ba5269cd7ca7b0baf96da35fad9cf"
+  },
+  "files": {
+    "crossed.npz": "1e8ffb04a189e5faccb992ecd490feaf8c32e3353c1109028faf86e585c8ca8a",
+    "crossed.csv": "d338c92c888aa4d0f028b5bd4746c5c3ad6b273bf27687af90a1a8dd739864a7",
+    "logits.npz": "52a74afe3c57f423adbf3da56f5ff84694b9064aa3cfdcbe65d347965b8f7149"
+  },
+  "extra_fits": 3520
+}

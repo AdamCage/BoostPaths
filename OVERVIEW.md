@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Why did shuffled updates rank first?
+
+[029](research/029.md). On the 028 folds with profiles fixed, shuffled updates beat LightGBM on the 22-task average in all 64 fresh pairs of runs. The task bootstrap interval for the mean difference still covered zero.
+
 ## Does prediction history help?
 
 **[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)
