@@ -10,6 +10,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 
 [021 · Matching on training loss](research/021.md). Across 96 simulated training histories with 32 starts per engine, selecting the lower-curvature model changed test log loss by +0.000034 for CatBoost and −0.000106 for LightGBM. Both 95% intervals included zero.
 
+[022](research/022.md). Resolving validation near-ties by training curvature changed the winner in 20 of 96 CatBoost histories and 21 of 96 LightGBM histories. The sign of the test effect was uncertain for both.
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion
