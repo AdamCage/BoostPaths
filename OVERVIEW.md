@@ -6,6 +6,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 ## Does prediction history help?
 
+**[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)
+
 The [internal review](research/peer-review-001-020.md) and [research plan](research/leafwise-agenda.md) separate model selection from interventions during training. Each new experiment has a [GitHub release](https://github.com/AdamCage/BoostPaths/releases) with a result archive and checksum.
 
 [021 · Matching on training loss](research/021.md). Across 96 simulated training histories with 32 starts per engine, selecting the lower-curvature model changed test log loss by +0.000034 for CatBoost and −0.000106 for LightGBM. Both 95% intervals included zero.
@@ -21,6 +23,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 [026](research/026.md). Penalizing increases in trajectory curvature changed 39.73% of split decisions on identical states. The expected loss difference from a zero-centered control was +0.000401 (95% interval −0.000235 to +0.001019).
 
 [027](research/027.md). The effect of history relative to a zero-centered control differed by +0.000223 between best-first and level-first growth (95% interval −0.000897 to +0.001288) at eight leaves.
+
+[028](research/028.md). On 22 new UCI tasks, history-aware split selection won 8 comparisons and lost 14 against tuned LightGBM. The mean log loss difference was +0.002891 (95% interval −0.000007 to +0.005760). The interval includes zero but excludes the prespecified 0.001 improvement under this design.
 
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
