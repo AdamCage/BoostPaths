@@ -1,0 +1,124 @@
+{
+  "stage": 54,
+  "role": "development_only",
+  "label_budget": 128,
+  "train_n": 128,
+  "repeats": 8,
+  "draws": 5,
+  "variance_tasks": [
+    "wdbc",
+    "haberman",
+    "spam",
+    "tictactoe",
+    "taiwan",
+    "pulsar",
+    "adult",
+    "cars",
+    "sonar",
+    "kidney",
+    "maintenance",
+    "auction"
+  ],
+  "panels": {
+    "28": "e7f8c889b2711fd54e9dd96731c439d97a8f3dacd2bd4dc56c72291b020736fc",
+    "33": "d7d91d0fa71c7256b2e33238199949d196c9639e3797dc8bdc55f520afbb073f"
+  },
+  "folds": 3,
+  "split_seed": 54000000,
+  "model_seed": 5400000,
+  "bootstrap_seed": 541954,
+  "bootstrap_samples": 20000,
+  "steps": [
+    5,
+    10,
+    20,
+    40,
+    80,
+    160,
+    320,
+    640,
+    1280
+  ],
+  "caps": [
+    160,
+    640,
+    1280
+  ],
+  "edge_frequency": 0.1,
+  "delta": 0.001,
+  "engines": [
+    "lgb",
+    "path",
+    "zero",
+    "shuffle",
+    "extra",
+    "bag",
+    "feature",
+    "smooth",
+    "cat",
+    "cat_random",
+    "xgb"
+  ],
+  "random": [
+    "shuffle",
+    "extra",
+    "bag",
+    "feature",
+    "cat_random",
+    "cat_default"
+  ],
+  "portfolio": [
+    "extra",
+    "cat_random",
+    "xgb"
+  ],
+  "logit_C": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "defaults": [
+    "lgb_default",
+    "cat_default",
+    "xgb_default"
+  ],
+  "contrasts": [
+    [
+      "path",
+      "lgb"
+    ],
+    [
+      "shuffle",
+      "lgb"
+    ],
+    [
+      "shuffle",
+      "extra"
+    ],
+    [
+      "shuffle",
+      "cat_random"
+    ],
+    [
+      "extra",
+      "cat_random"
+    ],
+    [
+      "cat_random",
+      "cat"
+    ],
+    [
+      "path",
+      "portfolio"
+    ]
+  ],
+  "exclusions": [
+    "001-053",
+    "scientific_review",
+    "054",
+    "same_source_derivatives"
+  ],
+  "future_primary": "mean paired external logloss, algorithm minus inner-CV GBDT portfolio, within source then equally across independent source families"
+}
