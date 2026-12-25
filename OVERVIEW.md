@@ -12,6 +12,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [031](research/031.md). With closely matched decision change rates, normalized Gaussian noise outperformed shuffled updates by 0.000961 expected log loss across 192 fresh simulations.
 
+[032](research/032.md). In 192 fresh simulations, random priorities beat deterministic selection under the same mean penalty by 0.000753 expected log loss (95% interval for the reduction 0.000298 to 0.001214).
+
 ## Does prediction history help?
 
 **[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)

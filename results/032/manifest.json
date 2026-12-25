@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "research/protocols/031.md": "71d81cc14a2304bccc3a3f9a3f526acbfd9b016b7493acbd2281b2499e88d445",
+    "research/protocols/026.md": "90cdd98883b518a98732351f1337ebf77694460e6f47e15056f77768783b2515",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/priority_study.py": "f6c12c44f2ee39097de83dbd95ae1fe05512eb7cf514046f809c956905df7a66",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/random_priority_calibration.py": "b0aabd383bb4b0be6bf05a9209b298a9741fa9f96dee911b3c86407d82c7e111",
+    "src/boostpaths/expected_priority.py": "0b30b61e7cb00a019920c960801c718a97d9e08a64dfba6833ebedc530378ec6",
+    "src/boostpaths/expected_priority_study.py": "a8ef17c994f66da5bc289d5a05ed95d135d5d61f24232d54696f282812259146",
+    "results/031/calibration.json": "3cbd6a92db52e96867769ef3087df8a1d3d080b6beb9f68295ae5e6f96b9c221",
+    "research/protocols/032.md": "658aa056b1d636552e108c454867497180acd06d516ce34fd6af4f4852821236"
+  },
+  "started_utc": "2026-12-25T10:56:26.204843+00:00",
+  "jobs": 7,
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2"
+  },
+  "finished_utc": "2026-12-25T10:56:33.625763+00:00",
+  "files": {
+    "metrics.csv": "2222545cbce73e6b647065b315bec6fa19e19cd907b248568acfa12e5ba76f20",
+    "histories.csv": "3249a20ca47621c7378e5547a31f1049ad1cf066f052776c5748240b556a6aa6",
+    "events.csv": "d05d1b50be2937259597386cd6b7579b4b04894d94e564f2517c1192946b8395",
+    "precision.csv": "29ee913d7a7b7dc4cb41396bbc462baa1ba09dec0f86d962775cafcec27c4e33",
+    "summary.json": "63f08604163b11b8d489413471134e82e24166ebd661508bd5a6f7476a9997a8",
+    "linear.npz": "5f1f1d8d0ddd377916ff7d9e05315550aa6c5185f1cd1742e18b2b815c9c17cf",
+    "interaction.npz": "6b3493bc4a5bf91cc5409e2567b326934f81a22383687729983d02219f169640",
+    "credit.npz": "a751e1a4a8a2369629632fa385d13ce0eecd316280bb6d6a15212be7c73fa79a"
+  }
+}
