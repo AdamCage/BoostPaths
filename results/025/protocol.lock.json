@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-12-25T06:23:02.739045+00:00",
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "env/regularization/pyproject.toml": "a73be719aff09b00960893893e080f515557a7cd888456c97f3a6726bc7551d1",
+    "experiments/003.json": "a1c76f35b5ebcef6c05e63b9a0f653d133808119acfac2bd71063fbafc47d1e4",
+    "src/boostpaths/public.py": "e430da3c3df76d5a7dbe2e6fb9616113241983dca0c2a7da3d871f575936ad6b",
+    "src/boostpaths/cohorts.py": "c49960786d27b70af6fccc4281ecca7ae0470d21aa330a9eac755271b92e7080",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/metrics.py": "a44b05fe1030cb3ded4dba9643259ce72c3025c7f119195509a75e8b7973c13a",
+    "src/boostpaths/lgb_history.py": "b6252bea7bcac99a92fb08be678734a66e8508c82c63ff0031e8e152eb2f61e8",
+    "research/protocols/024.md": "bd446cb37cff68d0723c7eb839420632a494b416bb16ccbc773a0b2eafb64aea",
+    "src/boostpaths/lgb_controls.py": "e5e74ee06554d86f3d92dcb83930a9cbdeeedfe74415ebc10978f8b719133921",
+    "research/protocols/025.md": "9454d0780d14c99d7670e30ec7eb24502f1665692e59284f6465f7ad45966d5a"
+  }
+}

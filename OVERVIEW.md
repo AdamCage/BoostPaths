@@ -16,6 +16,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 
 [024](research/024.md). A history-aware LightGBM objective reduced curvature by 64%. Test log loss changed by +0.000572 (95% interval −0.003158 to +0.004106). Two zero-penalty candidates with an unsplit first tree differed from the built-in objective without changing model selection.
 
+[025](research/025.md). Shrinking toward the previous update increased loss by 0.004220 versus shrinking toward zero across 72 fresh simulations (95% interval +0.001006 to +0.007848), with separate tuning for each method.
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion

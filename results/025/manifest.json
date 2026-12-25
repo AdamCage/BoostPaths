@@ -1,0 +1,20 @@
+{
+  "stage": "025",
+  "python": "3.13.1",
+  "numpy": "2.3.2",
+  "lightgbm": "4.7.0",
+  "workers": 5,
+  "methods": [
+    "standard",
+    "history",
+    "zero",
+    "shuffle"
+  ],
+  "artifacts": {
+    "diagnostics.json": "83d49458e9a1cde591e755245a69a4bec7a408643af6f7d4b7b7a745496d2f26",
+    "metrics.csv": "9b4f6ba7d4e1c60c129462e242acd1f6f275a4c27220d49560e5199e239c0911",
+    "protocol.lock.json": "e87944b39829d0fd71f34d5953dc6c42c7b48583e3980e2b5a5eae13992b9974",
+    "scores.npz": "9fd0a9d1c1160500bb3937dee4c805b252b09127123c54bbbf48a51b399d6e92",
+    "summary.json": "45cae9b65578078cfd834184bff3b251d384ac373e90337d372fd73b4b4a16b3"
+  }
+}
