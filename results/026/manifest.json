@@ -1,0 +1,25 @@
+{
+  "stage": 26,
+  "files": {
+    "metrics.csv": "c69a3d34aba2751468a26ec36c15d561b404d1e20d4ce177e24ec5f5bff7fe2f",
+    "tuning.csv": "d10e020c19bff595067604437696e4dd0da28f50d41c8c46ff1a52ea820b542d",
+    "events.csv": "aca57834bdedae28efc45c5ed7433282b7022cb9fa2df722b18c1c41eea3564d",
+    "summary.json": "d0c57cb2d02e47048f91d3bafa605d6cff00ec7a2ecc84b092a2698ca56e9600",
+    "protocol.lock.json": "8d284c299e7fac0d71444c92e18eb23e617f976bed1919b8ec7dd1b0cee64fa4",
+    "linear.npz": "8f66b0c94551db15674c4a700e5975d9774285f445ea988b77803a83f9296aaa",
+    "interaction.npz": "9510d0cb8a8469adc742cbbd3ea29889868febff95e15bbe96b6cf54d587299e",
+    "credit.npz": "9cf7036361af5bce361544407a6d4ca644988516f54f984dc0d05f60adb0196f",
+    "german.npz": "8fa9cdd6f7003e9f87b917f2c79892549339af16371a9915f99eaffe2f6e3604",
+    "banknote.npz": "65e2d7bd4fa9593536d5b7403a99072533195478190a7094be37ebc499f52953",
+    "wine.npz": "02031038f0c72c5d93d24cbe355af955d6fdcf0bca8b3e9538595e4b01f82d3f",
+    "bank.npz": "24f4340361c621961fcab375a8acae8933fed270b5732233478b9487d34186b0"
+  },
+  "jobs": 8,
+  "finished_utc": "2026-12-25T06:22:47.791949+00:00",
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "numba": "0.67.0"
+  }
+}
