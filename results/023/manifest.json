@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "research/protocols/023.md": "a9919a30770318130c3859f3dbfd58e7ee2dea43f50f37c62efe04654af2e81b",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/selection.py": "b4ec17a12accc7817f665b2b55026070e187b283a0f61f19fec00683ad2e5709",
+    "src/boostpaths/validation_choice.py": "1c5b0af394552e9626b30ad4ad620007bb76b4f5cd6d43cde3b9ea559796ea07",
+    "src/boostpaths/growth_choice.py": "c633ac02f1c34b1678ed64602419d34d3e2850070ea16d68a20756f0af34931f"
+  },
+  "files": {
+    "candidates.csv": "f3b9003f09ee667ac779a475294296a8cb8a008ba60d6f499f38a3c4a14ed29c",
+    "histories.csv": "4b736b187b966a50630f8d9a8c254fb446a07e0a25c429fad82ea7bd10ccc954",
+    "summary.json": "630326960bfaa68702ca62145b4f5597dc7c22ce2cc571b5137b939cbca8ccd3"
+  },
+  "python": "3.13.1",
+  "packages": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2"
+  }
+}

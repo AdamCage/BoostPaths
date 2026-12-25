@@ -12,6 +12,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 
 [022](research/022.md). Resolving validation near-ties by training curvature changed the winner in 20 of 96 CatBoost histories and 21 of 96 LightGBM histories. The sign of the test effect was uncertain for both.
 
+[023](research/023.md). With nested samples of 300, 1,000 and 3,000 rows, the size-by-depth interaction in the validation policy was −0.000144 (95% interval −0.000689 to +0.000369).
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion
