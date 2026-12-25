@@ -1,0 +1,75 @@
+{
+  "stage": 57,
+  "series": 100,
+  "sample_seed": 57000000,
+  "model_seed": 57010000,
+  "worlds": [
+    "null",
+    "linear",
+    "interaction",
+    "additive",
+    "rare",
+    "proxy"
+  ],
+  "sizes": [
+    128,
+    512,
+    2048
+  ],
+  "dimensions": [
+    10,
+    100
+  ],
+  "repeats": 64,
+  "test": 16384,
+  "steps": [
+    5,
+    20,
+    40,
+    80
+  ],
+  "primary": {
+    "size": 128,
+    "step": 40,
+    "left": "adaptive",
+    "right": [
+      "plain",
+      "independent",
+      "uniform",
+      "extra",
+      "quadratic",
+      "lgb_extra",
+      "cat_random"
+    ],
+    "direction": "negative_against_each",
+    "require_leave_one_world_sign": true,
+    "rare_margin": 0.001
+  },
+  "mechanism": [
+    "shared",
+    "adaptive_independent",
+    "adaptive_uniform",
+    "adaptive_quadratic",
+    "fixed_wide",
+    "fixed_mid"
+  ],
+  "additional": [
+    "constant",
+    "lgb",
+    "xgb"
+  ],
+  "other": [
+    "lgb",
+    "lgb_extra",
+    "cat_random",
+    "xgb"
+  ],
+  "epsilon": [
+    0.1,
+    0.75
+  ],
+  "tau": [
+    0.25,
+    0.75
+  ]
+}
