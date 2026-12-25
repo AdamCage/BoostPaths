@@ -10,6 +10,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [052. Small training samples](research/052.md) compares LightGBM, CatBoost, XGBoost and sklearn histogram boosting. At 1,000 training rows and 80 trees under simulated covariate shift, the penalty reduced dispersion and absolute future change in log loss. The two controls gave similar stability despite substantially higher curvature.
 
+[053. SBA and Prosper](research/053.md) reuses 16 real credit windows with maturity gaps, borrower exclusions and matched training draws. At 1,000 training rows and 80 trees, the penalty decreased four-period log loss dispersion by 0.83% on SBA and 3.04% on Prosper. The absolute Test-to-Holdout change rose slightly on Prosper because Holdout improved more than Test. After choosing tree counts on Validation, dispersion increased slightly on both sources. The joint stability criterion failed. Download the [offline report](https://github.com/AdamCage/BoostPaths/releases/download/v0.34.0/BoostPaths-v0.34.0-053.zip) and open `results/053/explorer.html` to explore nine variants.
+
 ## Which labels matter for small-sample monitoring?
 
 The [interactive report](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) covers 048–050. Open `results/050/explorer.html` offline to vary one sample size at a time and compare absolute and relative changes. The [two-booster interface](src/boostpaths/score_monitor.py) takes an independent labeled diagnostic sample and two unlabeled feature matrices. The simulations do not justify switching models based on trajectory shape.

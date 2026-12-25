@@ -1,0 +1,46 @@
+{
+  "stage": 53,
+  "python": "3.13.1",
+  "system": "Windows",
+  "versions": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "inputs": {
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/penalty_engines.py": "f7043860e6d334a6a468d9337fc3fac991a80fa9adac8335d90ba02e45995bbe",
+    "src/boostpaths/penalty_verify.py": "3e0f833ed629911527465d85f928412baee3d104be97b1f977d3a8a8621d2e57",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/penalty_trials.py": "59b1ea3967da05fb8fab971ad104b2a38df00a72fbb4a0cef571a2372152dd55",
+    "src/boostpaths/penalty_analysis.py": "bdc7b1c12f55899c93e3d25d22b16a128882c674b9ba5ec10e009bdb91672ecb",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/penalty_real.py": "5f840ec62496f7178c4bffb97e91b72c8f9e89482c5db8614ebdfa6d46d52a3d",
+    "src/boostpaths/temporal_real.py": "a062112b6e737b055379a6b75d4e4a4c64220e8eb3ecdc577622f72451f22efc",
+    "src/boostpaths/temporal_sba.py": "62d5abbd7205565563991ae7c1ca29c3681aa700ff181c76b76e6cd7af2f5b4a",
+    "src/boostpaths/temporal_consumer.py": "dacd932c8bb181a625d4231627892f4a76b62f25d598ca2ddd4a23909581d429",
+    "native/build.py": "ecc1aba94551f1db75ec1b6b746a8db4cdaf7c697353a04468486e52be49866f",
+    "native/lightgbm-4.7.0.patch": "a990bf6451f3a9b6b03f6b16060f270e10d037ff45d17b17f134d5ccc0ed4aad",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/penalty-engines.md": "f71d22f5459b67fbe131c2c910be20a54cd8a32349823d2353d68756928b0a82",
+    "research/protocols/053.md": "36e27f94af77f2cc1860893fe4fa6ddf35edc7be0d434eae5bea0bf8f9ae8197",
+    "research/protocols/052.md": "87ce751d38909e14cf2713a34f9ae5dd1465e2f01729218902017231e880573f",
+    "research/penalty-data.md": "3ca4aa4ea56376e4e8b51aa5704b50c76104ad95a1e6d1e394566dc4ad6a5959"
+  },
+  "artifacts": {
+    "runs.csv.gz": "20d9c48264652ec8996a2275eb27cc9abc870e89e796852ccaf2a67b18d0eb96",
+    "sampling.csv": "83d7eac4c8d3601ec1935a93b8e1a448de7ec3de4ddc25461279a5142a0e5924",
+    "drift.csv": "39d4204bba9ea5a5007d06b1a8ccfbf5fcf4c885f6573cb57be1ba93b6e3d48a",
+    "windows.csv": "90e2a5ac461a319307228008786be0a317129a86f98250f8b47de29b76b02d2e",
+    "means.csv": "b73666b8ad85e5d27c794a7f53b2cb88bebcdcbbfabffcb405a2aee284bcec9b",
+    "paired.csv": "934a1c936112daa1bc84870f438791c0addad65559f9490cbcb7531990f8766c",
+    "effects.csv": "e44a2ef2c5c23d52bc27e47b9ee3e1aacfdc60cd373b0d65dce4ab72be45f058",
+    "by_drift.csv": "08e4e6d17a8edece31211bc2e7b6a269b2ba6efa837ccf975f53aee933bc58e8",
+    "summary.json": "39f04c53673ae1f29bc6cd4829cad7945707ab15d801ac37e84221ad5327c02f"
+  }
+}

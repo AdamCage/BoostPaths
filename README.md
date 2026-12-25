@@ -10,6 +10,14 @@
 
 ## Можно ли сделать LightGBM стабильнее при выборе каждого разбиения?
 
+**Сильное снижение кривизны не гарантирует стабильности скоринга.** При 1 000 обучающих строк и 80 деревьях штраф уменьшил разброс четырёх Log Loss на 1,34% в симуляции со сдвигом признаков, на 0,83% у SBA и на 3,04% у Prosper. После выбора длины по Validation разброс на обоих реальных источниках слегка увеличился. Дополнительная польза именно истории заёмщика относительно контрольных вариантов не установлена.
+
+[053. Реальные выдачи SBA и Prosper](research/053.md) · [Интерактивный отчёт в ZIP](https://github.com/AdamCage/BoostPaths/releases/download/v0.34.0/BoostPaths-v0.34.0-053.zip) · [Выборки и дрейф](research/penalty-data.md)
+
+В распакованном архиве откройте `results/053/explorer.html`. Сравните LightGBM, CatBoost, XGBoost и sklearn HistGradientBoosting при 1 000, 3 000, 5 000 и 10 000 наблюдений. Переключатель «Показать разность» помогает видеть небольшие изменения на Train, Validation, Test и Holdout.
+
+![Влияние штрафа на качество по календарям SBA и Prosper](results/053/stability.png)
+
 [051. Нативный штраф, сборка и проверка](research/051.md) · [Код патча](native/lightgbm-4.7.0.patch) · [Сравнение четырёх движков](research/penalty-engines.md)
 
 [052. Стабильность на 1 000–10 000 строк](research/052.md) · [Парные сравнения](results/052/intervals.csv)
@@ -214,6 +222,9 @@
 | 048. Четыре независимых размера выборки | [Протокол](research/protocols/048.md) | [Отчёт](research/048.md), [результаты](results/048), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.29.0) |
 | 049. Чувствительность к меткам диагностики | [Протокол](research/protocols/049.md) | [Отчёт](research/049.md), [результаты](results/049), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.30.0) |
 | 050. Что можно предсказать до появления меток | [Протокол](research/protocols/050.md) | [Отчёт](research/050.md), [результаты](results/050), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.31.0) |
+| 051. Штраф в C++ при выборе порога LightGBM | [Протокол](research/protocols/051.md) | [Отчёт](research/051.md), [результаты](results/051), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.32.0) |
+| 052. Четыре движка и малые выборки | [Протокол](research/protocols/052.md) | [Отчёт](research/052.md), [результаты](results/052), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.33.0) |
+| 053. Штраф на реальных выдачах SBA и Prosper | [Протокол](research/protocols/053.md) | [Отчёт](research/053.md), [результаты](results/053), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.34.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

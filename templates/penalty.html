@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Устойчивость скоринга · BoostPaths 052–053</title>
+<style>
+:root{--ink:#172a38;--muted:#526773;--line:#d5dfe2;--paper:#f2f5f5;--teal:#00695e;--pale:#e4f3ef;--ochre:#a55313;--blue:#284c83;--tint:#edf3f9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,header>div{max-width:1260px;padding-inline:clamp(14px,3vw,42px);margin:auto}
+header{background:#152e3e;color:white}
+header>div{display:flex;align-items:center;gap:12px;padding-block:16px}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{margin-left:auto;color:#c9dce6;font-size:13px;font-weight:600;letter-spacing:.08em}
+main{padding-block:26px 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.033em;line-height:1.13}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.22}
+p{color:var(--muted)}
+.intro{max-width:850px;margin:9px 0 21px;font-size:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px 23px;min-width:0}
+.controls{display:grid;grid-template-columns:1.18fr .62fr 1fr 1.15fr;gap:16px}
+label,.eyebrow{display:block;color:var(--muted);font-size:13px;font-weight:600;line-height:1.4;min-width:0}
+button,select{font:inherit;color:var(--ink);cursor:pointer}
+select{font-size:15px;font-weight:600;border:1px solid #afbec5;border-radius:8px;background:#fff;width:100%;padding:9px 8px;min-height:44px;margin-top:5px}
+select:hover,button:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #3e81c8;outline-offset:3px}
+#window-picker{grid-column:span 2}
+#description{font-size:14px;grid-column:1/-1}
+#window-picker:not([hidden])+#description{grid-column:span 2;align-self:end}
+.overview{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:16px;margin-top:16px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.switch{display:inline-flex;gap:2px;background:#eaf0f2;border-radius:9px;padding:3px}
+.switch button{font-size:14px;font-weight:600;padding:6px 12px;border:1px solid transparent;border-radius:7px;background:transparent}
+.switch button[aria-pressed=true]{color:white;background:var(--teal)}
+.switch button:hover{border-color:var(--teal)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600;margin:12px 0 1px}
+.legend label{display:flex;align-items:center;cursor:pointer;margin-left:auto}
+.legend input{margin:0 6px 0 0;accent-color:var(--teal);width:16px;height:16px}
+.chosen,.stock{display:inline-flex;align-items:center;gap:7px}
+.chosen{color:var(--teal)}
+.stock{color:var(--ochre)}
+.chosen:before,.stock:before{content:"";width:20px;border-top:3px solid currentColor}
+.stock:before{border-top-style:dashed}
+#plot{display:block;width:100%;height:218px;overflow:visible}
+#plot text{fill:var(--muted);font-size:12px;font-family:inherit}
+#periods{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-left:53px;color:var(--muted);text-align:center;font-size:13px}
+#periods span{padding-block:5px 0}
+#periods strong{display:block;color:var(--teal);font-size:15px}
+#periods small{display:block;color:var(--ochre);font-size:14px}
+.note{font-size:13px;line-height:1.48;color:var(--muted);margin-top:12px}
+#deltas{margin:14px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#deltas>div{background:var(--paper);padding:11px 13px;border-radius:10px}
+#deltas b{display:block;font-size:23px;line-height:1.3;letter-spacing:-.02em;margin:4px 0 1px}
+#deltas small{display:block;color:var(--muted);font-size:13px}
+#deltas small.ci{font-size:12px;letter-spacing:-.25px}
+#deltas .favourable{color:var(--teal)}
+#deltas .unfavourable{color:#aa412f}
+.desc{font-size:14px;margin-top:7px}
+#warning{border-left:3px solid #9ab0bb;padding-left:12px;margin-top:15px}
+.results,#calendar,details{margin-top:16px}
+.scroll{overflow-x:auto;margin-top:16px}
+.scroll-hint{display:none}
+table{width:100%;border-spacing:0;border-collapse:separate;white-space:nowrap;font-size:14px}
+td,th{padding:10px 12px;text-align:right;border-bottom:1px solid #e1e8e9}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}
+th{font-weight:600}
+thead th{font-size:13px;background:#edf2f4;color:var(--muted)}
+tr>:first-child{position:sticky;left:0;background:white;z-index:1;text-align:left;box-shadow:1px 0 #e1e8e9}
+thead tr>:first-child{background:#edf2f4}
+tr.selected>*{background:var(--pale);color:var(--teal);font-weight:600}
+tr.baseline>*{background:#fff6e9;color:#854111}
+tr:hover td,tr:hover th[scope=row]{background:#e8f0f3}
+tbody button{padding:0;border:0;background:none;color:var(--blue);text-align:left;text-decoration:underline;text-decoration-color:#adc0d3;text-underline-offset:4px}
+tr.selected button{color:var(--teal);text-decoration:none}
+details summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{font-size:14px;margin-top:12px}
+details b{color:var(--ink)}
+footer{color:var(--muted);font-size:13px;margin:18px 0 0}
+@media(max-width:980px){
+  .scroll-hint{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+  .controls{grid-template-columns:1fr 1fr}
+  #window-picker{grid-column:span 1}
+  #window-picker:not([hidden])+#description{grid-column:span 1}
+  .overview{grid-template-columns:1fr}
+  #deltas{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:670px){
+  header>div{padding-block:12px;gap:8px}
+  header b{font-size:17px}
+  header span{font-size:12px}
+  main{padding-block:20px}
+  .intro{font-size:14px;margin-bottom:16px}
+  h2{font-size:19px}
+  .box{padding:15px 14px;border-radius:12px}
+  .controls{gap:12px}
+  .controls>:first-child,.controls>:nth-child(4),#window-picker,#window-picker:not([hidden])+#description{grid-column:1/-1}
+  .controls{grid-template-columns:.73fr 1.27fr}
+  select{font-size:14px;padding:8px 4px}
+  #description{font-size:13px}
+  #plot{height:180px}
+  #periods{font-size:11px;margin-left:38px}
+  #periods strong,#periods small{font-size:12px}
+  #plot text{font-size:10px}
+  #deltas{grid-template-columns:1fr 1fr}
+  #deltas>div{padding:10px}
+  #deltas b{font-size:21px}
+  table{font-size:13px}
+  td,th{padding:11px 9px}
+  thead th{font-size:12px}
+  .legend{font-size:13px}.legend label{margin-left:0}
+  #comparison tr>:first-child{max-width:155px;white-space:normal;min-width:134px}
+}
+@media(max-width:360px){#periods{margin-left:24px}#periods span{font-size:10px}#periods strong,#periods small{font-size:11px}.controls{grid-template-columns:1fr}}
+@media print{body{background:white}.box{break-inside:avoid}.overview{display:block}.scroll{overflow:visible}table,thead th{font-size:10px}td,th{padding:4px}.box{padding:10px}.overview>.box+section{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><div>
+<svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true"><path d="M2 23L13 12 20 18 33 4" stroke="#77ddc9" stroke-width="3" fill="none"/><path d="M2 13L12 3 19 9 25 3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>
+<b>BoostPaths</b><span>ОПЫТЫ 052–053</span>
+</div></header>
+<main>
+<h1>Насколько устойчив скоринг?</h1>
+<p class="intro">Сравните качество модели на четырёх выборках. Смотрите и на разброс метрик, и на потери в будущем периоде. Малый разброс бывает следствием недообучения.</p>
+<section class="box controls" aria-label="Условия сравнения">
+<label>Сценарий или источник<select id="panel">
+<optgroup label="Симуляции">
+<option value="stationary">Без сдвига</option>
+<option value="shift" selected>Сдвиг признаков</option>
+<option value="joint">Сдвиг признаков и риска</option></optgroup>
+<optgroup label="Реальные выдачи">
+<option value="sba">SBA 7(a)</option><option value="prosper">Prosper</option></optgroup>
+</select></label>
+<label>Строк в Train<select id="n"><option value="1000">1 000</option><option value="3000">3 000</option><option value="5000">5 000</option><option value="10000">10 000</option></select></label>
+<label>Число деревьев<select id="mode"><option value="fixed">80 деревьев</option><option value="selected">По Validation</option></select></label>
+<label>Сравнить с LightGBM<select id="method"></select></label>
+<label id="window-picker" hidden>Окно · Test → Holdout<select id="window"></select></label>
+<p id="description"></p>
+</section>
+<div class="overview">
+<section class="box">
+<div class="head"><h2>Качество по периодам</h2><div class="switch" role="group" aria-label="Метрика графика">
+<button data-metric="loss" aria-pressed="true">Log Loss ↓</button><button data-metric="auc" aria-pressed="false">AUC ↑</button></div></div>
+<div class="legend"><span id="label" class="chosen"></span><span class="stock">LightGBM</span>
+<label><input id="plot-gap" type="checkbox">Показать разность</label></div>
+<svg id="plot" role="img"></svg>
+<div id="periods"></div>
+<p class="note" id="chart-note"></p>
+</section>
+<section class="box">
+<h2>Разность с LightGBM</h2>
+<p class="desc">Из среднего выбранной модели вычтено среднее обычного LightGBM до округления.</p>
+<div id="deltas" aria-live="polite"></div>
+<p class="note" id="warning"></p>
+</section>
+</div>
+<section class="box results">
+<div class="head"><h2>Все девять вариантов</h2><div class="switch" role="group" aria-label="Вид таблицы">
+<button data-relative="0" aria-pressed="true">Значения</button><button data-relative="1" aria-pressed="false">Разности</button></div></div>
+<p class="desc" id="table-note"></p>
+<p class="scroll-hint">Прокрутите таблицу вправо, чтобы увидеть все метрики →</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Сравнение моделей, прокрутка по горизонтали">
+<table id="comparison"><thead><tr><th>Модель</th><th>Деревья</th><th>S ↓</th><th>D ↓</th><th>Loss H ↓</th><th>AUC H ↑</th><th>AUC Train − H</th><th>C на H</th><th>Константы</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note">S — стандартное отклонение четырёх Log Loss внутри каждого запуска. D — модуль разности Log Loss между Holdout и Test в том же запуске. Оба показателя усредняются после расчёта. H обозначает Holdout. Константы — доля запусков с постоянным прогнозом на Holdout.</p>
+</section>
+<section id="calendar" class="box" hidden>
+<h2>Разности по календарным окнам</h2>
+<p class="desc" id="calendar-note"></p>
+<p class="scroll-hint">Прокрутите таблицу вправо, чтобы увидеть все метрики →</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Разности по календарным окнам">
+<table id="windows"><thead><tr><th>Test → Holdout</th><th>PSI</th><th>Δчастоты, п.п.</th><th>ΔS</th><th>ΔD</th><th>ΔLoss H</th><th>ΔAUC H</th><th>ΔC на H</th><th>Δконстант</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note">PSI — средний по признакам индекс стабильности популяции. Чем он выше, тем сильнее сдвиг. Для PSI и изменения доли событий в процентных пунктах Holdout сравнивается с первым Train на 10 000 строк при любом выбранном размере. Остальные разности сравнивают модели. Календари перекрываются, а повторы используют одни и те же будущие выдачи.</p>
+</section>
+<details class="box"><summary>Как читать результаты</summary>
+<p><b>Данные.</b> В опыте 052 для каждой из трёх схем генерации риска проведено 48 симуляций. Общее среднее включает 144 истории. В опыте 053 окна внутри одного источника имеют одинаковый вес. У SBA 7(a) 14 окон и два года для созревания исходов. У Prosper два окна и один год. Реальные календари уже изучались ранее. Результаты разных источников не объединяются.</p>
+<p><b>Длина ансамбля.</b> Для каждого варианта проверяются 80 деревьев и выбор по минимальному Log Loss на Validation среди 10, 20, 40, 60 и 80. При равенстве выбирается более короткая модель. Если допустимых разбиений больше нет, последний прогноз сохраняется до конца бюджета. Столбец «Деревья» содержит среднее число запрошенных итераций.</p>
+<p><b>Кривизна C.</b> Для каждой строки берутся поправки к логиту от второго дерева до последнего. Складываются квадраты разностей соседних поправок. Полученная величина усредняется по строкам. Она зависит от масштаба поправок и числа деревьев.</p>
+<p><b>Варианты LightGBM.</b> Штраф применяется при выборе разбиения с третьего дерева. Параметр λ задаёт силу штрафа. При нулевой истории предыдущая поправка заменяется нулём, при перестановке она переносится между наблюдениями. L2 = 30 усиливает обычную регуляризацию. Во всех других вариантах L2 = 3. Сравнение четырёх библиотек относится к этим настройкам.</p>
+<p><b>Критерии опыта.</b> Основная проверка относится к λ = 0,5, 1 000 строк Train и 80 деревьям. В симуляциях для вывода нужны совместные интервалы в сценарии сдвига признаков. В реальных данных условия проверяются по средним отдельно на обоих источниках. Уменьшение S само по себе недостаточно. Полные проверки приведены в отчётах 052 и 053.</p>
+</details>
+<footer>BoostPaths · 052–053 · Средние из зафиксированных таблиц. Для работы отчёта достаточно этого файла.</footer>
+</main>
+<script>
+"use strict";
+const data = __PENALTY_DATA__;
+const aux = __PENALTY_CONTEXT__;
+const names = {
+  lightgbm:"LightGBM", path:"Штраф λ = 0,5", weak:"Штраф λ = 0,125",
+  zero:"Нулевая история", shuffle:"Перестановка", l2:"LightGBM · L2 = 30",
+  catboost:"CatBoost", xgboost:"XGBoost", sklearn:"sklearn HistGB"
+};
+const panels = {
+  shift:"На Holdout меняются распределения признаков. Механизм риска сохраняется.",
+  stationary:"Holdout получен без сдвига признаков и механизма риска.",
+  joint:"При тех же сдвинутых признаках на Holdout меняется и механизм риска.",
+  sba:"SBA 7(a) · списание кредита за два года.", prosper:"Prosper · списание или дефолт за год."
+};
+const counts = {sba:14, prosper:2};
+const cards = [
+  ["S","Разброс S ↓"],["D","Разрыв D ↓"],
+  ["holdout_loss","Log Loss на H ↓"],["holdout_auc","AUC на H ↑"]
+];
+const columns = ["rounds","S","D","holdout_loss","holdout_auc","auc_gap","holdout_C","constant"];
+const timeColumns = ["S","D","holdout_loss","holdout_auc","holdout_C","constant"];
+const stages = ["Train","Validation","Test","Holdout"];
+const id = key => document.getElementById(key);
+const by = sel => document.querySelectorAll(sel);
+const value = key => id(key).value;
+const group = w => data[[value("panel"),value("n"),value("mode"),w].join(":")];
+const label = i => value("panel")==="sba" ? (2007+i)+" → "+(2009+i) :
+  "2011 "+(i ? "II" : "I")+" → 2012 "+(i ? "II" : "I");
+let metric = "loss", relative = false;
+
+function format(x, digits=5, sign=false) {
+  const magnitude = Math.abs(x).toFixed(digits);
+  const mark = Number(magnitude)===0 ? "" : x<0 ? "−" : sign ? "+" : "";
+  return mark+magnitude.replace(".",",");
+}
+function tableCells(row,base,fields,difference) {
+  return fields.map(key=>{
+    const v = difference ? row[key]-base[key] : row[key];
+    let str;
+    if(key==="constant") str = format(100*v,1,difference)+(difference ? " п.п." : " %");
+    else if(key==="rounds") str = format(v,1,difference);
+    else str = format(v,5,difference);
+    return '<td data-key="'+key+'">'+str+'</td>';
+  }).join("");
+}
+function updateWindows() {
+  const count = counts[value("panel")];
+  id("window-picker").hidden = id("calendar").hidden = !count;
+  id("window").replaceChildren(new Option("Все окна","all"));
+  for(let i=0;i<count;i++) id("window").add(new Option(label(i),String(i)));
+}
+function plot() {
+  const current = group(value("window"));
+  const gap = id("plot-gap").checked;
+  const keys = stages.map(s=>s.toLowerCase()+"_"+metric);
+  const stock = {}, chosen = {};
+  for(const key of keys) {
+    const ref = current.lightgbm[key];
+    chosen[key] = current[value("method")][key]-(gap ? ref : 0);
+    stock[key] = gap ? 0 : ref;
+  }
+  const values = keys.flatMap(k=>[chosen[k],stock[k]]);
+  const svg = id("plot");
+  const width = svg.clientWidth, height = svg.clientHeight;
+  const left = parseFloat(getComputedStyle(id("periods")).marginLeft);
+  const x = i=>left+(i+.5)*(width-left)/4;
+  const min = Math.min(...values), max = Math.max(...values);
+  const pad = Math.max((max-min)*.12,gap ? .0001 : .001);
+  const lo = gap ? min-pad : Math.max(0,min-pad);
+  const hi = !gap && metric==="auc" ? Math.min(1,max+pad) : max+pad;
+  const y = v=>14+(height-24)*(hi-v)/(hi-lo);
+  const digits = hi-lo<.0005 ? 5 : hi-lo<.008 ? 4 : hi-lo<.12 ? 3 : 2;
+  let html = "";
+  for(let tick=0;tick<=4;tick++) {
+    const v = lo+tick*(hi-lo)/4;
+    html += '<line x1="'+left+'" x2="'+width+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#dbe4e6"/>';
+    html += '<text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+format(v,digits)+'</text>';
+  }
+  for(const [row,colour,dashed] of [[stock,"#a55313",true],[chosen,"#00695e",false]]) {
+    const pts = keys.map((k,i)=>x(i)+","+y(row[k])).join(" ");
+    html += '<polyline points="'+pts+'" fill="none" stroke="'+colour+'" stroke-width="2.7" stroke-linejoin="round"'+(dashed?' stroke-dasharray="7 5"':'')+'/>';
+    keys.forEach((k,i)=>{
+      const title = '<title>'+(dashed ? names.lightgbm : names[value("method")])+" · "+stages[i]+" · "+format(row[k],6)+'</title>';
+      html += dashed ?
+        '<rect x="'+(x(i)-5)+'" y="'+(y(row[k])-5)+'" width="10" height="10" fill="'+colour+'">'+title+'</rect>' :
+        '<circle cx="'+x(i)+'" cy="'+y(row[k])+'" r="4.3" stroke="white" stroke-width="1.5" fill="'+colour+'">'+title+'</circle>';
+    });
+  }
+  svg.innerHTML = html;
+  const name = metric==="loss" ? "Log Loss" : "ROC-AUC";
+  svg.setAttribute("aria-label",(gap ? "Разность с LightGBM по " : "")+name+" на четырёх выборках. Значения под графиком.");
+  id("periods").innerHTML = keys.map((k,i)=>
+    '<span>'+stages[i]+'<strong aria-label="'+names[value("method")]+'">'+format(chosen[k],gap ? 5 : 4,gap)+'</strong>'+
+    (gap ? "" : '<small aria-label="LightGBM">'+format(stock[k],4)+'</small>')+'</span>'
+  ).join("");
+  id("chart-note").textContent = (gap ? "Ноль означает равенство с LightGBM. " : "")+
+    name+(metric==="loss" ? " лучше при меньшем значении." : " лучше при большем значении.")+
+    " Вертикальная шкала меняется вместе с выбором данных."+
+    (value("mode")==="selected" ? " Число деревьев выбрано по этим же данным Validation." : "");
+}
+function redraw() {
+  const p = value("panel"), w = value("window"), method = value("method");
+  const current = group(w), chosen = current[method], stock = current.lightgbm;
+  const count = counts[p];
+  let context = count ? (w==="all" ? "Равные веса "+(p==="sba" ? "14 окон." : "двух окон.") :
+    "Test → Holdout · "+label(Number(w))+".") : "Среднее по 144 историям.";
+  if(p==="sba" && value("n")==="1000" && (w==="all" || w==="12")) {
+    context += " Для Test 2019 один из четырёх Train без событий исключён у всех методов.";
+  }
+  id("description").textContent = panels[p]+" "+context;
+  id("label").textContent = names[method];
+  plot();
+  const primary = p==="shift" && value("n")==="1000" && value("mode")==="fixed" && method==="path";
+  id("warning").textContent = "Стрелки показывают желательное направление. "+
+    (primary ? "В скобках приведены совместные 95%-е интервалы для разностей. Учтены восемь проверок по протоколу 052." :
+    "Для этого сравнения показаны точечные оценки. По цвету и знаку разности нельзя судить о статистической значимости.");
+  id("deltas").innerHTML = cards.map(([k,title])=>{
+    const diff = chosen[k]-stock[k];
+    const good = k==="holdout_auc" ? diff>0 : diff<0;
+    const cls = Math.abs(diff)<.000005 ? "" : good ? "favourable" : "unfavourable";
+    const ci = primary ? '<small class="ci" data-key="'+k+'">['+aux.bounds[k].map(v=>format(v,5,true)).join(' … ')+']</small>' : "";
+    return '<div><span class="eyebrow">'+title+'</span><b data-key="'+k+'" class="'+cls+'">'+format(diff,5,true)+'</b><small>'+format(chosen[k])+" − "+format(stock[k])+'</small>'+ci+'</div>';
+  }).join("");
+  id("table-note").textContent = "Выберите модель в таблице, чтобы увидеть её на графике. "+
+    (relative ? "В каждой ячейке показана разность с обычным LightGBM." : "Показаны средние по выбранным данным.");
+  document.querySelector("#comparison tbody").innerHTML = Object.entries(names).map(([m,name])=>{
+    const ref = m==="lightgbm";
+    const text = ref ? name : '<button data-method="'+m+'" aria-pressed="'+(method===m)+'">'+name+'</button>';
+    return '<tr data-method="'+m+'" class="'+(ref ? "baseline" : method===m ? "selected" : "")+'"><th scope="row">'+text+'</th>'+
+      tableCells(current[m],stock,columns,relative)+'</tr>';
+  }).join("");
+  if(count) {
+    const lower = Array.from({length:count},(_,i)=>group(i)).filter(r=>r[method].S<r.lightgbm.S).length;
+    id("calendar-note").textContent = names[method]+" минус LightGBM. Разброс S уменьшился в "+lower+" из "+count+" окон. Выберите период, чтобы увидеть его на графике.";
+  }
+  document.querySelector("#windows tbody").innerHTML = Array.from({length:count||0},(_,i)=>{
+    const rows = group(i);
+    const [psi,rate] = aux.drift[p+":"+i];
+    return '<tr data-window="'+i+'" class="'+(w===String(i) ? "selected" : "")+'"><th scope="row"><button data-window="'+i+'">'+label(i)+'</button></th>'+
+      '<td class="psi">'+format(psi,4)+'</td><td class="rate">'+format(100*rate,2,true)+'</td>'+
+      tableCells(rows[method],rows.lightgbm,timeColumns,true)+'</tr>';
+  }).join("");
+}
+for(const [m,name] of Object.entries(names)) if(m!=="lightgbm") id("method").add(new Option(name,m));
+id("panel").addEventListener("change",updateWindows);
+id("plot-gap").addEventListener("change",plot);
+by("select").forEach(s=>s.addEventListener("change",redraw));
+by(".switch button").forEach(btn=>btn.addEventListener("click",()=>{
+  for(const sibling of btn.parentElement.children) sibling.setAttribute("aria-pressed",sibling===btn);
+  if(btn.dataset.metric) metric = btn.dataset.metric;
+  else relative = btn.dataset.relative==="1";
+  redraw();
+}));
+by("tbody").forEach(tb=>tb.addEventListener("click",e=>{
+  const button = e.target.closest("button");
+  if(!button) return;
+  if(button.dataset.method) id("method").value=button.dataset.method;
+  else id("window").value=button.dataset.window;
+  redraw();
+  document.querySelector(".overview").scrollIntoView({block:"start"});
+}));
+updateWindows();
+redraw();
+window.addEventListener("resize",plot);
+</script>
+</body>
+</html>

@@ -4,6 +4,8 @@ from itertools import combinations
 import numpy as np
 import pytest
 
+pytest.importorskip("lightgbm")
+pytest.importorskip("numba")  # temporal_real also loads the frozen 041 treatments
 from boostpaths import penalty_real as panel
 
 
