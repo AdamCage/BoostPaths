@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "To cite this research software and its results, please include the release version and the experiment number."
+type: software
+title: BoostPaths
+authors:
+  - name: BoostPaths contributors
+repository-code: "https://github.com/AdamCage/BoostPaths"
+url: "https://github.com/AdamCage/BoostPaths/releases/tag/v0.39.0"
+version: "0.39.0"
+date-released: 2026-12-26
+keywords:
+  - gradient boosting
+  - split selection
+  - small samples
+  - conditional risk

@@ -21,6 +21,8 @@ FILES = (
     "experiments/058.json",
     "research/protocols/058.md",
     "research/058-theory.md",
+    "research/058-order.md",
+    "research/crosscheck_058.py",
     "research/figure_058.py",
     "research/example_058.py",
     "src/boostpaths/root_replica.py",
@@ -54,7 +56,17 @@ def cell(key, rows):
     t, rho = r / (2 * n), 1 - r / n
     kappa = 2 * c / (PLAN["tau"] * sqrt(n))
     w = PLAN["eta"] * c / (2 * (n / 8 + PLAN["beta"]))
-    base = dict(n=n, r=r, m=m, strength=strength, c=c, t=t, rho=rho, kappa=kappa, w=w)
+    base = {
+        "n": n,
+        "r": r,
+        "m": m,
+        "strength": strength,
+        "c": c,
+        "t": t,
+        "rho": rho,
+        "kappa": kappa,
+        "w": w,
+    }
     pl, pq, err = probabilities(m, t, kappa)
     prior = m / (m + 1)
     require(0 <= err < PLAN["quad_tol"], "integration error")
@@ -162,7 +174,7 @@ def aggregate(data):
         rows = list(islice(reader, BLOCKS))
         item, by_target = cell(key, rows)
         # Shared winners ignore c. At r=0, adding exact copies also leaves Q unchanged.
-        n, r, m, strength, seed = key
+        n, r, m, strength, _seed = key
         for mode in POLICIES:
             grouping = (n, r, m if r else None, strength if mode == "quadratic" else None, mode)
             counts = [(b[mode], b[mode + "_first"]) for b in rows]
@@ -181,14 +193,14 @@ def audit(action):
             path.write_bytes(encode(rows))
         else:
             require(path.read_bytes() == encode(rows), name)
-    info = dict(
-        cells=len(results),
-        paired_draws=len(results) * REPS,
-        kernel_winners=len(results) * PLAN["independent_draws"] * len(POLICIES),
-        max_z=max(abs(r[mode + "_z"]) for r in results for mode in POLICIES),
-        max_integration_error=max(r["integration_error"] for r in results),
-        max_block_error=max(r["max_block_error"] for r in risks),
-    )
+    info = {
+        "cells": len(results),
+        "paired_draws": len(results) * REPS,
+        "kernel_winners": len(results) * PLAN["independent_draws"] * len(POLICIES),
+        "max_z": max(abs(r[mode + "_z"]) for r in results for mode in POLICIES),
+        "max_integration_error": max(r["integration_error"] for r in results),
+        "max_block_error": max(r["max_block_error"] for r in risks),
+    }
     print(info)
     if action != "export":
         info["sha256"] = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in FILES}

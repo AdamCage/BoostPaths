@@ -13,7 +13,6 @@ from numbers import Integral
 import numpy as np
 from scipy.special import ndtr, roots_legendre
 
-
 _LIMIT = 10.0
 _TAIL = float(ndtr(-_LIMIT))
 _SQRT_TWO = sqrt(2.0)

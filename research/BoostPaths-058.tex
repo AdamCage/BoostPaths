@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{152F40}
+\definecolor{sea}{HTML}{006B72}
+\definecolor{muted}{HTML}{476271}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={How near-duplicate splits change the risk of a randomized boosting stump},
+ pdfauthor={BoostPaths},pdfsubject={Conditional Gaussian selection and log loss}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\small\bfseries BOOSTPATHS \quad / \quad 058}
+\fancyhead[R]{\color{muted}\sffamily\small Conditional split selection}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Research draft \enspace / \enspace December 2026}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Phib}{\overline\Phi}
+\newcommand{\head}[2]{\pdfbookmark[1]{#2}{s#1}%
+ {\sffamily\color{sea}\small\bfseries SECTION #1}\par
+ {\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\repo}[2]{\href{https://github.com/AdamCage/BoostPaths/blob/v0.39.0/#1}{#2}}
+\newcommand{\paper}[2]{\href{#1}{#2}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Overview}{title}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+How near-duplicate splits change the\\risk of a randomized boosting stump\par}
+\vspace{5pt}
+{\large\color{muted} A conditional analysis of linear and quadratic search scores\par}
+\vspace{9pt}
+
+\sub{Abstract}
+A randomized tree builder can perturb the gradients of training rows, sharing each
+perturbation across all candidate splits. Exact copies then receive identical scores.
+How much of this protection survives when splits disagree on a few rows?
+We construct a balanced logistic root at which an exchangeable family of $m$
+splits and a single competitor have identical positive training gains.
+We derive selection probabilities for a linear perturbation and a full quadratic
+substitution. At intermediate correlation, the quadratic score selects the family
+strictly more often. This probability decreases strictly with the standardized
+signal. In a joint limit, the fraction of pairwise disagreements times $\log m$
+controls whether near copies retain a selection advantage.
+
+We link the ordering to finite-sample conditional log loss. Holding the training
+root fixed, the same change in selection probability helps under one test law
+and hurts under another. Numerical checks cover 72 settings, including a separate
+implementation of the split search. Two earlier simulation series found no stable
+advantage over strong randomized controls at 128 labels. The calculation
+identifies a limitation of duplicate invariance as a design criterion for boosting.
+
+\sub{Why study a tie?}
+Adding a candidate to a search changes several things at once. Its gain may be
+larger, it may cross a screening threshold, and it may have a different response
+to noise. A positive tie eliminates the first two explanations. The remaining
+effect comes from the joint law of the scores. For example, with 16 candidates
+that disagree pairwise on 16 of 512 rows, the family wins with probability
+0.624 under the linear score and 0.675 under the quadratic score for our weak
+signal. With independent perturbations it wins with probability 0.941.
+
+\sub{Scope of the evidence}
+The unit of analysis is a single split conditional on the observed labels.
+Section 1 derives the score laws. Sections 2 and 3 give the ordering and limits.
+Section 4 constructs three population risks on the same feature profiles.
+Sections 5 and 6 distinguish the numerical check from prior development
+experiments on full ensembles. Section 7 places these claims in the literature.
+The examples and calculations use natural logarithms throughout.
+
+\sub{Search and prediction at the root}
+\begin{center}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+Screen splits & & Draw noise & & Choose a split & & Fit two leaves\\
+by ordinary gain & $\to$ & once per row & $\to$ & by noisy score & $\to$ & with original data\\
+\bottomrule
+\end{tabular*}}
+\end{center}
+Only the selection step uses the perturbed scores. Both rules have access
+to the same candidates, labels and random vector. The test law enters after
+the choice has been made.
+
+\vfill
+{\small\color{muted}\sffamily
+\repo{research/protocols/058.md}{Frozen design}\quad / \quad
+\repo{research/058-theory.md}{Extended proofs}\quad / \quad
+\repo{research/example_058.py}{Standalone NumPy example}\quad / \quad
+\repo{results/058/manifest.json}{Numerical record}}
+\newpage
+\head{1}{One root with equal positive gains}
+
+Let $A_1,\ldots,A_m,B$ be candidate split columns in $\{-1,1\}^n$.
+Every column $X$ and the label contrast $2y-1$ have zero sum. Assume
+\[
+ X^\top(y-1/2)=c>0,\quad A_j^\top B=0,\quad
+ n^{-1}A_j^\top A_k=\rho=1-2t\quad (j\ne k).
+\]
+Here $t\in[0,1/2]$ is the fraction of rows on which a pair of family members
+disagree. Section 5 gives an explicit construction. Write $\phi,\Phi$ for
+the standard normal density and distribution function and $\Phib=1-\Phi$.
+
+\sub{The two perturbations}
+At the initial logit zero the gradient is $g_i=1/2-y_i$ and the Hessian is
+$1/4$. The gradient sums for $X=+1$ and $X=-1$ are $-c/2$ and $c/2$.
+With leaf penalty $\beta$, put $D=n/8+\beta$ and $D_P=n/4+\beta$.
+The unscaled gain is $c^2/(2D)$ for every split. All pass any positive
+relative tolerance on the maximum. With step size $\eta$ the selected stump
+predicts $wX$, where $w=\eta c/(2D)$.
+
+Draw $\xi\sim N(0,I_n)$ once. Replace $g_i$ by $g_i+\tau\xi_i/2$ for search
+only, keeping the Hessians and final leaf values fixed. For $\tau>0$ define
+\[
+ Z_X=-X^\top\xi/\sqrt n,\qquad
+ \kappa=2c/(\tau\sqrt n),\qquad S=\tau\textstyle\sum_i\xi_i/2 .
+\]
+The two perturbed child sums add to $S$ and differ by $-c-\tau\sqrt n\,Z_X/2$.
+Writing the sum of squares in terms of the sum and difference gives the
+quadratic score. Retaining its constant and linear terms gives the linear score.
+\begin{align}
+ J_{Q,X}&=\left(\frac{1}{2D}-\frac{1}{D_P}\right)S^2
+       +\frac{\tau^2 n}{8D}(\kappa+Z_X)^2,\\
+ J_{L,X}&=\frac{c^2}{2D}+\frac{\tau c\sqrt n}{2D}Z_X .
+\end{align}
+Thus the search maximizes $|\kappa+Z_X|$ or $Z_X$, respectively. At zero
+noise the implementation uses the first ordinary maximizer. At $c=0$ it
+declines to split. Neither boundary is a random tie in the implementation.
+
+\sub{A reduction to independent normals}
+The covariance is $X^\top X'/n$. Take independent standard normals
+$U,V,N_1,\ldots,N_m$. The joint law of the projections is given by
+\[
+ Z_B=V,\qquad Z_{A_j}=\sqrt\rho\,U+\sqrt{1-\rho}\,N_j.
+\]
+Let $P_L,P_Q$ denote the probabilities of choosing any member of the family.
+An independent continuous perturbation with identical marginals across all
+candidates gives $P_I=m/(m+1)$ by symmetry. A single family member or
+exact copies give $P_L=P_Q=1/2$. For $\rho=0$ all three probabilities agree.
+\newpage
+\head{2}{Ordering the two selection probabilities}
+
+\textbf{Proposition 1.} For $m>1$, $0<\rho<1$ and finite $\kappa>0$,
+\[
+ \tfrac12<P_L<P_Q(\kappa)<P_I.
+\]
+The probability $P_Q$ decreases strictly with $\kappa$ and tends to
+$P_L$ as $\kappa$ increases without bound.
+
+\textbf{Proof.} Set $M_m=\max_j N_j$. The linear rule compares
+$\sqrt{1-\rho}\,M_m$ with $V-\sqrt\rho\,U$, an independent centered normal of
+variance $1+\rho$. Hence
+\begin{equation}
+ P_L=\E\Phi\!\left(\sqrt{t/(1-t)}\,M_m\right).
+\end{equation}
+Adding a second distinct split gives positive probability to a new win over
+$B$, so $P_L>1/2$. For $m=2$, the two differences $V-Z_{A_j}$ have correlation
+$1-t$. The intersection of their positive half-planes has angular measure
+$\pi-\arccos(1-t)$ in an isotropic normal representation. Thus
+$P_{L,2}=1/2+\arccos(1-t)/(2\pi)$.
+
+For the quadratic rule condition on the marginal quantile $p$ of
+$|\kappa+V|$. It is uniform and independent of the family. For $B$ to win,
+all $Z_{A_j}$ must fall in an interval $I=[l,h]$ of normal mass $p$ and
+center $z=-\kappa$. Write $J(I)$ for that joint probability. For fixed mass,
+$h'(l)=\phi(l)/\phi(h)$. Differentiation over the faces of the rectangle gives
+\[
+ \frac{dJ}{dl}=m\phi(l)\{C(h)-C(l)\},\qquad
+ C(x)=\Pr(Z_{A_2},\ldots,Z_{A_m}\in I\mid Z_{A_1}=x).
+\]
+Given $Z_{A_1}=x$, the factor $W=\sqrt\rho\,U$ has law $N(\rho x,\rho(1-\rho))$.
+With $\sigma=\sqrt{1-\rho}$ and $q(v)=\Phi((h-v)/\sigma)-\Phi((l-v)/\sigma)$,
+$C(x)$ is the conditional mean of $q(W)^{m-1}$. The function $q(v)$ decreases
+strictly with $|v-z|$ by differentiation. By the same calculation, the probability
+that $|W-z|\le b$ decreases strictly with $|\rho x-z|$ for each $b>0$. Hence
+$C$ decreases strictly with that distance.
+
+For radius $a=(h-l)/2$, $(\rho h-z)^2-(\rho l-z)^2=4\rho a(\rho-1)z>0$.
+Thus $J$ decreases as $l$ increases. The center increases with $l$, so $J$
+increases with $\kappa$. In the limit the interval becomes the left half-line
+of mass $p$. Integrating over $p$ proves the strict ordering with $P_L$ and
+the limit. Finally $J=\E q(W)^m>p^m$ by strict Jensen applied to the
+nonconstant conditional probability under the unconditional law of $W$.
+Integrating proves $P_Q<P_I$. \hfill$\square$
+
+\sub{A bound for matched draws}
+If one rule selects the competitor and the other selects a family member,
+at least one pairwise comparison with $B$ has reversed. Factoring
+\[
+ (\kappa+Z_{A_j})^2-(\kappa+V)^2=(Z_{A_j}-V)(2\kappa+Z_{A_j}+V)
+\]
+shows that this requires $Z_{A_j}+V<-2\kappa$ for some $j$. Each sum has
+variance 2. A union bound gives
+$P_Q-P_L\le\Pr(\text{family changes})\le m\Phib(\sqrt2\,\kappa)$.
+Changing index within the same family is a different event.
+
+\newpage
+\head{3}{How fast does invariance disappear?}
+\textbf{Proposition 2.} Let $m\ge2$ and $0<t\le1/4$. Uniformly for $\kappa\ge0$,
+with zero understood as a limit of score laws, write
+$H_m=\sqrt{t/(2\pi)}\,\E M_m$. Then
+\begin{align}
+ P_L&=\tfrac12+H_m+O(t\log(2m)),\\
+ P_Q&=\tfrac12+(1+e^{-\kappa^2})H_m+O(t\log(2m)).
+\end{align}
+For two candidates $H_2=\sqrt{t}/(\pi\sqrt2)$. Even a small disagreement
+fraction can have a first-order effect in its square root.
+
+\textbf{Proof.} For $W_m=\max_j|N_j|$ a Gaussian union bound gives
+$\E W_m^2\le2\log(2m)+2$ by tail integration. Taylor expansion in (3)
+gives the first claim. For the second put $Y=\kappa+\sqrt\rho\,U$,
+$\sigma=\sqrt{2t}$ and $T=\max_j|Y+\sigma N_j|$. Then
+\[
+ \left|T-|Y|-\sigma\max_j(\operatorname{sgn}(Y)N_j)\right|
+ \le 2\sigma W_m {\bf1}_{\{|Y|\le\sigma W_m\}} .
+\]
+Indeed, outside the indicated event all signs agree. Independence and the
+uniformly bounded density of $Y$ make the mean bound $O(t\log(2m))$.
+Let $F_\kappa$ be the distribution function of $|\kappa+V|$ with density
+$f_\kappa(x)=\phi(x-\kappa)+\phi(x+\kappa)$ for $x\ge0$. Both $f_\kappa$
+and its derivative are uniformly bounded. Expand $F_\kappa(T)$ about
+$|Y|$, using $|T-|Y||\le\sigma W_m$. Conditional on $Y$ the signed maximum
+has law $M_m$. Replacing $\sqrt\rho$ by 1 in the resulting expectations
+costs $O(t)$ in each. Thus
+\[
+ P_Q=\tfrac12+\sigma\E M_m\int_0^\infty f_\kappa(x)^2\,dx+O(t\log(2m)).
+\]
+Squaring and integrating gives $(1+e^{-\kappa^2})/(2\sqrt\pi)$ for the integral.
+\hfill$\square$
+
+\sub{Growing families}
+Let $m\to\infty$, $t\to0$, $t\log m\to\lambda<\infty$ and $\kappa\to k<\infty$.
+For $u=\sqrt{2\lambda}$,
+\[
+ P_L\to\Phi(u),\qquad
+ P_Q\to 1-\Phib(u)\{\Phib(u-\sqrt2 k)+\Phib(u+\sqrt2 k)\}.
+\]
+The maxima of $N_j$ and $-N_j$ each divided by $\sqrt{2\log m}$ converge
+in probability to 1. Indeed, for $s=\sqrt{2\log m}$ and $0<e<1$, the upper
+tail is bounded by $m\Phib((1+e)s)\to0$ and the lower tail by
+$\exp\{-m\Phib((1-e)s)\}\to0$ using the normal tail bounds.
+Apply (3) for the first limit.
+For the second, $T=|k+U|+2\sqrt\lambda+o_p(1)$. In the limit $B$ wins if
+$|k+V|>|k+U|+2\sqrt\lambda$. In independent coordinates
+$(H,K)=(V-U,V+U)/\sqrt2$ this is the union of
+$\{H>u,K>u-\sqrt2 k\}$ and $\{-H>u,-K>u+\sqrt2 k\}$. The boundary has
+zero probability. If $t\log m\to\infty$, both
+probabilities tend to one by (3) and Proposition 1.
+
+{\small\color{muted}Only the linear limit was specified before the calculation.
+The rates and quadratic limit are analytic extensions. See the
+\repo{research/058-theory.md}{supplement} for binary constructions realizing these limits.}
+
+\newpage
+\head{4}{When the direction of the risk changes}
+
+Take an independent test pair $(x,Y')$ given the fixed training root.
+Write $a_j=\E[(Y'-1/2)A_j(x)]$, $\bar a=m^{-1}\sum_j a_j$ and
+$b=\E[(Y'-1/2)B(x)]$. By exchangeability, conditional on a family win,
+each index has probability $1/m$ for $\rho<1$. At exact duplication the first
+index wins family ties. On our test support all copies then have the same effect.
+
+\textbf{Proposition 3.} For any of these rules with family probability $P$,
+the expected log loss of one randomized stump satisfies
+\begin{align}
+ R(P)&=\log(2\cosh(w/2))-w\big[(1-P)b+P\bar a\big],\\
+ R(P)-R(P_I)&=w(P-P_I)(b-\bar a).
+\end{align}
+Indeed, for a logit $f$, the loss equals $\log(2\cosh(f/2))-(Y'-1/2)f$.
+The first term is constant since $|f|=w$. Averaging the second gives (6).
+
+\sub{A counterexample on a fixed support}
+Sample a training profile uniformly with its original multiplicity. Give it a new
+Bernoulli label of probability $1/2+\delta B$, $1/2+\delta A_1$ or $1/2$, with
+$\delta=1/4$. The corresponding values of $b-\bar a$ are $\delta$,
+$-\delta[1+(m-1)\rho]/m$ and zero by the Gram matrix. With $m>1$ and
+$\rho>0$, sharing noise helps in the first case, hurts in the second and has no
+effect in the third. In the third case the zero logit still beats every stump.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../results/058/selection.png}
+\end{center}
+{\small\textbf{Figure 1.} Exact probabilities and conditional losses for $n=512$,
+$c=2$, $t=1/32$, $\tau=0.25$ and $\eta=0.07$. The left panel connects discrete
+family sizes. Negative values in the right panel favor the shared perturbation.
+The scale is small because the weak-signal logit amplitude is only $0.001045$.}
+
+This is an expectation of losses over randomizations. Averaging the logits
+first would change the estimand. If identical training columns can diverge
+on new profiles, the tie rule requires replacing $\bar a$ by $a_1$ for exact
+copies under shared search.
+
+\newpage
+\head{5}{Numerical verification on fixed profiles}
+\sub{Construction}
+Use $n\in\{128,512,2048\}$, $r\in\{0,32,n/2\}$ and $m\in\{1,2,4,16\}$.
+On $n-r$ rows all family members coincide. In each block of eight, repeat
+the pairs $(-,-),(-,+),(+,-),(+,+)$ twice each in that order. Active blocks
+have $0,1,1,2$ positive labels within the four pairs. Inactive ones have one
+each. Activate the first block for weak signal or every block for strong signal.
+For $r>0$ append $r$ rows using distinct nonconstant columns of a Sylvester
+Hadamard matrix for $B$, $2y-1$ and the family members. Orthogonality gives
+$t=r/(2n)$ and $c=2$ or $(n-r)/4$ respectively. All splits pass a 10\%
+tolerance, a minimum of 10 rows and a minimum Hessian sum of 1 in each
+child. We use $\beta=3$, $\eta=0.07$ and $\tau=0.25$.
+
+\sub{Probability checks}
+For the quadratic calculation let $\mu=\kappa+\sqrt\rho\,U$,
+$\sigma=\sqrt{1-\rho}$ and $a=|\kappa+V|$. For $\rho<1$ we integrate
+\[
+ P_Q=1-\E_{U,V}\big[\big\{\Phi((a-\mu)/\sigma)-
+                \Phi((-a-\mu)/\sigma)\big\}^{m}\big].
+\]
+The largest estimated error was $2.90\times10^{-10}$. Order doubling is a
+numerical diagnostic. Gaussian tail bounds justify truncation and replacement
+by $P_L$ when the family-change bound is below $10^{-13}$.
+
+{\small\textbf{Table 1.} Selected weak-signal settings with $m=16$. MC denotes observed
+frequency. Change counts a different winning family on the same noise draw.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+$n$ & $r$ & $t$ & $P_L$ & MC (L) & $P_Q$ & MC (Q) & Change\\
+\midrule
+128 & 0 & 0 & .5000 & .4976 & .5000 & .4971 & .0241\\
+128 & 32 & .1250 & .7433 & .7428 & .7556 & .7545 & .0141\\
+512 & 32 & .03125 & .6239 & .6234 & .6750 & .6748 & .1280\\
+2048 & 32 & .0078 & .5622 & .5605 & .6081 & .6089 & .2743\\
+2048 & 1024 & .2500 & .8347 & .8315 & .8933 & .8914 & .1030\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each cell used 32,768 draws. Reuse across strengths and family sizes yielded
+294,912 distinct vectors and 2,359,296 paired decisions. All 144 frequencies
+were within 2.30 predicted binomial standard errors (review threshold 5.5).
+There were 190,925 index changes, of which 165,913 switched family. No
+strong-signal draw switched family, consistent with a bound below
+$1.03\times10^{-56}$ per draw.
+
+A separate mask implementation agreed with direct score projections on all
+draws and with the original kernel on the first 64 in each cell for both rules.
+Profile losses and reconstruction from winner counts agreed to within
+$2.76\times10^{-14}$ in every block of 512. The 72 cells share random numbers.
+
+\newpage
+\head{6}{Evidence from sequential training}
+The conditional calculation was motivated by two earlier development studies.
+A separate study of 42 previously used classification tasks with a total budget
+of 128 labels had already identified randomized CatBoost and random thresholds
+as strong comparators (\repo{research/054.md}{study 054}). In a controlled stump
+study, 249 of 251 isolated changes led back to the original multiset of splits by step 40
+(\repo{research/055.md}{055}). Neither observation identifies a generalization effect
+of changing one split.
+
+\sub{Paired design}
+In each of \repo{research/protocols/056.md}{056} and \repo{research/protocols/057.md}{057},
+64 training histories for each of six mechanisms covered no signal, linear effects,
+an interaction, nonlinear additive effects, a rare event and correlated proxies.
+Each history shared 16,384 fresh test profiles across nested training sizes
+and dimensions. We evaluated the expected logistic loss given each test
+profile. The primary comparison used 128 labels and 40 steps. We averaged
+10 and 100 columns within each history and weighted mechanisms equally.
+
+The initial ensemble used a single noise vector per tree, a 10\% gain tolerance
+and $\tau=0.25$. A single revision based on those results used a fresh series
+of histories with $u=4\bar y(1-\bar y)$, tolerance $0.10+0.75u^2$ and
+$\tau=0.25+0.75u$. A comparison passed if the candidate won on average,
+still won after dropping any mechanism and lost by at most 0.001 in the rare
+setting. All seven primary comparisons had to pass.
+
+{\small\textbf{Table 2.} Candidate minus control in mean log loss. The first two columns
+are different simulation series. The last column gives the paired Monte Carlo
+standard error in 057. \repo{results/056/gate.csv}{056 data} and
+\repo{results/057/gate.csv}{057 data}.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Control & Initial (056) & Revised (057) & SE (057)\\
+\midrule
+Greedy search & $-0.001564$ & $-0.010609$ & 0.000451\\
+Independent, initial settings & $+0.000168$ & $-0.008655$ & 0.000438\\
+Uniform, initial settings & $+0.000325$ & $-0.008624$ & 0.000417\\
+Quadratic, initial settings & $+0.000034$ & $-0.009070$ & 0.000436\\
+Random threshold per feature & $+0.008315$ & $-0.000426$ & 0.000336\\
+LightGBM, random thresholds & $+0.008538$ & $-0.000360$ & 0.000450\\
+CatBoost, randomized scores & $+0.009847$ & $+0.000511$ & 0.000482\\
+\midrule
+Independent, revised settings & n/a & $+0.000713$ & 0.000294\\
+Quadratic, revised settings & n/a & $+0.000835$ & 0.000218\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The initial and revised candidates passed one and four primary comparisons
+respectively. The last two rows are additional matched controls. At the revised
+settings, both alternatives had lower mean loss than the linear rule. In 057 the
+revision improved on the initial rule by 0.009190 on the same histories.
+Omitting the rare mechanism reversed both small advantages over random
+thresholds. Against CatBoost the difference changed from $-0.005930$ at
+20 steps to $+0.013328$ at 80. The simulation errors quantify precision for
+the chosen mixture only. Development stopped before external testing.
+
+\newpage
+\head{7}{Relation to prior work and limitations}
+
+\sub{What follows from existing results}
+The signed scores have a multinomial probit interpretation. Overlapping
+routes with common costs give an analogous three-way problem [1]. In the
+notation of [2], $1-P_L=g_m((1+\rho)/(1-\rho))$ for $\rho<1$. This follows
+by standardizing the differences from the competitor. Neeman's Gaussian
+noise stability theorem [3, Theorem 1.4] already compares the intervals
+of Section 2 to half-lines of the same mass. Integrating gives $P_L<P_Q$.
+The derivative argument also compares two finite shifts.
+
+The dependence of squared shifted normals has been studied through
+chi-square and noncentral squared copulas [4,5]. The appendix gives a direct
+argument for equal positive correlations. We make no priority claim for the
+dependence order. Full-text comparison with these two papers remains open.
+Durst, Fröhlich and Behr [6, Lemmas 10 and 11] obtain a related centered
+Gaussian-square law for a regression stump under a null model. In our
+calculation randomness comes from deliberate perturbations conditional on
+a positive gain. The centered rank law appears as $\kappa\to0$.
+Stochastic gradient Langevin boosting [7, Algorithm 2] also perturbs gradients
+for structure search and uses additional noise for weights. Our stumps retain
+their ordinary leaf values.
+
+\sub{What would be needed for a boosting claim}
+A near tie with unequal gains would involve offsets and potentially a different
+set of eligible splits. The distribution of a reused perturbation changes after
+selection of a parent. Subsequent trees update the residuals. The present risk
+identity addresses none of these feedback effects. An extension would have
+to integrate over random training samples and relate test associations to
+observable statistics before using them to guide search. A comparison of
+complete tuned procedures would need previously unseen sources.
+
+\sub{References}
+{\small\setlength{\parskip}{4pt}
+[1] Van der Weijde, van den Berg and Verhoef (2013).
+\paper{https://papers.tinbergen.nl/13209.pdf}{Stochastic user equilibrium traffic assignment with price-sensitive demand}.
+Tinbergen Institute 2013-209/VIII, Sec. 2.2.
+
+[2] Kabluchko and Zaporozhets.
+\paper{https://arxiv.org/abs/1704.04968}{Absorption probabilities for Gaussian polytopes and regular spherical simplices}.
+Eqs. 1.4 to 1.7 and Proposition 1.4.
+
+[3] Neeman (2014).
+\paper{https://doi.org/10.1214/ECP.v19-3005}{A multidimensional version of noise stability}.
+Electronic Communications in Probability 19.
+
+[4] Quessy, Rivest and Toupin (2016).
+\paper{https://doi.org/10.1016/j.jmva.2016.07.007}{On the family of multivariate chi-square copulas}.
+Journal of Multivariate Analysis 152.
+
+[5] Nasri (2020).
+\paper{https://doi.org/10.1016/j.spl.2020.108704}{On non-central squared copulas}.
+Statistics \& Probability Letters 161.
+
+[6] Durst, Fröhlich and Behr (2026).
+\paper{https://arxiv.org/abs/2612.38959}{When independent noise outranks correlated signal}.
+Preprint, arXiv 2612.38959.
+
+[7] Ustimenko and Prokhorenkova (2021).
+\paper{https://proceedings.mlr.press/v139/ustimenko21a.html}{SGLB: Stochastic Gradient Langevin Boosting}.
+Proceedings of ICML, PMLR 139, pp. 10487--10496.\par}
+
+\newpage
+\head{A}{A comparison at different quantiles}
+This analytic extension arose during review of the calculation. The original
+protocol required only the lower orthant at equal marginal quantiles.
+
+\textbf{Corollary.} Assume $0<\rho<1$ and $m\ge2$ in Section 1. Let
+$R_j(\kappa)=F_\kappa(|\kappa+Z_{A_j}|)$, using the distribution function
+of Section 3. For each fixed $p\in(0,1)^m$, both
+\[
+ L_\kappa(p)=\Pr(\forall j,\ R_j(\kappa)\le p_j),\qquad
+ H_\kappa(p)=\Pr(\forall j,\ R_j(\kappa)>p_j)
+\]
+increase strictly with the common shift $\kappa\ge0$. This gives the
+concordance order for these copulas. Squaring the absolute scores preserves
+their marginal ranks.
+
+\textbf{Proof.} Allow each interval $I_j=[l_j,h_j]$ about the same center
+$z=-\kappa$ to have its own normal mass $p_j$ and radius $a_j$. The endpoints
+vary with the center so that
+\[
+ b_j=\phi(l_j)\frac{dl_j}{dz}=\phi(h_j)\frac{dh_j}{dz}
+   =\frac{2\phi(l_j)\phi(h_j)}{\phi(l_j)+\phi(h_j)}>0.
+\]
+Write $C_j^-(x)$ for the conditional probability that all other coordinates
+lie in their intervals given $Z_{A_j}=x$. Write $C_j^+(x)$ for the probability
+that every other coordinate is outside its interval under the same condition.
+Differentiation at the endpoints gives
+\begin{align*}
+ \frac{dL_{-z}}{dz}&=\sum_j b_j\{C_j^-(h_j)-C_j^-(l_j)\},\\
+ \frac{dH_{-z}}{dz}&=\sum_j b_j\{C_j^+(l_j)-C_j^+(h_j)\}.
+\end{align*}
+For the second identity the boundary terms reverse signs because each
+integration region is the union of two exterior rays. Equivalently one can
+expand the intersection of complements by inclusion and exclusion.
+
+Given the common factor $W$ of Section 2, the remaining coordinates are
+independent. Each interval probability $q_k(W)$ decreases strictly with
+$|W-z|$, since all centers coincide. Their product decreases strictly, while
+the product of the complement probabilities increases strictly. The same
+conditional normal law as in Proposition 1 therefore makes $C_j^-$ strictly
+decreasing and $C_j^+$ strictly increasing in $|\rho x-z|$. For $z<0$,
+\[
+ |\rho h_j-z|^2-|\rho l_j-z|^2=4\rho a_j(\rho-1)z>0.
+\]
+Both derivatives are strictly negative. Reversing the sign of the parameter
+and applying continuity at zero proves the claim. \hfill$\square$
+
+The result assumes a common shift and a single equicorrelated block.
+At either correlation endpoint the ranks are independent or identical.
+As $\kappa$ diverges, each rank tends almost surely to $\Phi(Z_{A_j})$.
+The order alone does not determine the sign of a test-risk change.
+\end{document}

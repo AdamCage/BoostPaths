@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## How much protection does shared noise offer against near duplicates?
+
+[Study 058](research/058.md) isolates the effect of dependence at a balanced root with identical positive gains. With 16 splits differing pairwise on 16 of 512 rows, the weak-signal family wins with probability 0.624 for linear noise and 0.675 for quadratic substitution. Independent noise gives 0.941. Changing the test label law reverses the risk ordering on the same training root. Studies 056 and 057 found no stable advantage for the proposed ensemble over randomized controls at 128 labels. The external evaluation was never opened.
+
+[English research draft](output/pdf/BoostPaths-058.pdf) · [Source](research/BoostPaths-058.tex) · [Reproduction guide](research/reproduce-058.md) · [Standalone example](research/example_058.py) · [Tables](results/058) · [Release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.39.0)
+
 ## Does a wider search help under balanced classes?
 
 [057. Balance-dependent noise](research/057.md) improved upon the previous rule by 0.009190 on fresh paired histories at 128 labels and 40 steps. Only four of seven [prespecified comparisons](results/057/gate.csv) passed. The advantage over random thresholds reversed when the rare-event mechanism was omitted. The study stopped development of this version before external testing.

@@ -1,11 +1,11 @@
 """058. Independent conditional selection experiment and cluster-level checks."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 import csv
 import gzip
 import io
 import json
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -121,19 +121,19 @@ def case(job):
         np.testing.assert_array_equal(result.quadratic, np.abs(kappa + z).argmax(axis=1))
         a = result.shared < m
         b = result.quadratic < m
-        row = dict(
-            n=n,
-            r=r,
-            m=m,
-            strength=strength,
-            c=c,
-            seed=seed,
-            block=block,
-            shared=int(a.sum()),
-            quadratic=int(b.sum()),
-            both=int((a & b).sum()),
-            different=int((result.shared != result.quadratic).sum()),
-        )
+        row = {
+            "n": n,
+            "r": r,
+            "m": m,
+            "strength": strength,
+            "c": c,
+            "seed": seed,
+            "block": block,
+            "shared": int(a.sum()),
+            "quadratic": int(b.sum()),
+            "both": int((a & b).sum()),
+            "different": int((result.shared != result.quadratic).sum()),
+        }
         for mode in POLICIES:
             ids = getattr(result, mode)
             row[mode + "_first"] = int((ids == 0).sum())
