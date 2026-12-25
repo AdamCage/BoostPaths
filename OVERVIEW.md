@@ -16,6 +16,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [033](research/033.md). LightGBM beat shuffle on 15 of 20 new UCI tasks (+0.009186 for shuffle minus LightGBM). Noise beat the mean penalty on 15 tasks, but the 97.5% interval for the mean difference included zero.
 
+[034](research/034.md). Averaging 64 permutation penalties raised log loss by 0.003075 on the first 22 tasks under selected settings. On 20 other tasks with fixed settings, the estimated increase was 0.000387 and the interval included zero.
+
 ## Does prediction history help?
 
 **[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)
