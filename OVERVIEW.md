@@ -8,6 +8,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [042](research/042.md). A common initial logit eliminated the zero-penalty discrepancies across all 62 cases. The original failures arose on the first attempt, before the trajectory penalty took effect.
 
+[043](research/043.md). In 96 new simulations with an isolated shift in debt, calibrated conservative LightGBM passed the joint stability criterion. Four-period loss dispersion fell by 0.01098 and distant loss by 0.00658.
+
 ## How stable is credit scoring over time?
 
 The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.
