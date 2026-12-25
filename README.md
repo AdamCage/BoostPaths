@@ -10,6 +10,8 @@
 
 ## Насколько устойчив скоринг во времени?
 
+[Предложение для 042–046](research/temporal-agenda.md) · [Рецензия на 036–041](research/peer-review-036-041.md) · [Записка научного руководителя](research/supervision-after-041.md) · [Проверка расчётов](research/temporal-review-checks.md)
+
 [Итоги 036–041](research/temporal-findings.md) · [План проверки](research/temporal-plan.md) · [Что измеряем](research/temporal-metrics.md) · [Данные и интерактивный отчёт](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip)
 
 ![Разрыв ROC-AUC на двух кредитных выборках](results/041/ranking.png)
