@@ -6,3 +6,4 @@
 *.asc -text
 data/public/transfer/data_banknote_authentication.txt -text
 results/**/*.json -text
+native/*.patch text eol=lf whitespace=-blank-at-eol

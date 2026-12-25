@@ -1,0 +1,241 @@
+--- a/include/LightGBM/config.h
++++ b/include/LightGBM/config.h
+@@ -423,6 +423,15 @@
+   // check = >=0.0
+   // desc = L2 regularization
+   double lambda_l2 = 0.0;
++
++  // check = >=0.0
++  // desc = BoostPaths, positive incremental curvature cost at numerical thresholds
++  double trajectory_penalty = 0.0;
++
++  // check = >=0
++  // check = <=2
++  // desc = previous step (0), zero reference (1), permuted previous step (2)
++  int trajectory_history = 0;
+ 
+   // check = >=0.0
+   // desc = linear tree regularization, corresponds to the parameter ``lambda`` in Eq. 3 of `Gradient Boosting with Piece-Wise Linear Regression Trees <https://arxiv.org/abs/1802.05640>`__
+--- a/include/LightGBM/tree_learner.h
++++ b/include/LightGBM/tree_learner.h
+@@ -95,6 +95,9 @@
+   virtual void RenewTreeOutput(Tree* tree, const ObjectiveFunction* obj, std::function<double(const label_t*, int)> residual_getter,
+                                data_size_t total_num_data, const data_size_t* bag_indices, data_size_t bag_cnt, const double* train_score) const = 0;
+ 
++  // Empty on the first two iterations. The initial score lives in tree 1.
++  std::vector<double>& TrajectoryStep() { return trajectory_step_; }
++
+   TreeLearner() = default;
+   /*! \brief Disable copy */
+   TreeLearner& operator=(const TreeLearner&) = delete;
+@@ -112,6 +115,9 @@
+                                         const std::string& device_type,
+                                         const Config* config,
+                                         const bool boosting_on_cuda);
++
++ protected:
++  std::vector<double> trajectory_step_;
+ };
+ 
+ }  // namespace LightGBM
+--- a/src/boosting/gbdt.cpp
++++ b/src/boosting/gbdt.cpp
+@@ -18,6 +18,7 @@
+ #include <ctime>
+ #include <memory>
+ #include <queue>
++#include <random>
+ #include <sstream>
+ #include <string>
+ #include <unordered_map>
+@@ -378,6 +379,41 @@
+       gradients = gradients_pointer_;
+       hessians = hessians_pointer_;
+     }
++  }
++
++  if (config_->trajectory_penalty > 0) {
++    const auto& c = *config_;
++    if (c.objective != "binary" || c.boosting != "gbdt" || c.device_type != "cpu" ||
++        c.tree_learner != "serial" || c.linear_tree || c.use_quantized_grad ||
++        c.data_sample_strategy != "bagging" || c.bagging_freq != 0 || c.bagging_by_query ||
++        c.path_smooth != 0 || c.lambda_l1 != 0 || c.max_delta_step != 0 ||
++        !c.monotone_constraints.empty() || !c.forcedsplits_filename.empty() ||
++        c.use_missing || c.zero_as_missing || c.enable_bundle || c.is_enable_sparse ||
++        !std::isfinite(c.trajectory_penalty)) {
++      Log::Fatal("trajectory_penalty requires dense numeric CPU binary GBDT, no missing, "
++                 "bundling, bagging, quantization, constraints, smoothing or L1");
++    }
++    for (int f = 0; f < train_data_->num_features(); ++f) {
++      auto mapper = train_data_->FeatureBinMapper(f);
++      if (mapper->bin_type() != BinType::NumericalBin || mapper->missing_type() != MissingType::None) {
++        Log::Fatal("trajectory_penalty requires numerical bins without missing values");
++      }
++    }
++    auto& d = tree_learner_->TrajectoryStep();
++    d.clear();
++    if (models_.size() >= 2) {
++      d.assign(num_data_, 0.0);
++      if (c.trajectory_history != 1) {
++        // Already shrunk. No intercept in the second or later tree.
++        models_.back()->AddPredictionToScore(train_data_, num_data_, d.data());
++        if (c.trajectory_history == 2) {
++          std::mt19937 rng(static_cast<uint32_t>(c.seed) + static_cast<uint32_t>(models_.size()));
++          std::shuffle(d.begin(), d.end(), rng);
++        }
++      }
++    }
++  } else if (tree_learner_ != nullptr) {
++    tree_learner_->TrajectoryStep().clear();
+   }
+ 
+   // bagging logic
+--- a/src/c_api.cpp
++++ b/src/c_api.cpp
+@@ -961,6 +961,8 @@
+ 
+ // start of c_api functions
+ 
++LIGHTGBM_C_EXPORT int LGBM_BoostPathsABI() { return 1; }
++
+ const char* LGBM_GetLastError() {
+   return LastErrorMsg();
+ }
+--- a/src/io/config_auto.cpp
++++ b/src/io/config_auto.cpp
+@@ -227,6 +227,8 @@
+   "max_delta_step",
+   "lambda_l1",
+   "lambda_l2",
++  "trajectory_penalty",
++  "trajectory_history",
+   "linear_lambda",
+   "min_gain_to_split",
+   "drop_rate",
+@@ -416,6 +418,11 @@
+ 
+   GetDouble(params, "lambda_l2", &lambda_l2);
+   CHECK_GE(lambda_l2, 0.0);
++  GetDouble(params, "trajectory_penalty", &trajectory_penalty);
++  CHECK_GE(trajectory_penalty, 0.0);
++  GetInt(params, "trajectory_history", &trajectory_history);
++  CHECK_GE(trajectory_history, 0);
++  CHECK_LE(trajectory_history, 2);
+ 
+   GetDouble(params, "linear_lambda", &linear_lambda);
+   CHECK_GE(linear_lambda, 0.0);
+@@ -713,6 +720,8 @@
+   str_buf << "[max_delta_step: " << max_delta_step << "]\n";
+   str_buf << "[lambda_l1: " << lambda_l1 << "]\n";
+   str_buf << "[lambda_l2: " << lambda_l2 << "]\n";
++  str_buf << "[trajectory_penalty: " << trajectory_penalty << "]\n";
++  str_buf << "[trajectory_history: " << trajectory_history << "]\n";
+   str_buf << "[linear_lambda: " << linear_lambda << "]\n";
+   str_buf << "[min_gain_to_split: " << min_gain_to_split << "]\n";
+   str_buf << "[drop_rate: " << drop_rate << "]\n";
+@@ -840,6 +849,8 @@
+     {"max_delta_step", {"max_tree_output", "max_leaf_output"}},
+     {"lambda_l1", {"reg_alpha", "l1_regularization"}},
+     {"lambda_l2", {"reg_lambda", "lambda", "l2_regularization"}},
++    {"trajectory_penalty", {}},
++    {"trajectory_history", {}},
+     {"linear_lambda", {}},
+     {"min_gain_to_split", {"min_split_gain"}},
+     {"drop_rate", {"rate_drop"}},
+@@ -986,6 +997,8 @@
+     {"max_delta_step", "double"},
+     {"lambda_l1", "double"},
+     {"lambda_l2", "double"},
++    {"trajectory_penalty", "double"},
++    {"trajectory_history", "int"},
+     {"linear_lambda", "double"},
+     {"min_gain_to_split", "double"},
+     {"drop_rate", "double"},
+--- a/src/treelearner/feature_histogram.hpp
++++ b/src/treelearner/feature_histogram.hpp
+@@ -44,6 +44,49 @@
+ class FeatureHistogram {
+  public:
+   FeatureHistogram() { data_ = nullptr; }
++
++  // Raw bin ids, including bin 0 regardless of histogram storage offset.
++  // Count actual rows; LightGBM's Hessian-based counts are approximate.
++  void BuildTrajectoryPrefix(const data_size_t* rows, data_size_t n,
++                             BinIterator* bins, const std::vector<double>& step) {
++    trajectory_.assign(meta_->num_bin, TrajectoryBin{});
++    for (data_size_t j = 0; j < n; ++j) {
++      const auto i = rows[j];
++      auto& b = trajectory_[bins->Get(i)];
++      ++b.n;
++      b.sum += step[i];
++    }
++    for (int b = 1; b < meta_->num_bin; ++b) {
++      trajectory_[b].n += trajectory_[b - 1].n;
++      trajectory_[b].sum += trajectory_[b - 1].sum;
++    }
++  }
++
++  void ClearTrajectoryPrefix() { trajectory_.clear(); }
++
++ private:
++  struct TrajectoryBin {
++    data_size_t n = 0;
++    double sum = 0;
++  };
++  std::vector<TrajectoryBin> trajectory_;
++
++  double TrajectoryCost(int threshold, double gl, double hl, double gr, double hr) const {
++    const auto& c = *meta_->config;
++    const auto& p = trajectory_.back();
++    const auto& l = trajectory_[threshold];
++    // sum (new_step - previous_step)^2 without the common sum(previous_step^2).
++    auto cost = [&c](data_size_t n, double s, double g, double h) {
++      const double v = -c.learning_rate * g / (h + c.lambda_l2);
++      return v * (n * v - 2 * s);
++    };
++    const double delta = cost(l.n, l.sum, gl, hl) +
++                         cost(p.n - l.n, p.sum - l.sum, gr, hr) -
++                         cost(p.n, p.sum, gl + gr, hl + hr);
++    return (c.trajectory_penalty / c.learning_rate) * std::max(0.0, delta);
++  }
++
++ public:
+ 
+   ~FeatureHistogram() {}
+ 
+@@ -917,6 +960,16 @@
+ 
+         // mark as able to be split
+         is_splittable_ = true;
++        // With dense nonmissing numerical bins LightGBM only uses REVERSE.
++        // Keep the original splittable flag for descendants. Compare net gains
++        // before argmax and retain the same net gain for leaf-wise growth.
++        if (!trajectory_.empty()) {
++          current_gain -= TrajectoryCost(t - 1 + offset, sum_left_gradient, sum_left_hessian,
++                                         sum_right_gradient, sum_right_hessian);
++          if (current_gain <= min_gain_shift) {
++            continue;
++          }
++        }
+         // better split point
+         if (current_gain > best_gain) {
+           if (USE_MC) {
+--- a/src/treelearner/serial_tree_learner.cpp
++++ b/src/treelearner/serial_tree_learner.cpp
+@@ -988,6 +988,16 @@
+         num_data,
+         constraints_->GetFeatureConstraint(leaf_splits->leaf_index(), feature_index), parent_output, &new_split);
+   } else {
++    if (!trajectory_step_.empty()) {
++      data_size_t n = 0;
++      const auto* rows = data_partition_->GetIndexOnLeaf(leaf_splits->leaf_index(), &n);
++      std::unique_ptr<BinIterator> bins(train_data_->FeatureIterator(feature_index));
++      bins->Reset(0);
++      histogram_array_[feature_index].BuildTrajectoryPrefix(
++          rows, n, bins.get(), trajectory_step_);
++    } else {
++      histogram_array_[feature_index].ClearTrajectoryPrefix();
++    }
+     histogram_array_[feature_index].FindBestThreshold(
+         leaf_splits->sum_gradients(), leaf_splits->sum_hessians(), num_data,
+         constraints_->GetFeatureConstraint(leaf_splits->leaf_index(), feature_index), parent_output, &new_split);

@@ -1,0 +1,8 @@
+{
+  "same": 12,
+  "prefixes": 5040000,
+  "decisions": 45,
+  "candidates": 1517,
+  "gain_error": 2.154305267509926e-07,
+  "step_error": 1.3877787807814457e-17
+}

@@ -8,6 +8,10 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Можно ли сделать LightGBM стабильнее при выборе каждого разбиения?
+
+[051. Нативный штраф, сборка и проверка](research/051.md) · [Код патча](native/lightgbm-4.7.0.patch) · [Сравнение четырёх движков](research/penalty-engines.md)
+
 ## Когда мало меток, что важнее для прогноза деградации?
 
 [Итоги 048–050](research/factorial-findings.md) · [Скачать интерактивный отчёт](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) · [Пример для двух моделей LightGBM](research/050.md)

@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Can a split penalty stabilize LightGBM?
+
+[051. Native threshold search](research/051.md) adds an incremental curvature cost before the numerical threshold argmax in CPU LightGBM 4.7.0. The [patch](native/lightgbm-4.7.0.patch) preserves tree structures and all 5,040,000 tested prefix logits when disabled. Independent enumeration confirmed 45 winning decisions in targeted cases.
+
 ## Which labels matter for small-sample monitoring?
 
 The [interactive report](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) covers 048–050. Open `results/050/explorer.html` offline to vary one sample size at a time and compare absolute and relative changes. The [two-booster interface](src/boostpaths/score_monitor.py) takes an independent labeled diagnostic sample and two unlabeled feature matrices. The simulations do not justify switching models based on trajectory shape.

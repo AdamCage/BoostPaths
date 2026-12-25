@@ -1,0 +1,33 @@
+{
+  "stage": 51,
+  "python": "3.13.1",
+  "system": "Windows",
+  "versions": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "inputs": {
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/penalty_engines.py": "f7043860e6d334a6a468d9337fc3fac991a80fa9adac8335d90ba02e45995bbe",
+    "src/boostpaths/penalty_verify.py": "3e0f833ed629911527465d85f928412baee3d104be97b1f977d3a8a8621d2e57",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/penalty_audit.py": "ff0f5aea3a9249fb0aae9ea3d753175a9d9c4ca716137b6d5d16d20dfd7c51ac",
+    "src/boostpaths/penalty_oracle.py": "6ff4cda76b7265bb42bd8545b19293d62163de8c0b6c59844b6c6ed4290de007",
+    "native/build.py": "ecc1aba94551f1db75ec1b6b746a8db4cdaf7c697353a04468486e52be49866f",
+    "native/lightgbm-4.7.0.patch": "a990bf6451f3a9b6b03f6b16060f270e10d037ff45d17b17f134d5ccc0ed4aad",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/penalty-engines.md": "f71d22f5459b67fbe131c2c910be20a54cd8a32349823d2353d68756928b0a82",
+    "research/protocols/051.md": "9b623566adc6f4e84c05d693625db8113ae0273b2f406379607ee585ebf5876b"
+  },
+  "artifacts": {
+    "parity.csv": "2d87a226d9edd57247ffafa473f5e468337b24b5827942c22aa28ef831201618",
+    "oracle.csv": "29c5b450e43e1f777e2c7ae316dc7bebec562602274a391c42fcbc158ebbce1b",
+    "summary.json": "fd4e30eca9198812e9c8f336a4531308bbd846792ffdb2494d7b0bfc5da086c2"
+  }
+}
