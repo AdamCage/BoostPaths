@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Which labels matter for small-sample monitoring?
+
+The [interactive report](https://github.com/AdamCage/BoostPaths/releases/download/v0.31.0/BoostPaths-v0.31.0-050.zip) covers 048–050. Open `results/050/explorer.html` offline to vary one sample size at a time and compare absolute and relative changes. The [two-booster interface](src/boostpaths/score_monitor.py) takes an independent labeled diagnostic sample and two unlabeled feature matrices. The simulations do not justify switching models based on trajectory shape.
+
 ## Can scoring deterioration be detected before labels arrive?
 
 [042](research/042.md). A common initial logit eliminated the zero-penalty discrepancies across all 62 cases. The original failures arose on the first attempt, before the trajectory penalty took effect.
@@ -21,6 +25,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 [048](research/048.md). Across 288 fresh histories, a 16-cell factorial design separated training, tuning, calibration and diagnostic sample sizes. The small-sample advantage of tree order did not replicate. All six simultaneous intervals included zero.
 
 [049](research/049.md). With 150 diagnostic labels, conditional label variance accounted for 84.8% of the direct order-based predictor’s MSE. Only 58 of 10,000 diagnostic label redraws on the original 047 histories matched or exceeded its observed gain.
+
+[050](research/050.md). On 192 new histories, adding a path interaction to a compact risk estimate changed relative deterioration RMSE from 0.008323 to 0.008536. Only the proxy world drove the aggregate benefit over predicting no change.
 
 ## How stable is credit scoring over time?
 

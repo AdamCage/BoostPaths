@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Устойчивость скоринга · BoostPaths 048–050</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f49;background:#f3f6f7;font:15px/1.5 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1220px;margin:auto;padding:28px 30px 32px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.8vw,40px);line-height:1.16;letter-spacing:-.03em;margin:10px 0}h2{font-size:21px;line-height:1.28;margin:6px 0 16px}h3{font-size:16px;margin:12px 0 6px}
+p,small,footer{color:#496177}.upper{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.5px;color:#007469}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section,.filters{background:white;border:1px solid #d5e0e6;border-radius:14px;padding:20px 24px;min-width:0}
+.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0;padding:16px 22px}
+label{font-size:13px;font-weight:650;display:block;min-width:0}
+select{appearance:auto;display:block;width:100%;margin-top:5px;font:600 15px system-ui;color:#142f49;border:1px solid #b3c9d4;background:#f9fbfc;padding:8px 6px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;border-bottom:1px solid #e2e9ed;padding:8px 4px;vertical-align:middle}th{font-size:12px;color:#496177}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child{padding-right:0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.num{font-size:25px;display:block;letter-spacing:-.03em}.teal{color:#007469}.red{color:#b44014}.blue{color:#2958a2}
+.note{font-size:13px;line-height:1.42;margin-top:12px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 0}
+#lower{margin-top:18px}.sub{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:12px 0 16px}
+.track{display:flex;height:15px;border-radius:2px;overflow:hidden;background:#e8eef2;flex:1}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0}.blabel{width:115px}.selected{background:#e2f5ef;color:#00665f;font-weight:700}
+td .track{height:9px;min-width:55px}.tablewrap{overflow-x:auto}.info{margin-top:14px;background:#eff5fa;padding:12px 15px;border-left:3px solid #3b67a5;border-radius:0 6px 6px 0;font-size:14px}
+footer{padding:18px 2px 0;font-size:12px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:repeat(3,1fr)}.sub{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){main{padding:20px 10px}section,.filters{padding:15px}.filters{grid-template-columns:1fr 1fr;gap:10px}select{font-size:13px}.num{font-size:21px}td,th{padding:7px 3px}table{font-size:12px}.blabel{width:98px}.sub{gap:9px}.note{font-size:12px}}
+@media(max-width:740px){
+#lower table{min-width:0!important;display:block}#lower thead{display:none}#methods{display:block}
+#methods tr{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 6px;padding:8px 4px;border-bottom:1px solid #d5e0e6}
+#methods td{padding:0;text-align:left;border:0;font-size:12px}
+#methods td:first-child,#methods td:nth-child(3){grid-column:span 4;font-size:13px;font-weight:650}
+#methods td:nth-child(3){grid-row:2;margin:3px 0}
+#methods td:before{display:block;color:#496177;font-size:10px;font-weight:500}
+#methods td:nth-child(2):before{content:'Прогноз'}#methods td:nth-child(4):before{content:'RMSE'}
+#methods td:nth-child(5):before{content:'MAE'}#methods td:nth-child(6):before{content:'Верный знак'}
+}
+@media(max-width:370px){#methods tr{grid-template-columns:repeat(2,1fr)}#methods td:first-child,#methods td:nth-child(3){grid-column:span 2}}
+</style></head>
+<body><main>
+<header><div class="upper">BoostPaths &nbsp; / &nbsp; 048–050 &nbsp; / &nbsp; Синтетические данные</div>
+<h1>Как размер выборки влияет на скоринг</h1>
+<p>Меняйте один блок за раз. Первые две панели используют одни и те же 288 историй и будущих клиентов.</p></header>
+<div class="filters">
+<label>Обучение<select id="train"><option value="500">500</option><option value="5000">5 000</option></select></label>
+<label>Выбор модели<select id="tune"></select></label>
+<label>Калибровка<select id="cal"></select></label>
+<label>Диагностика<select id="diag"></select></label>
+<label>Будущий период<select id="scenario"></select></label></div>
+<div class="grid">
+<section><div class="upper">048 &nbsp; / &nbsp; Свободный LightGBM</div><h2>Где теряется качество</h2>
+<div id="kpi" class="kpi"></div>
+<table><thead><tr><th>Метрика</th><th>Train</th><th>Valid</th><th>Test</th><th>H</th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="note">Разброс — стандартное отклонение четырёх потерь внутри истории. Валидация скоринга всегда содержит 1 500 строк. Диагностика влияет только на прогноз изменения качества.</p>
+<div id="gain" class="info" aria-live="polite"></div></section>
+<section><div class="upper">049 &nbsp; / &nbsp; Причины ошибки</div><h2>Что меняют случайные метки</h2>
+<div id="noise" class="kpi"></div>
+<p class="note"><i class="key" style="background:#365fa5"></i>Квадрат смещения &nbsp; <i class="key" style="background:#04877e"></i>Дисперсия из-за меток</p>
+<div id="bars"></div>
+<p class="note">Условная MSE × 10⁶, шкала до наибольшей ошибки в выбранной ячейке. Усиленный штраф гребневой регрессии равен 0,5 вместо 0,05.</p>
+<p class="note">Здесь вероятности симулятора позволяют усреднить по всем возможным меткам диагностики. В прогнозы эти вероятности не попадали.</p>
+</section>
+</div>
+<section id="lower"><div class="upper">050 &nbsp; / &nbsp; Независимая проверка</div>
+<h2>Что можно предсказать до появления новых исходов</h2>
+<p>Здесь фиксированы 500 строк обучения и по 150 для выбора, калибровки и диагностики. Данные этой панели не зависят от переключателей выше.</p>
+<div class="sub">
+<label>Цель<select id="target"><option value="R">Отставание R</option><option value="M">Потери модели ΔM</option></select></label>
+<label>Сценарий<select id="future"></select></label>
+<label>Оценка<select id="source"><option value="expected">Ожидаемая</option><option value="observed">По исходам</option></select></label>
+<label>Мир<select id="world"><option value="all">Все три</option><option>consumer</option><option>business</option><option>proxy</option></select></label>
+</div>
+<div id="explain" class="info"></div>
+<div class="tablewrap"><table style="min-width:660px"><thead><tr><th>Метод</th><th>Средний прогноз</th><th style="width:22%">Ошибка RMSE</th><th>RMSE</th><th>MAE</th><th>Верный знак</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="note" id="caption"></p>
+<p class="note">Положительное R означает, что свободная модель потеряла позиции относительно консервативной. Положительное ΔM означает рост собственной потери свободной модели. Для всех ошибок меньше — лучше. Знак нулевого прогноза равен нулю.</p></section>
+<footer>Автономный отчёт BoostPaths. Использованы сводные таблицы опытов 048, 049 и 050. Значения округлены после расчёта. В сценариях с одинаковыми признаками прогнозы совпадают при разных законах риска.</footer>
+</main><script>
+"use strict";
+const data=__FACTS__;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const num=(n,k=4)=>Number(n).toFixed(k).replace('.',',').replace('-','−');
+const signed=(n,k=6)=>(n>0?'+':'')+num(n,k);
+const pct=x=>num(100*x,1)+'%';
+const options=obj=>Object.entries(obj).map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+const labels={far:'Нагрузка +1,25',near:'Нагрузка +0,625',h0:'Без сдвига',joint:'Нагрузка и риск',concept:'Закон риска'};
+for(const id of ['tune','cal','diag']) el(id).innerHTML=options({150:'150',1500:'1 500'});
+el('scenario').innerHTML=options({far:labels.far,h0:labels.h0,joint:labels.joint});
+el('future').innerHTML=options(labels);
+const kpi=(title,v,color='')=>'<div><small>'+title+'</small><b class="num '+color+'">'+v+'</b></div>';
+const track=(x,y)=>'<div class="track"><span style="background:#365fa5;width:'+x+'%"></span><span style="background:#04877e;width:'+y+'%"></span></div>';
+function changes(){
+ const cell=r=>r.train_n==val('train')&&r.tune_n==val('tune')&&r.cal_n==val('cal')&&r.horizon==val('scenario');
+ const same=r=>cell(r)&&r.diag_n==val('diag');
+ const m=data.means.find(r=>cell(r)&&r.profile=='free'),g=data.gains.find(same);
+ el('kpi').innerHTML=kpi('Разрыв AUC Train − H',num(m.train_auc-m.H_auc),'red')+kpi('Разброс Log Loss',num(m.spread),'blue');
+ const row=(name,a)=>'<tr><td>'+name+'</td>'+a.map(x=>'<td>'+num(x)+'</td>').join('')+'</tr>';
+ el('metrics').innerHTML=row('Потери',[m.train,m.validation,m.test,m.holdout])+row('AUC',[m.train_auc,m.validation_auc,m.test_auc,m.H_auc]);
+ el('gain').innerHTML='<b>Прогноз R до получения меток</b><br>RMSE без порядка '+num(g.base,6)+', с порядком '+num(g.order,6)+'.<br>Выигрыш <b id="g" class="'+(g.gain>0?'teal':'red')+'">'+signed(g.gain)+'</b>. Индивидуальный 95%-й интервал от '+signed(g.low)+' до '+signed(g.high)+'.';
+ const p=data.parts.filter(r=>same(r)&&r.method!='shuffle');
+ const mx=Math.max(...p.map(r=>r.expected_mse)),o=p.find(r=>r.method=='order');
+ el('noise').innerHTML=kpi('Доля шума с порядком',pct(o.variance/o.expected_mse),'teal')+kpi('Кривизна хвоста на H',num(m.H_C),'blue');
+ const methods={base:'База · 0,05',order:'Порядок · 0,05',base_strong:'База · 0,5',order_strong:'Порядок · 0,5'};
+ el('bars').innerHTML=p.map(r=>'<div class="bar"><span class="blabel">'+methods[r.method]+'</span>'+track(100*r.squared_bias/mx,100*r.variance/mx)+'<b>'+num(r.expected_mse*1e6,2)+'</b></div>').join('');
+}
+const names={path:'Логиты и форма пути',compact:'Без формы пути',shuffle:'Перестановки',dispersion:'Разброс стартов',plugin:'Квадратичная модель',zero:'Нулевое изменение',half:'Половина прогноза',ensemble:'Среднее двух моделей',ridge:'Прямая регрессия',strong:'Прямая с усиленным штрафом'};
+function check(){
+ const y=val('target'),h=val('future');
+ const rows=data.forecast.filter(r=>r.target==y&&r.source==val('source')&&r.world==val('world')&&r.horizon==h).sort((a,b)=>a.rmse-b.rmse);
+ const best=rows[0],mx=rows[rows.length-1].rmse,path=rows.find(r=>r.method=='path');
+ const twin={joint:'far',far:'joint',h0:'concept',concept:'h0'}[h];
+ let desc='<b>'+best.histories+' историй.</b> Среднее изменение '+(y=='M'?'ΔM':'R')+' равно <b id="actual">'+signed(best.mean_target)+'</b>. Доля положительных значений '+pct(best.positive_target)+'.';
+ if(twin){const match=data.forecast.find(r=>r.target==y&&r.source==val('source')&&r.world==val('world')&&r.horizon==twin&&r.method=='path');
+ desc+=' При тех же признаках в сценарии «'+labels[twin]+'» изменение равно '+signed(match.mean_target)+', а прогноз остаётся прежним.'}
+ el('explain').innerHTML=desc;
+ el('methods').innerHTML=rows.map(r=>'<tr data-method="'+r.method+'" class="'+(r.method=='path'?'selected':'')+'"><td>'+names[r.method]+'</td><td>'+signed(r.mean_prediction)+'</td><td>'+track(r.method=='path'?0:100*r.rmse/mx,r.method=='path'?100*r.rmse/mx:0)+'</td><td>'+num(r.rmse,6)+'</td><td>'+num(r.mae,6)+'</td><td>'+pct(r.sign)+'</td></tr>').join('');
+ const compact=rows.find(r=>r.method=='compact');
+ el('caption').textContent='Выигрыш от добавления формы пути к компактной модели по RMSE составляет '+signed(compact.rmse-path.rmse)+'. Положительное значение соответствует улучшению. Сортировка отражает выбранный срез, а решение о применении основано на заранее заданных проверках.';
+}
+document.querySelectorAll('.filters select').forEach(x=>x.onchange=changes);
+document.querySelectorAll('.sub select').forEach(x=>x.onchange=check);
+changes();check();
+</script></body></html>

@@ -1,0 +1,227 @@
+{
+  "histories": 192,
+  "forecasts": 960,
+  "fits": 3072,
+  "twins": {
+    "far_joint": {
+      "expected": {
+        "sign_changes": 112,
+        "first": 0.0057372011401883105,
+        "second": -0.0018253763185664014
+      },
+      "expected_free": {
+        "sign_changes": 9,
+        "first": 0.18393305401285445,
+        "second": 0.0926714963723018
+      }
+    },
+    "h0_concept": {
+      "expected": {
+        "sign_changes": 94,
+        "first": -6.778335060563026e-06,
+        "second": -0.004812740055970678
+      },
+      "expected_free": {
+        "sign_changes": 97,
+        "first": -0.0006490636285544381,
+        "second": 0.07797670121125792
+      }
+    }
+  },
+  "specific": false,
+  "practical": false,
+  "criteria": [
+    {
+      "control": "compact",
+      "criterion": "specific",
+      "delta": 3.585648724659427e-06,
+      "lower": -4.481595338190579e-07,
+      "low": -2.066522895243457e-07,
+      "high": 8.20157044357903e-06,
+      "upper": 8.616327161372792e-06,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "shuffle",
+      "criterion": "specific",
+      "delta": 2.0696571841867864e-06,
+      "lower": -4.215429811474314e-06,
+      "low": -3.818324133739791e-06,
+      "high": 8.460243201449966e-06,
+      "upper": 9.04377974926139e-06,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "dispersion",
+      "criterion": "specific",
+      "delta": -2.6669220057729226e-06,
+      "lower": -1.588381764630041e-05,
+      "low": -1.464182454475506e-05,
+      "high": 7.110142843183382e-06,
+      "upper": 7.902922645915913e-06,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "compact",
+      "criterion": "relative",
+      "delta": 1.0339429767790783e-05,
+      "lower": 4.282930858505783e-06,
+      "low": 5.648765021126969e-06,
+      "high": 1.557062579374402e-05,
+      "upper": 1.7945302284065355e-05,
+      "passed": 0,
+      "excluded": 1
+    },
+    {
+      "control": "compact",
+      "criterion": "absolute",
+      "delta": 0.00031269263525993883,
+      "lower": 2.2787541822274903e-05,
+      "low": 8.709864349587735e-05,
+      "high": 0.0005889045434551275,
+      "upper": 0.0007095569641695643,
+      "passed": 0,
+      "excluded": 1
+    },
+    {
+      "control": "shuffle",
+      "criterion": "relative",
+      "delta": 8.971247402514226e-06,
+      "lower": -1.350727833041674e-07,
+      "low": 1.989889442795868e-06,
+      "high": 1.6915995398319153e-05,
+      "upper": 2.028143100215412e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "shuffle",
+      "criterion": "absolute",
+      "delta": 0.0002221113053814591,
+      "lower": -0.0002842856535619146,
+      "low": -0.00014934727040949978,
+      "high": 0.0005594355947260109,
+      "upper": 0.0006757127230046798,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "dispersion",
+      "criterion": "relative",
+      "delta": 4.696484683575593e-06,
+      "lower": -9.087736077381877e-06,
+      "low": -4.939349822626547e-06,
+      "high": 1.3691215443995207e-05,
+      "upper": 1.6960252875280486e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "dispersion",
+      "criterion": "absolute",
+      "delta": -5.48207258285552e-05,
+      "lower": -0.0008970781070543992,
+      "low": -0.0006604765844384283,
+      "high": 0.0005393555078682687,
+      "upper": 0.0007350226959715584,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "plugin",
+      "criterion": "relative",
+      "delta": 6.295428866000377e-07,
+      "lower": -2.6616401496078006e-05,
+      "low": -1.9654880241493643e-05,
+      "high": 2.22042195287767e-05,
+      "upper": 3.128245668937331e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "plugin",
+      "criterion": "absolute",
+      "delta": -0.0003103352274793682,
+      "lower": -0.001963822103543748,
+      "low": -0.001540941060568919,
+      "high": 0.0009063252844426086,
+      "upper": 0.0013993561825560831,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "zero",
+      "criterion": "relative",
+      "delta": -5.933603841056493e-05,
+      "lower": -0.00010465294198198004,
+      "low": -9.213479123852789e-05,
+      "high": -2.8194606513303822e-05,
+      "upper": -1.7292208684760244e-05,
+      "passed": 1,
+      "excluded": 0
+    },
+    {
+      "control": "zero",
+      "criterion": "absolute",
+      "delta": -0.0034670478085575946,
+      "lower": -0.0054211192565179435,
+      "low": -0.004872028036414134,
+      "high": -0.001954116491447904,
+      "upper": -0.0013701133193862764,
+      "passed": 1,
+      "excluded": 0
+    },
+    {
+      "control": "half",
+      "criterion": "relative",
+      "delta": -5.712861191045778e-06,
+      "lower": -2.501513387461817e-05,
+      "low": -1.997060170303192e-05,
+      "high": 9.205455924536352e-06,
+      "upper": 1.4853496890855046e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "half",
+      "criterion": "absolute",
+      "delta": -0.000694855981838689,
+      "lower": -0.0017786431917304977,
+      "low": -0.001512451786593265,
+      "high": 0.00023156477077521242,
+      "upper": 0.0005761970987923834,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "ensemble",
+      "criterion": "relative",
+      "delta": 1.3087849393420777e-05,
+      "lower": -2.0410900893454965e-06,
+      "low": 1.7640888187931137e-06,
+      "high": 2.623858534216614e-05,
+      "upper": 3.210667144122342e-05,
+      "passed": 0,
+      "excluded": 0
+    },
+    {
+      "control": "ensemble",
+      "criterion": "absolute",
+      "delta": 0.000497699829751283,
+      "lower": -0.000441691629375834,
+      "low": -0.00018767232233222247,
+      "high": 0.0011641293166816816,
+      "upper": 0.0014017665462750756,
+      "passed": 0,
+      "excluded": 0
+    }
+  ],
+  "contribution_passed": 0,
+  "practical_passed": 2,
+  "diagnostic_events": 19.6875,
+  "median_g": -0.0053052572582145815,
+  "positive_g": 95
+}

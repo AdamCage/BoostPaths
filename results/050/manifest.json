@@ -1,0 +1,44 @@
+{
+  "stage": 50,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.8.0"
+  },
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/early-plan.md": "ba161f31f6300d0228ffc12ad0849cee66622748b4fc81ba5b4eac1fc93d4d54",
+    "research/protocols/050.md": "eae319738d2593faf749a60dfba3dca7e1365394bf1579afc276f41611c17cf6",
+    "research/early-paths.md": "d052288ce9dd96095799e49cf07f9f478880141073d7c9a69afd3422288a0204",
+    "research/protocols/048.md": "d7186479a81986bdad99a4bafeee0ff86f53eacfdf1ff6a93c729a8635bd7275",
+    "research/protocols/045.md": "1a4844a447a5dffd571604d8f5f45e792ce9c632e743e8ed03bce2c590f93a26",
+    "src/boostpaths/early_core.py": "1230fa8e872719c2c64f41c9b586a58a8d81c9c0e7169b6d31819fac71a9c81e",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/early_archive.py": "53cc96996200bf38cbe53377405bbb114c8cacd1addb257d2affc42cf5582cde",
+    "src/boostpaths/early_paths.py": "b68a3a849ad42c701bce81167f927f1537346ddceff8ad9ca3658f545c5f0b15",
+    "src/boostpaths/early_diagnostics.py": "61ab15b2cb276b34cffbf18765eadaae35220880cdfee2e52de2b3a0e2756ccd",
+    "src/boostpaths/early_small.py": "8ebb87afed28e4acea8be07c277dafa9772a20e85ff324e758f473c834d38582",
+    "src/boostpaths/factorial_core.py": "a0b4786b63c6ed26030a826738c2039008c76ee988c794cc498651d796798382",
+    "src/boostpaths/factorial_forecast.py": "46dd04aad0537cc7f78c65e099dad3290063836f33b65e44450b720c59926a53",
+    "src/boostpaths/factorial_warning.py": "4be96b3eaf148a391247f428af2ee07ce039cd1c521d67dfc7a89270647a9c71",
+    "src/boostpaths/factorial_alert.py": "471bf6f92c2aa22eedd64e65801a3bf298242b19c490f00c7ec3f11211d2fc84",
+    "src/boostpaths/factorial_stats.py": "3c0a275ad8e4fdd8d6b9d407f9896232f9164fe95dc12395d44dba01fd107d4c",
+    "src/boostpaths/factorial_reveal.py": "65de9b92f9e4da3e18014fe30129f8cf31e8359afef697d3f62cf1cceccbb6fc",
+    "src/boostpaths/factorial_alert_score.py": "45bbd3dd2490bc6fa513a5a806ed4e6d890363648c2511ed6bf5e7fbc2e93a5f"
+  },
+  "files": {
+    "forecasts.csv.gz": "fdfd792c477c3b6fd1b3868bfb699c828397a3cde9e696ab40b571f306204c26",
+    "freeze.json": "4c2d893be0470c219caf37e10c6ce6f7e5d4beb35b5b1b92741839122f6d40bd",
+    "metrics.csv.gz": "e94e005e52e765afc3ed6261bb79d5a75b93e8651a4fb802efd3f56ba5e9e412",
+    "targets.csv.gz": "c9be7b091ca48991b26063d9602c508992a66a8448b858929fd1413de16a5ee4",
+    "models.csv": "68e73d74c92da81f5f675c98cafa79d8f3daa7d396f0d2b8dc513cda1bb305eb",
+    "errors.csv": "9d6089964ebb9459132e991f65b70361646db59b7d11e3f81b8cb21acedc14ad",
+    "contrasts.csv": "a52ae96140bcb129544a6c73419a618c472ce25a375dffedf98d5c43fa66b8cd",
+    "criteria.csv": "98d19915a09b8bc6facb01c80e5f615f8159fb55d044a75b9fa36c08985e098a",
+    "means.csv": "b41ae0cd9281c434fd874eee5403580330f9b96c191e2b3f39e150334fd2d31d",
+    "summary.json": "463f45f9a6477284c3b9484c56c06bb8f1192138c851cda1b5be978e94c1ab76"
+  }
+}
