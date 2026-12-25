@@ -8,6 +8,12 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Помогает ли общий шум при выборе порогов?
+
+[056. Условный риск и дубликаты](research/056.md) · [Прототип](src/boostpaths/noise_tree.py) · [Численные результаты](results/056)
+
+На 384 синтетических историях общий шум устранил преимущество точных копий порога. При 128 метках и 40 деревьях средняя потеря ниже обычного поиска на 0,001564, но выше случайных порогов на 0,008315. Нативный перенос этой версии остановлен.
+
 ## Что остаётся после замены одного порога?
 
 [055. Механизм штрафа](research/055.md) · [Нативная проверка](native/trace.md) · [Данные](results/055)
@@ -239,6 +245,7 @@
 | 053. Штраф на реальных выдачах SBA и Prosper | [Протокол](research/protocols/053.md) | [Отчёт](research/053.md), [результаты](results/053), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.34.0) |
 | 054. Бюджет 128 меток и случайность бустинга | [Протокол](research/protocols/054.md) | [Отчёт](research/054.md), [результаты](results/054), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.35.0) |
 | 055. Порог, очередь, остановка и повтор корня | [Протокол](research/protocols/055.md) | [Отчёт](research/055.md), [результаты](results/055), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.36.0) |
+| 056. Общий шум при выборе почти лучших порогов | [Протокол](research/protocols/056.md) | [Отчёт](research/056.md), [результаты](results/056), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.37.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

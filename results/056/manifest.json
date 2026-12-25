@@ -1,0 +1,36 @@
+{
+  "stage": 56,
+  "inputs": {
+    "experiments/056.json": "72a413b900d8c7a20c0d55d6658d19d56c1196e19f9296f4aafb5776b6b373cf",
+    "research/protocols/056.md": "987daeadf4abc11e04301e477004fb640c4f67e6407212e10fa2bfed2e49cbbf",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/noise_kernel.py": "9a1e688d3d6051c86a3fed6b0ee6e3badb073d36ef1db7b162e81297b50c04af",
+    "src/boostpaths/noise_tree.py": "966f6b6198da8c5d45365d1a2c00c34acb5adae67569c85a1717408cade1ee71",
+    "src/boostpaths/risk_worlds.py": "5add75206be76f14c18d08b4eef5edc7b0f1e1b24347927eb1dfd3cc60507fe6",
+    "src/boostpaths/risk_controls.py": "1993d40339fe4d25032b7cf4986910918b568de1ca83ad14d643710a06de17c0",
+    "src/boostpaths/risk_run.py": "98d6e405f6811c5ac51c8b35f56783df5a5bd7bebca962761ef587e9c331df2d",
+    "src/boostpaths/risk_analysis.py": "f4b8006dd0face97d14488588f8ef84265347b3c6ddd184853fc1b7ad84bc1c5",
+    "src/boostpaths/risk_verify.py": "c467b09f9a1103bd71e5597253181ffab75c8aa817a740b513c23d66a4b5ad97",
+    "src/boostpaths/multiplicity.py": "3305cd38171e7181ff424c3595c6f0b799133919d05ee91b48694f4a60f939d8",
+    "src/boostpaths/rare_risk.py": "8e80b7571d62d6a2e048f2de28a4688dc93e1377949a8c4133040231b39ea4e2",
+    "research/figure_056.py": "7a034c94854478e923e45c0cfac0063b4e34ca51d856ef5e044b5e5218f2d174",
+    "research/replay_056.py": "62d25f9cf948934165764aaeceab9271c93a491abd4a90c5ec61a40209f8d856"
+  },
+  "artifacts": {
+    "histories.jsonl.gz": "2d70c4924be0643d352bee496a95a362eb1804ad5590fcfc9814aea99c406a8c",
+    "run.json": "f60200a1a0750a576fcd7953a77322003570b2a562e987f5bb46230c2f2ea230",
+    "means.csv": "4bd55674dd2915409333e6d7b81dc0a08087924363f8fe123260b79a1a0c1f6a",
+    "overall.csv": "769c402407035bba8e51cb965167891555f71647fecf8fbb546e0fdaf288a961",
+    "gate.csv": "5421ba364d9f04a2796af853387700d1c97d3d50de4193fb28d4ed17122e0cc6",
+    "pairs.csv": "3c8b95ff2ef2cbddfa479573188f8341a868baa86f8e8bebb6e5b9263b08cc72",
+    "interaction.csv": "d2855119a60d5109887e22f7b920c4a86bf5374bbf8c1f34b116dfcad8318968",
+    "drift.csv": "967ce2dc1be02be9339aa87bd39f442ab5070531bc62dd3afa605f64ef52d09a",
+    "warnings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "comparison.png": "e319bbaa52dc685dcf7364b87625d3b7f3f9bf68d63a998a350076b07e910b42",
+    "multiplicity_states.csv.gz": "589ebcbcfe8d56ef468e24650e4fe3d8afd38ebfa4c0d914d3b802d8f0ddf3ae",
+    "multiplicity_summary.csv": "d3f6dcdcf297d1033b9225b7b8a2df02421305b3974aa3ec509673fe128f00c3",
+    "rare_runs.csv.gz": "86e6ef28df6c4d94369c94372c02286f1c317be80d51837e56075e885a46f2f4",
+    "rare_means.csv": "4da80ccf72eaea08089547eb35a1740d8623d91f56372ba1e979e794b5bf102a",
+    "rare_pairs.csv": "1258ca3de85d85746b8097f2c0db69b9c0e0c044f0e6b55783e341370a8f23ad"
+  }
+}
