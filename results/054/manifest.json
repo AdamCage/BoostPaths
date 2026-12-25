@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "binary": "b6b6cae73e6386646b17a3e0e79ef7de55530bf3111898a34f8016dcfb5d6a7b",
+    "python": "3.13.1",
+    "system": "Windows",
+    "versions": {
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "numpy": "2.3.2",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.15.2",
+      "xgboost": "3.4.1"
+    }
+  },
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "experiments/054.json": "e7bd6d3f754de5a9145589dc51404204338692b5ebb02c80ee5b99305b28e00f",
+    "native/lightgbm-4.7.0.patch": "a990bf6451f3a9b6b03f6b16060f270e10d037ff45d17b17f134d5ccc0ed4aad",
+    "research/protocols/054.md": "44d163f9a7b05534e4dc018dfde0f483ce17f3c9b79f002c1c95fb71b3ded0cd",
+    "src/boostpaths/holdout_data.py": "951808fe3da13c6b05c6ea5834b12f8ff7e857f1acd8d247fcbd70ea8afdc697",
+    "src/boostpaths/label_budget.py": "8c8258f80f6e4b0d22f74509f546ae5ec33c8481cb09a9c787f863b494bd8905",
+    "src/boostpaths/penalty_engines.py": "f7043860e6d334a6a468d9337fc3fac991a80fa9adac8335d90ba02e45995bbe",
+    "src/boostpaths/random_sources.py": "7f1e9b2b022ddbbcadec8935fea7232190ffdf4cd75e7b9b50e512eefb456d22"
+  },
+  "stage": 54,
+  "extra": {
+    "src/boostpaths/budget_analysis.py": "783d85cb28b7fce2862e0c0da04e84314dfb86419ea4c95be3be4833bd02baff",
+    "src/boostpaths/budget_variance.py": "56a9408214b2b866ba8bf35fb0eda9e98018907acf2ec9ecd0e1801bb7254d2c",
+    "research/development-registry.csv": "375b077cfe2a027df9af6e2a9e7902d87f603dcabf5896354b43b8570c683cec",
+    "src/boostpaths/development_registry.py": "a2472a9e10d60ef5a2c98fa77b329b1d506358f78a36c4d4713671fd4434e9d9",
+    "research/diagnostics_054.py": "f365c5ae57e01f4e3dc2b6e7610b41a92a98ad6248b1c810155b4fc39a2ce193",
+    "research/logit_audit_054.py": "c2828510ca5a54c697f2d0125d7df84037aa7c6d36a1df5fa9540ac544e1f993",
+    "research/figure_054.py": "8b26a2922faf8d564a726af08d1ea3112c723be393156668865ce24908e82833"
+  },
+  "split_count": 336,
+  "trajectories": 7680,
+  "artifacts": {
+    "splits.csv": "a8439c7d4fd27408bed0924a02f2775c91b38c806d0236ec910ef5b86f32ec37",
+    "choices.csv": "bf89bd915b5db4d646e11e9d7eea747be123bcf5b815d2345737dd9aadfebdc0",
+    "tasks.csv": "901ac0ba12570ab6f7de740823801e169267f9b644bea277916b6a063956f532",
+    "means.csv": "d8e8753d515cf5ecf907c100a462fc708979edd1c882c32c8d95278a00367457",
+    "effects.csv": "279914efb2ed1fbc1dc0a635e9cc914f6308844f88266c048c64e2c954d59144",
+    "limits.csv": "f3ec5680858ab78cfe941694a6bcaf1ecdfaf93f38300e1ed2d843a2bc6e5f94",
+    "curves.csv": "c4ff7ae74544609bc05efad26f449cb7fef702791bdda2e85e1fde821f6575e0",
+    "components.csv": "2711bd8a88f574760338b04a1cd2b2a2442ece2f0b00a658e690e3029bf7ad41",
+    "precision.csv": "d3b3b7ea6c97daec3a1e2e9a336cdcf705cc0b637b8cb25240abe08221385b8d",
+    "prefixes.jsonl.gz": "86081b344bf958e2a4777424a7be822bfec46c04ebf01078deeda6bdbe824461"
+  },
+  "supplement": {
+    "diagnostics.json": "021ba1ee1ca3a613071a8712e93c62b6f8bf81182315eba7c2b52550cd998b2c",
+    "comparison.png": "707764bdaff118cd357ec1618e3cabe55133747c9634ecc96b6be8a09d7b6110",
+    "logit.json": "500aa8fe1c043359052896a619b6d04553472bf528304dded91dabf2214d7d1a"
+  }
+}

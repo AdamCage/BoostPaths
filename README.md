@@ -8,6 +8,12 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Какой бустинг нужно превзойти при 128 метках?
+
+[054. Бюджет разметки](research/054.md) · [Научное ревью 001–053](research/scientific_review/README.md) · [План](research/scientific_review/plan.md) · [Реестр источников](research/development-registry.md)
+
+На 42 знакомых задачах минимальную среднюю Log Loss дал стандартный CatBoost (0,364611). Внутренний выбор трёх бустингов получил 0,367792, LightGBM со штрафом за траекторию — 0,381310. Все 128 меток включают подбор. Проверили 336 разбиений и отдельно измерили, сколько точности дают дополнительные семена.
+
 ## Можно ли сделать LightGBM стабильнее при выборе каждого разбиения?
 
 **Сильное снижение кривизны не гарантирует стабильности скоринга.** При 1 000 обучающих строк и 80 деревьях штраф уменьшил разброс четырёх Log Loss на 1,34% в симуляции со сдвигом признаков, на 0,83% у SBA и на 3,04% у Prosper. После выбора длины по Validation разброс на обоих реальных источниках слегка увеличился. Дополнительная польза именно истории заёмщика относительно контрольных вариантов не установлена.
@@ -225,6 +231,7 @@
 | 051. Штраф в C++ при выборе порога LightGBM | [Протокол](research/protocols/051.md) | [Отчёт](research/051.md), [результаты](results/051), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.32.0) |
 | 052. Четыре движка и малые выборки | [Протокол](research/protocols/052.md) | [Отчёт](research/052.md), [результаты](results/052), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.33.0) |
 | 053. Штраф на реальных выдачах SBA и Prosper | [Протокол](research/protocols/053.md) | [Отчёт](research/053.md), [результаты](results/053), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.34.0) |
+| 054. Бюджет 128 меток и случайность бустинга | [Протокол](research/protocols/054.md) | [Отчёт](research/054.md), [результаты](results/054), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.35.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

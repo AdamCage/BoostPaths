@@ -1,0 +1,98 @@
+{
+  "affected": [
+    {
+      "alternative": {
+        "cv": [
+          0.30055216044807964,
+          0.23439638265800875,
+          0.18328278366567546,
+          0.2655629296100184,
+          0.4109784161356704
+        ],
+        "selected_C": 0.1,
+        "selected_loss": 0.16633772674624386,
+        "test": [
+          0.30535012215954366,
+          0.25049711312060685,
+          0.16633772674624386,
+          0.13599438875870998,
+          0.14982309986754555
+        ],
+        "warnings": []
+      },
+      "alternative_selected_changed": false,
+      "cv_error": 0.0,
+      "lbfgs": {
+        "cv": [
+          0.3005521602337265,
+          0.2343963816731504,
+          0.18328276416999617,
+          0.2655626949288133,
+          0.4109781789477429
+        ],
+        "selected_C": 0.1,
+        "selected_loss": 0.1663377281858067,
+        "test": [
+          0.30535012217187524,
+          0.2504971130071491,
+          0.1663377281858067,
+          0.1359943997698483,
+          0.14982313019552387
+        ],
+        "warnings": [
+          {
+            "C": 0.001,
+            "category": "ConvergenceWarning",
+            "convergence": true,
+            "iterations": 13,
+            "max_abs_gradient": 7.3175125932490414e-09,
+            "message": "lbfgs failed to converge after 13 iteration(s) (status=2):",
+            "stage": "fold_1"
+          }
+        ]
+      },
+      "max_cv_change": 2.3718792746540984e-07,
+      "max_test_change": 3.032797832314138e-08,
+      "original_loss": 0.1663377281858067,
+      "repeat": 0,
+      "selected_changed": false,
+      "selected_loss_change": -1.43956283005231e-09,
+      "task": "hcv",
+      "test_error": 0.0
+    }
+  ],
+  "alternative_fits": 20,
+  "alternative_solver": "newton-cholesky",
+  "alternative_warnings": 0,
+  "changed_C": 0,
+  "compared_values_per_matrix": 1680,
+  "convergence_warnings": 1,
+  "grid": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "max_abs_cv_change": 2.3718792746540984e-07,
+  "max_abs_selected_change": 1.43956283005231e-09,
+  "max_abs_test_change": 3.032797832314138e-08,
+  "max_iter": 5000,
+  "max_replay_cv_error": 0.0,
+  "max_replay_test_error": 0.0,
+  "mean_change": -4.284413184679494e-12,
+  "original_fits": 6720,
+  "original_mean": 0.37989559073980506,
+  "original_solver": "lbfgs",
+  "replay_selected_changes": 0,
+  "sensitivity_mean": 0.37989559073552065,
+  "splits": 336,
+  "stage": 54,
+  "tolerances": {
+    "lbfgs": 1e-09,
+    "newton-cholesky": 1e-08
+  },
+  "warned_splits": 1,
+  "warnings": 1,
+  "warnings_at_selected_C": 0
+}

@@ -1,0 +1,236 @@
+{
+  "check": "all",
+  "decisions": 23664,
+  "overlap": {
+    "auction": {
+      "fraction": 0.9873368146214099,
+      "groups": 24,
+      "profiles": 2043,
+      "seen_group_assignments": 15126,
+      "splits": [
+        {
+          "repeat": 0,
+          "shared_groups": 24,
+          "test_groups": 24,
+          "test_in_seen_groups": 1915,
+          "test_size": 1915,
+          "train_groups": 24
+        },
+        {
+          "repeat": 1,
+          "shared_groups": 24,
+          "test_groups": 24,
+          "test_in_seen_groups": 1915,
+          "test_size": 1915,
+          "train_groups": 24
+        },
+        {
+          "repeat": 2,
+          "shared_groups": 23,
+          "test_groups": 24,
+          "test_in_seen_groups": 1891,
+          "test_size": 1915,
+          "train_groups": 23
+        },
+        {
+          "repeat": 3,
+          "shared_groups": 22,
+          "test_groups": 24,
+          "test_in_seen_groups": 1824,
+          "test_size": 1915,
+          "train_groups": 22
+        },
+        {
+          "repeat": 4,
+          "shared_groups": 24,
+          "test_groups": 24,
+          "test_in_seen_groups": 1915,
+          "test_size": 1915,
+          "train_groups": 24
+        },
+        {
+          "repeat": 5,
+          "shared_groups": 22,
+          "test_groups": 24,
+          "test_in_seen_groups": 1836,
+          "test_size": 1915,
+          "train_groups": 22
+        },
+        {
+          "repeat": 6,
+          "shared_groups": 24,
+          "test_groups": 24,
+          "test_in_seen_groups": 1915,
+          "test_size": 1915,
+          "train_groups": 24
+        },
+        {
+          "repeat": 7,
+          "shared_groups": 24,
+          "test_groups": 24,
+          "test_in_seen_groups": 1915,
+          "test_size": 1915,
+          "train_groups": 24
+        }
+      ],
+      "test_assignments": 15320
+    },
+    "tictactoe": {
+      "fraction": 0.6022590361445783,
+      "groups": 138,
+      "profiles": 958,
+      "seen_group_assignments": 3999,
+      "splits": [
+        {
+          "repeat": 0,
+          "shared_groups": 86,
+          "test_groups": 137,
+          "test_in_seen_groups": 525,
+          "test_size": 830,
+          "train_groups": 87
+        },
+        {
+          "repeat": 1,
+          "shared_groups": 82,
+          "test_groups": 137,
+          "test_in_seen_groups": 469,
+          "test_size": 830,
+          "train_groups": 83
+        },
+        {
+          "repeat": 2,
+          "shared_groups": 81,
+          "test_groups": 138,
+          "test_in_seen_groups": 470,
+          "test_size": 830,
+          "train_groups": 81
+        },
+        {
+          "repeat": 3,
+          "shared_groups": 85,
+          "test_groups": 138,
+          "test_in_seen_groups": 496,
+          "test_size": 830,
+          "train_groups": 85
+        },
+        {
+          "repeat": 4,
+          "shared_groups": 86,
+          "test_groups": 137,
+          "test_in_seen_groups": 514,
+          "test_size": 830,
+          "train_groups": 87
+        },
+        {
+          "repeat": 5,
+          "shared_groups": 86,
+          "test_groups": 137,
+          "test_in_seen_groups": 509,
+          "test_size": 830,
+          "train_groups": 87
+        },
+        {
+          "repeat": 6,
+          "shared_groups": 86,
+          "test_groups": 138,
+          "test_in_seen_groups": 524,
+          "test_size": 830,
+          "train_groups": 86
+        },
+        {
+          "repeat": 7,
+          "shared_groups": 84,
+          "test_groups": 138,
+          "test_in_seen_groups": 492,
+          "test_size": 830,
+          "train_groups": 84
+        }
+      ],
+      "test_assignments": 6640
+    }
+  },
+  "portfolio_decisions": 1392,
+  "probes": [
+    {
+      "draw": 1,
+      "max_serialization_error": 0.0,
+      "max_short_margin_difference": 0.026823850741190647,
+      "max_trace_error": 0.0,
+      "method": "extra",
+      "prefixes": 9,
+      "repeat": 2,
+      "short_minus_prefix_loss": 0.00010087816712787967,
+      "task": "wdbc",
+      "trees_after_1280": 528,
+      "trees_after_640": 518,
+      "trees_at_prefix_640": 528
+    },
+    {
+      "draw": 0,
+      "max_serialization_error": 0.0,
+      "max_short_margin_difference": 0.06784384617107886,
+      "max_trace_error": 0.0,
+      "method": "bag",
+      "prefixes": 9,
+      "repeat": 2,
+      "short_minus_prefix_loss": 0.00024288995130243574,
+      "task": "wdbc",
+      "trees_after_1280": 275,
+      "trees_after_640": 266,
+      "trees_at_prefix_640": 275
+    },
+    {
+      "draw": 0,
+      "max_serialization_error": 0.0,
+      "max_short_margin_difference": 0.006075481653915027,
+      "max_trace_error": 0.0,
+      "method": "extra",
+      "prefixes": 9,
+      "repeat": 0,
+      "short_minus_prefix_loss": -0.0002628531774271359,
+      "task": "haberman",
+      "trees_after_1280": 1278,
+      "trees_after_640": 639,
+      "trees_at_prefix_640": 640
+    },
+    {
+      "draw": 2,
+      "max_serialization_error": 0.0,
+      "max_short_margin_difference": 0.022580795870413617,
+      "max_trace_error": 0.0,
+      "method": "bag",
+      "prefixes": 9,
+      "repeat": 0,
+      "short_minus_prefix_loss": -0.001657734221000906,
+      "task": "haberman",
+      "trees_after_1280": 1277,
+      "trees_after_640": 639,
+      "trees_at_prefix_640": 640
+    }
+  ],
+  "raw_rows": 7680,
+  "refitted_prefixes": 36,
+  "seeds": {
+    "internal": {
+      "bag": {
+        "collisions_within_stage": 0,
+        "collisions_within_task": 0,
+        "unique": 2880
+      },
+      "extra": {
+        "collisions_within_stage": 0,
+        "collisions_within_task": 0,
+        "unique": 2880
+      },
+      "feature": {
+        "collisions_within_stage": 0,
+        "collisions_within_task": 0,
+        "unique": 1883
+      }
+    },
+    "minimum_gap": 8192,
+    "root_ids_per_random_method": 2880
+  },
+  "splits": 336,
+  "stage": 54
+}

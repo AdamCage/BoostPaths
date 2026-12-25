@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Which baselines matter at 128 labels?
+
+[054. A fixed label budget](research/054.md) covers 336 paired splits on 42 previously used tasks. All tuning fits within 128 labels. Default CatBoost reached mean log loss 0.364611, the inner-CV choice among three boosting procedures 0.367792 and the trajectory penalty 0.381310. Additional training draws reduced conditional error more than repeated random seeds on the 12-task variance panel. See the [research review](research/scientific_review/README.md), [development registry](research/development-registry.md) and [tables](results/054).
+
 ## Can a split penalty stabilize LightGBM?
 
 [051. Native threshold search](research/051.md) adds an incremental curvature cost before the numerical threshold argmax in CPU LightGBM 4.7.0. The [patch](native/lightgbm-4.7.0.patch) preserves tree structures and all 5,040,000 tested prefix logits when disabled. Independent enumeration confirmed 45 winning decisions in targeted cases.
