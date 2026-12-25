@@ -8,9 +8,13 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
-**[Четвёртый цикл. Ошибки в метках и калибровка](research/calibration-findings.md)**. Когда ошибки концентрировались в одной области признаков, штраф A за избыточную длину траектории снизил ожидаемый Log Loss во всех 96 парных симуляциях до калибровки и в 52 из 96 после калибровки на 50 дополнительных метках. На [четырёх открытых таблицах](research/public-calibration.md) со случайными ошибками при том же бюджете калибровки преимущество тоже не подтвердилось. Во всех основных сравнениях ещё 150 меток пошли на подбор параметров. [Аудит EpistemeOS](integration/calibration.md)
+**[Пятый цикл. Когда сумма скрыта за коэффициентами](research/support-findings.md)**. В [примере с двумя компаниями](research/credit-twins.md) заявки на 25 и 50 млн имеют одинаковые входы. Совпадают все промежуточные оценки и TreeSHAP. Если у первой компании удвоить только сумму запроса, сменятся листья 27 деревьев и прогноз вырастет с 16,14% до 24,39%.
 
-![Средние потери в зависимости от числа меток для калибровки](results/013/budgets.png)
+![Промежуточные прогнозы при удвоении суммы и при изменении масштаба компании](results/016/paths.png)
+
+При поиске крупных ошибок в симуляции с дополнительным ростом риска и типичными коэффициентами полнота с исходным порядком деревьев составила 36,30%, с перемешанным — 34,88%. Более простая диагностика по входам, прогнозу, расстояниям и сумме дала 36,49%. Эффект зависит от механизма риска. [Повторная проверка](research/protocols/017.md) · [Аудит EpistemeOS](integration/support.md)
+
+**[Четвёртый цикл. Ошибки в метках и калибровка](research/calibration-findings.md)**. Когда ошибки концентрировались в одной области признаков, штраф A за избыточную длину траектории снизил ожидаемый Log Loss во всех 96 парных симуляциях до калибровки и в 52 из 96 после калибровки на 50 дополнительных метках. На [четырёх открытых таблицах](research/public-calibration.md) со случайными ошибками при том же бюджете калибровки преимущество тоже не подтвердилось. Во всех основных сравнениях ещё 150 меток пошли на подбор параметров. [Аудит EpistemeOS](integration/calibration.md)
 
 [Третий цикл. Регуляризация траектории](research/regularization-findings.md) · [Второй цикл. Перенос между моделями](research/transfer-findings.md) · [Первый цикл. CatBoost](research/findings.md)
 
@@ -42,6 +46,9 @@
 | 012. Избыточная длина и калибровка | [Дополнительная проверка](research/protocols/012.md) | [Качество](results/012/metrics.csv), [подбор](results/012/tuning.csv) |
 | 013. Механизм ошибок и размер калибровочной выборки | [Три симуляции](research/protocols/013.md) | [Качество](results/013/metrics.csv), [сводка](results/013/manifest.json), [аудит](results/013/episteme-receipt.json) |
 | 014. Калибровка на открытых таблицах | [Четыре таблицы UCI](research/protocols/014.md) | [По парам](results/014/paired.csv), [сводка](results/014/manifest.json), [анализ](research/public-calibration.md) |
+| 015. Редкость суммы и коэффициентов | [0, 9 и 100 дополнительных заявок](research/protocols/015.md) | [Полнота](results/015/metrics.csv), [девятки](results/015/batches.csv), [сводка](results/015/manifest.json), [аудит](results/015/episteme-receipt.json) |
+| 016. Совпадение траекторий | [128 пар компаний](research/protocols/016.md) | [Прогнозы](results/016/predictions.csv), [путь по деревьям](results/016/traces.csv), [разбор](research/credit-twins.md) |
+| 017. Проверка эффекта порядка | [16 повторных обучений диагностики](research/protocols/017.md) | [По блокам](results/017/blocks.csv), [сводка](results/017/manifest.json), [рисунок](results/017/order.png) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 
@@ -115,6 +122,18 @@ from boostpaths.trajectory import fit
 model = fit(X_train, y_train, mode="adaptive", lam=5, eta=0.14, rounds=40)
 leaf_ids, increments = model.trace(X_test)
 logits_by_step = increments.cumsum(axis=1)
+```
+
+## Расширение кредитного лимита
+
+Для [015–017](research/support-findings.md) используется окружение с тремя библиотеками бустинга. Проверка заново обучает модели и сопоставляет файлы расчётов. Команды [аудита 015 через EpistemeOS](integration/support.md) выполняются отдельно.
+
+```powershell
+uv sync --project env/transfer --frozen --python 3.13
+uv run --project env/transfer --frozen python -m boostpaths.support_study verify --jobs 6
+uv run --project env/transfer --frozen python -m boostpaths.credit_twins verify
+uv run --project env/transfer --frozen python -m boostpaths.order_replication verify --jobs 9
+uv run --project env/transfer --frozen python -m boostpaths.credit_figures
 ```
 
 ## Перенос между алгоритмами и таблицами

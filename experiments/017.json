@@ -1,0 +1,10 @@
+{
+  "id": "017",
+  "protocol": "research/protocols/017.md",
+  "parent": "experiments/015.json",
+  "seed": 170521302,
+  "blocks": 16,
+  "test_panels": 6,
+  "permutations": 3,
+  "bootstrap_resamples": 10000
+}

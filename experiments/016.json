@@ -1,0 +1,15 @@
+{
+  "id": "016",
+  "protocol": "research/protocols/016.md",
+  "algorithms": ["catboost", "xgboost", "lightgbm"],
+  "iterations": 100,
+  "n_train": 3000,
+  "n_high": [0, 9, 100],
+  "n_pairs": 128,
+  "train_seed": 160203,
+  "query_seed": 160204,
+  "model_seed": 160205,
+  "odds_multiplier_at_50": 2,
+  "ratio_radius": 0.02,
+  "amount_radius": 2.5
+}

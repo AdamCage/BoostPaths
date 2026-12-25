@@ -6,6 +6,16 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+### Credit-limit expansion and tree order
+
+[Experiments 015–017](research/support-findings.md) study credit scoring when models see ratios and the requested amount is available separately to the diagnostic. [Proportionally scaling the amount, revenue and debt](research/credit-twins.md) preserved every input, leaf, intermediate score and TreeSHAP attribution in 2,304 comparisons. Increasing only the amount changed the path for the same company.
+
+We added nine high requests to 3,000 historical observations. In one simulation, the odds of the event doubled at the new ceiling at fixed ratios. Within the central range of two financial ratios, using tree order recovered 36.30% of the largest probability errors under a 10% review budget. Shuffling gave 34.88%. The paired difference was positive in all 16 independent repetitions. A simpler diagnostic using the model inputs, prediction, distances and requested amount reached 36.49%. The ordering advantage reversed when the extra effect on log odds was negative. The diagnostic regressors learned from separate simulations with known probabilities. Nine observed outcomes alone would provide far less information.
+
+[Reproduction commands](README.md#расширение-кредитного-лимита) · [EpistemeOS audit of 015](integration/support.md)
+
+### Label noise and calibration
+
 [Experiments 013–014](research/calibration-findings.md) compare the excess-length penalty with ordinary boosting as the number of labels available for calibration increases. When errors were concentrated in one region of feature space, the penalty reduced expected log loss in 96 of 96 simulated pairs before calibration and 52 of 96 after fitting a logistic calibrator on 50 extra labels. The mean paired difference after calibration was −0.00077 with a 95% bootstrap interval from −0.00210 to +0.00055.
 
 On [four UCI datasets](research/public-calibration.md) with 20% random label flips, mean test log loss fell from 0.45580 to 0.44274 with the penalty before calibration. After calibration with 50 labels, the baseline scored 0.40932 and the penalty 0.41182. Both studies used a separate 150 labels to tune each method. The results do not establish a general advantage after calibration. The [EpistemeOS audit of 013](integration/calibration.md) reproduced 16 differences from the recorded scores.

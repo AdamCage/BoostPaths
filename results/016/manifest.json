@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-25T04:29:04.645884+00:00",
+  "finished_utc": "2026-12-25T04:29:08.244000+00:00",
+  "python": "3.13.1",
+  "versions": {
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2"
+  },
+  "id": "016",
+  "protocol_sha256": "42c42f7e16c89eac1b4e89ae8eecf434b79d1eb14a880bdb122db523c1f550e8",
+  "protocol_lock_sha256": "5f3811f9ef06d37c4e1864e0892325fd45ef120066cfdbb5c00ddb833672f780",
+  "files": {
+    "pairs.csv": "949712330edfba6ed0b2d098d5b8c5f2bf743eb69483ee5cd6f0b3e49cddf1cb",
+    "history.csv": "5dd427ba12fe5794aada797389decdaefd1fe01386e6ad4bfb2fdad8b4029a3d",
+    "elevated.csv": "6832cd6b13da4676c0b4ef8430ed70cd347732ec0dd07e238e0821b7bc49d1a7",
+    "predictions.csv": "f1559545dccf544d6924977cf37cc1ac207ddff94c8fb95f15f494863ea2110a",
+    "traces.csv": "73ba3dcaa42433c6f02828a37cf45f20f3053dc65ec2f11375252bdf4819de64"
+  },
+  "sizes": {
+    "pairs": 128,
+    "history": 3,
+    "elevated": 109,
+    "predictions": 2304,
+    "traces": 1800
+  },
+  "outcome": {
+    "pairs": 128,
+    "fitted_models": 18,
+    "pair_checks": 2304,
+    "paired_tree_checks": 230400,
+    "equal_inputs": true,
+    "equal_paths": true,
+    "equal_shap": true,
+    "mean_pair_bound": 0.06528354582841484,
+    "first_pair_bound": 0.056565472741511094
+  }
+}

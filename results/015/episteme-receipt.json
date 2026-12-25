@@ -1,0 +1,41 @@
+{
+  "episteme_revision": "98bfdde732a2122796313b62c6d8ecbeb532a92d",
+  "session": "research_session-7c5f28b6cea14576",
+  "pack": "support_audit_v1",
+  "pack_sha256": "635c22ae71940500bb1db313a3a5884db46fafe1b35a71cadfdf967e2f510c2b",
+  "verify": "matched",
+  "analysis": "490e06914553a5bfd2836ef4cc2a57482afeb2dcb1ab2077597b17bfc1c9d58b",
+  "details": {
+    "differences": {
+      "down": {
+        "history_amount": -0.009722222222222222,
+        "history_model": -0.015625,
+        "ordered_permuted": 0.003472222222222222
+      },
+      "null": {
+        "history_amount": -0.011458333333333333,
+        "history_model": -0.010416666666666666,
+        "ordered_permuted": 0.0010416666666666667
+      },
+      "up": {
+        "history_amount": -0.0006944444444444445,
+        "history_model": 0.007638888888888889,
+        "ordered_permuted": -0.00034722222222222224
+      }
+    },
+    "domain": "support_audit_v1",
+    "files": {
+      "manifest.json": "5c8dd145e4ebca49bed66fc3cf8adb86299fb528eef031307d798263a1a503ce",
+      "metrics.csv": "6212fd74c6b2bd8fc577b6aad60dbb92dd5a1e35c2eb9ecf9951c85e9f3d5aad",
+      "protocol.lock.json": "427fbecf19a61708f75ebfa709eef6885100c85adaf26d5ee8cb1fd1dd22069a"
+    },
+    "metrics_rows": 1296,
+    "pairs": 24,
+    "primary": "up_history_model",
+    "protocol_sha256": "76d257331e3cecfc6fd6c4bd521ae6fb0291d377a50cadf5f62b1e1ce39db818"
+  },
+  "outcome": "inconclusive",
+  "scientific_validity": "not_assessed",
+  "fixture_provider": true,
+  "export_verified": true
+}

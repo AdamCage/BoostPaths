@@ -1,0 +1,25 @@
+{
+  "frozen_utc": "2026-12-25T04:33:49.295209+00:00",
+  "inputs": {
+    "experiments/015.json": "c42aacabd479cf5c8ce4a1955dc88c436b7ca0eba0660d2772be331bff8c27a3",
+    "research/protocols/015.md": "8eeb8d6c36b9938bc18348a88489faccd258c1e1a2ec242c6cb0c37c972ba171",
+    "research/worlds.md": "1c0ff0befdd6af6fbf97beb820ba0cf33d2ee63ac5b25a0195003d7fb9760366",
+    "research/engines.md": "fa667ffe270691fd03709d4f52ae6d8072164e5dae2a4d0ba04a87a8c17a28b6",
+    "research/features.md": "56352bb84b3d9266317bcfbb9a62728c8488f82e6a7178bcf7d534c9f034dde2",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/transfer/pyproject.toml": "fb3411389e5a2bc3821d56672d6de590b9f2dd4e986aab112b917f70f8d9e772",
+    "env/transfer/uv.lock": "af894be76ed527ae7e435a8050856cec71870981828a56f3ce77f8373a84e382",
+    "src/boostpaths/support_study.py": "f34e5753f4a0d8003e3c2f640f3fc95d09fa321ececdc2ff2f646e1c75631453",
+    "src/boostpaths/exposure.py": "74666ec69bb064e3e05d2f62069fceb9059753a992bc45e85daceea83f0dc16f",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "experiments/017.json": "3256c5a07b51b55131da2728a8a5304ecdc5da9f5e7d8031030b86800557b7ee",
+    "research/protocols/017.md": "68a14257ef0b730f2e95b53a147648c51e0caf4e6e093333363b0674ced4cc66",
+    "src/boostpaths/order_replication.py": "9b6c88c5b09cdf2de405a7a98142453d205aa020a67132ae7ecf08ff5b2176cb",
+    "results/015/manifest.json": "5c8dd145e4ebca49bed66fc3cf8adb86299fb528eef031307d798263a1a503ce"
+  },
+  "protocol_sha256": "911931c9f163bce3dbd7531c37fa094195fbf7889593d60bddec8ce9b5fa3d16"
+}

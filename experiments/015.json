@@ -1,0 +1,15 @@
+{
+  "id": "015",
+  "protocol": "research/protocols/015.md",
+  "seed": 15122708,
+  "algorithms": ["catboost", "xgboost", "lightgbm"],
+  "train": 3000,
+  "n_high": [0, 9, 100],
+  "worlds": {"null": 0, "up": 1, "down": -1},
+  "iterations": 100,
+  "queries": 400,
+  "source_replicates": 12,
+  "replicates": 24,
+  "bootstrap_resamples": 10000,
+  "regressor": {"n_estimators": 48, "min_samples_leaf": 40, "max_features": 1.0}
+}

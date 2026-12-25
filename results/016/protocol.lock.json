@@ -1,0 +1,18 @@
+{
+  "frozen_utc": "2026-12-25T04:29:04.056863+00:00",
+  "inputs": {
+    "experiments/016.json": "66c6da7ec45c402abfec18e99dbaaa94a25bbfb6f61fb011a8e10b99345acf80",
+    "research/protocols/016.md": "152d1cbcdbf542118376b6c96ef2cc3f54264fe7352c71b3da719ebce8fae8f7",
+    "research/worlds.md": "1c0ff0befdd6af6fbf97beb820ba0cf33d2ee63ac5b25a0195003d7fb9760366",
+    "pyproject.toml": "2a4c112dd8e18065552d5694e7cdc44dc525ccfb3ad008dff7076dfb6e2c7a16",
+    "env/transfer/pyproject.toml": "fb3411389e5a2bc3821d56672d6de590b9f2dd4e986aab112b917f70f8d9e772",
+    "env/transfer/uv.lock": "af894be76ed527ae7e435a8050856cec71870981828a56f3ce77f8373a84e382",
+    "src/boostpaths/cli.py": "669741cae906d9351760616bb381539f6a4448be3cb16def4bfb2a854f8573fc",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/paths.py": "14bf0ff5b73152307a1688a2b8ecd409a5d13e63fc2aef4afc192961727c3fec",
+    "src/boostpaths/features.py": "1ab63a670e0e3977c574ccb27d8a62f667e134eb1fb6749c03c2d4d48987271b",
+    "src/boostpaths/worlds.py": "8fe5365d5e2457b975cc2a844c8e2f94ae4a17b28b0f7d716d6f4cc7bd1b4a36",
+    "src/boostpaths/credit_twins.py": "25b841c8d586ff9be10a68e6fbd15ba3240997df06fa8b90682ede4e32fc8a32"
+  },
+  "protocol_sha256": "42c42f7e16c89eac1b4e89ae8eecf434b79d1eb14a880bdb122db523c1f550e8"
+}
