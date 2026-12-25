@@ -1,0 +1,193 @@
+--- a/src/c_api.cpp
++++ b/src/c_api.cpp
+@@ -6,6 +6,7 @@
+ #include <LightGBM/c_api.h>
+ 
+ #include <LightGBM/arrow.h>
++#include <LightGBM/boostpaths_trace.hpp>
+ #include <LightGBM/boosting.h>
+ #include <LightGBM/config.h>
+ #include <LightGBM/dataset.h>
+@@ -962,6 +963,9 @@
+ // start of c_api functions
+ 
+ LIGHTGBM_C_EXPORT int LGBM_BoostPathsABI() { return 1; }
++LIGHTGBM_C_EXPORT int LGBM_BoostPathsTraceABI() { return 1; }
++LIGHTGBM_C_EXPORT void LGBM_BoostPathsTraceStart() { LightGBM::BPTrace().Start(); }
++LIGHTGBM_C_EXPORT const char* LGBM_BoostPathsTraceFinish() { return LightGBM::BPTrace().Finish(); }
+ 
+ const char* LGBM_GetLastError() {
+   return LastErrorMsg();
+--- a/src/boosting/gbdt.cpp
++++ b/src/boosting/gbdt.cpp
+@@ -5,6 +5,7 @@
+  */
+ #include "gbdt.h"
+ 
++#include <LightGBM/boostpaths_trace.hpp>
+ #include <LightGBM/metric.h>
+ #include <LightGBM/network.h>
+ #include <LightGBM/objective_function.h>
+@@ -414,6 +415,44 @@
+     }
+   } else if (tree_learner_ != nullptr) {
+     tree_learner_->TrajectoryStep().clear();
++  }
++
++  if (BPTrace().active) {
++    const auto& c = *config_;
++    if (c.num_threads != 1 || c.tree_learner != "serial" || c.objective != "binary" ||
++        c.device_type != "cpu" || c.boosting != "gbdt" || c.extra_trees ||
++        c.use_missing || c.zero_as_missing || c.enable_bundle || c.is_enable_sparse ||
++        c.linear_tree || c.use_quantized_grad || c.feature_fraction != 1 ||
++        c.feature_fraction_bynode != 1 || c.bagging_freq != 0 || c.lambda_l1 != 0 ||
++        c.path_smooth != 0 || !c.monotone_constraints.empty()) {
++      Log::Fatal("Use trace_oracle.capture for serial dense binary trace fixtures");
++    }
++    const auto& d = tree_learner_->TrajectoryStep();
++    BPTrace().Row('T', models_.size() + 1, num_data_, c.learning_rate, c.lambda_l2,
++                  c.min_data_in_leaf, c.min_sum_hessian_in_leaf, c.min_gain_to_split,
++                  c.num_leaves, c.max_depth, c.trajectory_penalty, c.trajectory_history, c.seed);
++    if (models_.empty()) {
++      for (int f = 0; f < train_data_->num_features(); ++f) {
++        const int feature = train_data_->RealFeatureIndex(f);
++        std::unique_ptr<BinIterator> bins(train_data_->FeatureIterator(f));
++        bins->Reset(0);
++        for (data_size_t i = 0; i < num_data_; ++i) BPTrace().Row('I', feature, i, bins->Get(i));
++        for (int b = 0; b < train_data_->FeatureNumBin(f) - 1; ++b) {
++          BPTrace().Row('B', feature, b, train_data_->RealThreshold(f, b));
++        }
++      }
++    }
++    // Replay the same C++ shuffle on row IDs with a separate copy of the RNG.
++    // The mapping is available as a counterfactual even for unshuffled fits.
++    std::vector<data_size_t> source(num_data_);
++    for (data_size_t i = 0; i < num_data_; ++i) source[i] = i;
++    if (models_.size() >= 2) {
++      std::mt19937 copy(static_cast<uint32_t>(c.seed) + static_cast<uint32_t>(models_.size()));
++      std::shuffle(source.begin(), source.end(), copy);
++    }
++    for (data_size_t i = 0; i < num_data_; ++i) {
++      BPTrace().Row('R', i, gradients[i], hessians[i], d.empty() ? 0. : d[i], source[i]);
++    }
+   }
+ 
+   // bagging logic
+--- a/src/treelearner/serial_tree_learner.cpp
++++ b/src/treelearner/serial_tree_learner.cpp
+@@ -220,6 +220,7 @@
+   int init_splits = ForceSplits(tree_ptr, &left_leaf, &right_leaf, &cur_depth);
+ 
+   for (int split = init_splits; split < config_->num_leaves - 1; ++split) {
++    BPTrace().Row('S', split, left_leaf, right_leaf);
+     // some initial works before finding best split
+     if (BeforeFindBestSplit(tree_ptr, left_leaf, right_leaf)) {
+       // find best threshold for every feature
+@@ -229,6 +230,17 @@
+     int best_leaf = static_cast<int>(ArrayArgs<SplitInfo>::ArgMax(best_split_per_leaf_));
+     // Get split information for best leaf
+     const SplitInfo& best_leaf_SplitInfo = best_split_per_leaf_[best_leaf];
++    if (BPTrace().active) {
++      for (int leaf = 0; leaf < tree->num_leaves(); ++leaf) {
++        const auto& winner = best_split_per_leaf_[leaf];
++        if (winner.gain > 0) {
++          BPTrace().Row('Q', leaf, winner.feature, winner.threshold, winner.gain);
++        } else {
++          BPTrace().Row('Q', leaf, -1, -1, 0);
++        }
++      }
++      BPTrace().Row('W', best_leaf_SplitInfo.gain > 0 ? best_leaf : -1);
++    }
+     // cannot split, quit
+     if (best_leaf_SplitInfo.gain <= 0.0) {
+       Log::Warning("No further splits with positive gain, best gain: %f", best_leaf_SplitInfo.gain);
+@@ -245,6 +257,7 @@
+   }
+ 
+   Log::Debug("Trained a tree with leaves = %d and depth = %d", tree->num_leaves(), cur_depth);
++  BPTrace().Row('D', tree->num_leaves());
+   return tree.release();
+ }
+ 
+@@ -998,6 +1011,7 @@
+     } else {
+       histogram_array_[feature_index].ClearTrajectoryPrefix();
+     }
++    BPTrace().Row('F', leaf_splits->leaf_index(), real_fidx);
+     histogram_array_[feature_index].FindBestThreshold(
+         leaf_splits->sum_gradients(), leaf_splits->sum_hessians(), num_data,
+         constraints_->GetFeatureConstraint(leaf_splits->leaf_index(), feature_index), parent_output, &new_split);
+--- a/src/treelearner/feature_histogram.hpp
++++ b/src/treelearner/feature_histogram.hpp
+@@ -8,6 +8,7 @@
+ #define LIGHTGBM_SRC_TREELEARNER_FEATURE_HISTOGRAM_HPP_
+ 
+ #include <LightGBM/bin.h>
++#include <LightGBM/boostpaths_trace.hpp>
+ #include <LightGBM/dataset.h>
+ #include <LightGBM/utils/array_args.h>
+ 
+@@ -921,17 +922,21 @@
+         // if data not enough, or sum hessian too small
+         if (right_count < meta_->config->min_data_in_leaf ||
+             sum_right_hessian < meta_->config->min_sum_hessian_in_leaf) {
++          BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian,
++                        right_count < meta_->config->min_data_in_leaf ? "right_count" : "right_hess");
+           continue;
+         }
+         data_size_t left_count = num_data - right_count;
+         // if data not enough
+         if (left_count < meta_->config->min_data_in_leaf) {
++          BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian, "left_count");
+           break;
+         }
+ 
+         double sum_left_hessian = sum_hessian - sum_right_hessian;
+         // if sum hessian too small
+         if (sum_left_hessian < meta_->config->min_sum_hessian_in_leaf) {
++          BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian, "left_hess");
+           break;
+         }
+ 
+@@ -953,23 +958,39 @@
+             meta_->config->lambda_l2, meta_->config->max_delta_step,
+             constraints, meta_->monotone_type, meta_->config->path_smooth,
+             left_count, right_count, parent_output);
++        const double raw_gain = current_gain - min_gain_shift;
+         // gain with split is worse than without split
+         if (current_gain <= min_gain_shift) {
++          if (BPTrace().active) {
++            // The learner short-circuits on ordinary gain. Report the unused
++            // counterfactual cost, retaining an explicit rejection status.
++            const double skipped = trajectory_.empty() ? 0. :
++              TrajectoryCost(t - 1 + offset, sum_left_gradient, sum_left_hessian,
++                             sum_right_gradient, sum_right_hessian);
++            BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian,
++                          "raw_gain", raw_gain, skipped, raw_gain - skipped);
++          }
+           continue;
+         }
+ 
+         // mark as able to be split
+         is_splittable_ = true;
++        double cost = 0.;
+         // With dense nonmissing numerical bins LightGBM only uses REVERSE.
+         // Keep the original splittable flag for descendants. Compare net gains
+         // before argmax and retain the same net gain for leaf-wise growth.
+         if (!trajectory_.empty()) {
+-          current_gain -= TrajectoryCost(t - 1 + offset, sum_left_gradient, sum_left_hessian,
+-                                         sum_right_gradient, sum_right_hessian);
++          cost = TrajectoryCost(t - 1 + offset, sum_left_gradient, sum_left_hessian,
++                                sum_right_gradient, sum_right_hessian);
++          current_gain -= cost;
+           if (current_gain <= min_gain_shift) {
++            BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian,
++                          "penalty", raw_gain, cost, current_gain - min_gain_shift);
+             continue;
+           }
+         }
++        BPTrace().Row('C', t - 1 + offset, right_count, sum_right_hessian,
++                      "pass", raw_gain, cost, current_gain - min_gain_shift);
+         // better split point
+         if (current_gain > best_gain) {
+           if (USE_MC) {
