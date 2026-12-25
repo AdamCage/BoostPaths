@@ -1,0 +1,18 @@
+{
+  "stage": "024",
+  "python": "3.13.1",
+  "numpy": "2.3.2",
+  "lightgbm": "4.7.0",
+  "workers": 5,
+  "methods": [
+    "standard",
+    "history"
+  ],
+  "artifacts": {
+    "diagnostics.json": "f59f2a94f90d094b2cf0f1f7bbc677ddc59c937ca8d603f9aba46ecf30feac89",
+    "metrics.csv": "d95d1d322200ebb18b503469349d0201213a386dd3edd5b204f32c76ea3e3cd1",
+    "protocol.lock.json": "4b5dba51d79979b8fc6523ed3fdc8757e46271941e2d27a0d406ce67aab10dd3",
+    "scores.npz": "5860eb98be21c2200f235b75c03c7f11c5d102c3d084eb41e907f41c583a4483",
+    "summary.json": "343547f4913ea8427254188fd712a32738ac39af13da6da918f2385d4b583195"
+  }
+}

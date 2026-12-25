@@ -14,6 +14,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 
 [023](research/023.md). With nested samples of 300, 1,000 and 3,000 rows, the size-by-depth interaction in the validation policy was −0.000144 (95% interval −0.000689 to +0.000369).
 
+[024](research/024.md). A history-aware LightGBM objective reduced curvature by 64%. Test log loss changed by +0.000572 (95% interval −0.003158 to +0.004106). Two zero-penalty candidates with an unsplit first tree differed from the built-in objective without changing model selection.
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion
