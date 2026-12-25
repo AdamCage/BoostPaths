@@ -8,6 +8,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [036](research/036.md). In stationary credit simulations, more curved paths had a 0.000613 larger test–train loss gap within matched LightGBM profiles. Most of it came from better training fit.
 
+[037](research/037.md). Severe covariate drift produced 7.51 percentage points of mean underprediction in conservative LightGBM. Matched curvature did not reliably identify extra deterioration.
+
 ## Why did shuffled updates rank first?
 
 **[Experiments 029–035](research/random-findings.md)** traced the initial result to a combination of split randomization, tuning and task composition. One permutation per tree outperformed a lower-variance estimate of the same penalty on the first 22 tasks. The effect remained uncertain on a second panel of 20 tasks. The direct comparison on that second panel favored tuned LightGBM.
