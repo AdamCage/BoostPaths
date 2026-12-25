@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/temporal-plan.md": "1926eb7bb0e9e15285a8c9794faa0e609abb4b25cb1caf05ac06a0f19395caa3",
+    "research/temporal-metrics.md": "442d5b3a399fc13e50553189abaccbb3b0cc3a045d13c14630bab7c78f1de1db",
+    "research/protocols/036.md": "6f438a1d51fc88e762de2f0ca9436fe97c6604b5dc8e84cab7a56670cc34b5b5",
+    "src/boostpaths/temporal_core.py": "eb80a7c1972b97a276504181272f79eb66e05de9e2325a58b57f42c980d74280",
+    "src/boostpaths/temporal_metrics.py": "7b9385b477ce1f9a615a29277bf2157997e475486876a98072654279336e0d17",
+    "src/boostpaths/temporal_sim.py": "52f1841c5e25f29791d294d25fd73b26df1a191990b7ef55df46002b9a614f57",
+    "src/boostpaths/temporal_inference.py": "33e2b35aea8da0261b4f3aba3fd4bf1a989ed1d6220330ac0322a8ea3031350c"
+  },
+  "stage": 36,
+  "jobs": 15,
+  "seconds": 14.520599299983587,
+  "histories": 72,
+  "fits": 1728,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2"
+  },
+  "files": {
+    "metrics.csv.gz": "cf4cf6948a14e7417a893c20965d93e97b76226248314f4df1adc8ea3e00cd56",
+    "gaps.csv.gz": "317ea25a961f1d7dd61cfb5629a7059f729848742c04b556faecb36d556fac5d",
+    "drift.csv": "3cf3d975ce4162276e3783291b78b596a7dccbf9f27f02e9fd7cef456be18576",
+    "summary.json": "e1fb4fc860a781b15d43204a0349c99b18b47504f9a77298760e3d29a6070b1f",
+    "means.csv": "75045134e5b93c0c39f41d34b19a047878f916448f1619782c7792a2954f7f0a",
+    "histories.csv.gz": "cf7c1c5b6422441de1dde0bb33fa08cbff213a39106a6942b11eaf86a51bd216",
+    "pairs.csv": "947ddb033d804c436ce158c785ae823e5aab30efd271ddbcc46b526871761363"
+  }
+}

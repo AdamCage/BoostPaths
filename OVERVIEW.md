@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## How stable is credit scoring over time?
+
+[036](research/036.md). In stationary credit simulations, more curved paths had a 0.000613 larger test–train loss gap within matched LightGBM profiles. Most of it came from better training fit.
+
 ## Why did shuffled updates rank first?
 
 **[Experiments 029–035](research/random-findings.md)** traced the initial result to a combination of split randomization, tuning and task composition. One permutation per tree outperformed a lower-variance estimate of the same penalty on the first 22 tasks. The effect remained uncertain on a second panel of 20 tasks. The direct comparison on that second panel favored tuned LightGBM.
