@@ -30,6 +30,8 @@
 
 **[048. Четыре независимых размера выборки](research/048.md)**. В 288 новых историях прежний выигрыш от порядка деревьев не воспроизвёлся. При всех малых объёмах RMSE прогноза относительной деградации 0,022684 без порядка и 0,022794 с ним.
 
+**[049. Чувствительность к меткам диагностики](research/049.md)**. При 150 метках на их случайность приходится 84,8% MSE прямого прогноза с порядком деревьев. При повторном розыгрыше меток исходного опыта 047 выигрыш не ниже первоначального получился 58 раз из 10 000.
+
 ## Насколько устойчив скоринг во времени?
 
 [Предложение для 042–046](research/temporal-agenda.md) · [Рецензия на 036–041](research/peer-review-036-041.md) · [Записка научного руководителя](research/supervision-after-041.md) · [Проверка расчётов](research/temporal-review-checks.md)
@@ -192,6 +194,7 @@
 | 046. Два календаря SBA 504 | [Протокол](research/protocols/046.md) | [Отчёт](research/046.md), [результаты](results/046), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.27.0) |
 | 047. Малые выборки от 1 000 до 10 000 строк | [Протокол](research/protocols/047.md) | [Отчёт](research/047.md), [результаты](results/047), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.28.0) |
 | 048. Четыре независимых размера выборки | [Протокол](research/protocols/048.md) | [Отчёт](research/048.md), [результаты](results/048), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.29.0) |
+| 049. Чувствительность к меткам диагностики | [Протокол](research/protocols/049.md) | [Отчёт](research/049.md), [результаты](results/049), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.30.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

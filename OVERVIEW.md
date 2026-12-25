@@ -20,6 +20,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [048](research/048.md). Across 288 fresh histories, a 16-cell factorial design separated training, tuning, calibration and diagnostic sample sizes. The small-sample advantage of tree order did not replicate. All six simultaneous intervals included zero.
 
+[049](research/049.md). With 150 diagnostic labels, conditional label variance accounted for 84.8% of the direct order-based predictor’s MSE. Only 58 of 10,000 diagnostic label redraws on the original 047 histories matched or exceeded its observed gain.
+
 ## How stable is credit scoring over time?
 
 The [six-stage study](research/temporal-findings.md) covers controlled drift simulations and two historical loan panels. The [downloadable archive](https://github.com/AdamCage/BoostPaths/releases/download/v0.22.0/BoostPaths-v0.22.0-041.zip) includes an offline explorer in Russian. Open `results/041/credit.html` to compare calendar windows, event rates, ranking and calibration. All exported observations are aggregates.
