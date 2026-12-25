@@ -20,6 +20,8 @@ The [internal review](research/peer-review-001-020.md) and [research plan](resea
 
 [026](research/026.md). Penalizing increases in trajectory curvature changed 39.73% of split decisions on identical states. The expected loss difference from a zero-centered control was +0.000401 (95% interval −0.000235 to +0.001019).
 
+[027](research/027.md). The effect of history relative to a zero-centered control differed by +0.000223 between best-first and level-first growth (95% interval −0.000897 to +0.001288) at eight leaves.
+
 ## After the [v0.1.0 release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
 ### Transfer from an earlier credit-limit expansion

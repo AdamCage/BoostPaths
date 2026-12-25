@@ -1,0 +1,20 @@
+{
+  "stage": 27,
+  "files": {
+    "metrics.csv": "8123791d8f6ea22b7ce98497cf0e72746c0cf01f829a37a7455fe6553cfa8789",
+    "interactions.csv": "af63100ca0d5198dffc351c84c30a46c57b9f04dfe7a3ccb6fdce44958569dbf",
+    "summary.json": "cb91955108f1ff707f5665b9878fb02a310ea8377f65f621aeb27ee7e03bbb94",
+    "protocol.lock.json": "854f1f2fffaf305f910f4dbf532df704be56bda10d620dc45ac7bdb54ffe4426",
+    "linear.npz": "735232ceb3b93530b40dd771f25a9cb21d5badbe92647f5284058a0fef8832b8",
+    "interaction.npz": "fc92a0833f0c31c21a9f398a3e22d39dd291b3c84991c61172b2b2c1cd70efb4",
+    "credit.npz": "efd5a8f85b00b34fbf0135f596337ff8a0feaff2900fad43886b782add608f31"
+  },
+  "jobs": 8,
+  "finished_utc": "2026-12-25T06:25:00.513313+00:00",
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "numba": "0.67.0"
+  }
+}
