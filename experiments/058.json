@@ -1,0 +1,35 @@
+{
+  "stage": 58,
+  "scope": "conditional_single_split",
+  "n": [
+    128,
+    512,
+    2048
+  ],
+  "r": [
+    "zero",
+    "32",
+    "half"
+  ],
+  "m": [
+    1,
+    2,
+    4,
+    16
+  ],
+  "strengths": [
+    "weak",
+    "strong"
+  ],
+  "reps": 32768,
+  "batch": 512,
+  "seed": 58000000,
+  "beta": 3,
+  "eta": 0.07,
+  "epsilon": 0.1,
+  "tau": 0.25,
+  "delta": 0.25,
+  "mc_z_limit": 5.5,
+  "quad_tol": 1e-8,
+  "independent_draws": 64
+}
