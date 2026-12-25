@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "manifest.json": "e2e1f0db42d0ccf44bb1a09cf99deb539e3f89850f51a9cc751434d472d48ea1",
+    "panel.npz": "e59682bd06a1f9e8674f12307917881835a87fa22a49d1b579db3ffc5250b94d"
+  },
+  "code_sha256": "f2f3d26019161a7e83688790421ff56f6975b8471c1905b2cc276d314d3be058",
+  "precision_sha256": "92017a6f0f80d2ae7bd40e5ff3829ebd52f80da8c741cc8492dc0dc8f6cdbcc5",
+  "resolution": 8192,
+  "mean": -0.001140978447865515,
+  "low": -0.0024503892669067284,
+  "high": 6.372729621399593e-05,
+  "changed_models": 2,
+  "changed_logits": 0
+}

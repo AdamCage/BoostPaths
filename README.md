@@ -18,6 +18,8 @@
 
 **[032. Случайный выбор и средний штраф](research/032.md)**. На 192 новых симуляциях шум снизил ожидаемый Log Loss относительно выбора по среднему штрафу на 0,000753. Парный 95%-й интервал снижения от 0,000298 до 0,001214.
 
+**[033. Проверка на 20 других задачах UCI](research/033.md)**. LightGBM опередил shuffle на 15 задачах из 20. Шум тоже выиграл у среднего штрафа на 15 задачах, но 97,5%-й интервал разности включает ноль. [График по задачам](results/033/random.png)
+
 ## Когда полезна история поправок?
 
 **[Итоги экспериментов 021–028](research/leafwise-findings.md)** · [Сравнение на 22 новых задачах](research/028.md) · [Источники и лицензии](research/holdout-sources.md)
@@ -115,6 +117,7 @@
 | 030. Повторный подбор и новые разбиения | [Протокол](research/protocols/030.md) | [Отчёт](research/030.md), [результаты](results/030), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.11.0) |
 | 031. Шум без памяти | [Протокол](research/protocols/031.md) | [Отчёт](research/031.md), [результаты](results/031), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.12.0) |
 | 032. Случайный выбор и средний штраф | [Протокол](research/protocols/032.md) | [Отчёт](research/032.md), [результаты](results/032), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.13.0) |
+| 033. Проверка на 20 других задачах UCI | [Протокол](research/protocols/033.md) | [Отчёт](research/033.md), [результаты](results/033), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.14.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

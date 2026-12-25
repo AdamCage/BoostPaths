@@ -14,6 +14,8 @@ BoostPaths studies how tree ensembles build individual predictions. The reposito
 
 [032](research/032.md). In 192 fresh simulations, random priorities beat deterministic selection under the same mean penalty by 0.000753 expected log loss (95% interval for the reduction 0.000298 to 0.001214).
 
+[033](research/033.md). LightGBM beat shuffle on 15 of 20 new UCI tasks (+0.009186 for shuffle minus LightGBM). Noise beat the mean penalty on 15 tasks, but the 97.5% interval for the mean difference included zero.
+
 ## Does prediction history help?
 
 **[Experiments 021–028](research/leafwise-findings.md)** cover paired model selection, a custom LightGBM objective and a split penalty in a separate histogram booster. The latter keeps ordinary Newton leaf values. The [external comparison](research/028.md) used 22 previously unused UCI tasks with nested profile and prefix selection. Its result does not support replacing tuned LightGBM with the proposed split criterion. [Data sources and attribution](research/holdout-sources.md)

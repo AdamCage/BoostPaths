@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "research/protocols/033.md": "34c4cb9d04c8ad716bf9cabf653c1065351a358f4574f520990f0febef7f9c7c",
+    "research/protocols/032.md": "658aa056b1d636552e108c454867497180acd06d516ce34fd6af4f4852821236",
+    "research/protocols/031.md": "71d81cc14a2304bccc3a3f9a3f526acbfd9b016b7493acbd2281b2499e88d445",
+    "research/protocols/028.md": "4366b2dd6e0097749cae4b3b1f2189275b8b916bec21c907e72213be35474eb9",
+    "results/031/calibration.json": "3cbd6a92db52e96867769ef3087df8a1d3d080b6beb9f68295ae5e6f96b9c221",
+    "research/random-sources.md": "17ba65a5d7e49be3ec0849e1fdeb124d2768e4edac8f73bfcf9522e5e87ead0f",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "src/boostpaths/random_holdout.py": "4bf338015c4db458ea09f4ea860e8b73827c94ef21b545f7ba30b07384bfc5b7",
+    "src/boostpaths/random_sources.py": "7f1e9b2b022ddbbcadec8935fea7232190ffdf4cd75e7b9b50e512eefb456d22",
+    "src/boostpaths/holdout.py": "99493db732f2f1095a675b70e0727558f654687881ca13897cc404247321980c",
+    "src/boostpaths/priority.py": "f45e35ed0622520eefaf7d54e88cf16e7c4102216da1c8557ae54b87c9d1fbd1",
+    "src/boostpaths/random_priority.py": "6abfb301a7af69719ccf540b2a0fdf455699c45b1c397dae349e9d5efab11837",
+    "src/boostpaths/expected_priority.py": "0b30b61e7cb00a019920c960801c718a97d9e08a64dfba6833ebedc530378ec6",
+    "src/boostpaths/engines.py": "8adea729df2764df441ee0039861173b59f636f167612ba0e96cbbca4a802c44",
+    "src/boostpaths/noise.py": "72ada63ff67a9313d2e714af7c573fabee0fcd4d2e4b834833ed52d42fd829c2",
+    "src/boostpaths/selection.py": "b4ec17a12accc7817f665b2b55026070e187b283a0f61f19fec00683ad2e5709",
+    "src/boostpaths/trajectory.py": "f988fc8cdd013325cb8c6c046399845af093efcd2de8d498924b90c1111864e2"
+  },
+  "panel_sha256": "d7d91d0fa71c7256b2e33238199949d196c9639e3797dc8bdc55f520afbb073f",
+  "jobs": 17,
+  "wall_seconds": 234.59825450001517,
+  "tuned": [
+    "shuffle",
+    "lightgbm",
+    "standard",
+    "zero",
+    "gaussian",
+    "moment"
+  ],
+  "fixed": [
+    "gaussian",
+    "expected",
+    "zero",
+    "standard",
+    "shuffle",
+    "moment"
+  ],
+  "audit": [
+    "shuffle",
+    "gaussian",
+    "moment",
+    "zero"
+  ],
+  "inner_fits": 76800,
+  "outer_fits": 4500,
+  "audit_fits": 2500,
+  "python": "3.13.1",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.2",
+    "numba": "0.67.0",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.8.0"
+  },
+  "files": {
+    "panel.npz": "e59682bd06a1f9e8674f12307917881835a87fa22a49d1b579db3ffc5250b94d",
+    "tasks.csv": "4074d573eea8660afb9d60e9680ac7073371efad5d8d6496b67bcfdffd170b71",
+    "choices.csv": "a7c59b24d93c0bead07871e1fb85c041195f0232c9d1b59c0a036341ed8c33a1",
+    "repeats.csv": "4d65a5f6de416e3573d2061dd3434064a8d351f13c83f5b100b83a1a9a8bedf2",
+    "events.csv": "4c86fb8fb3312080cd15f310ad3681642a1449b24a5a9bf48e96cca5aa99833d",
+    "summary.json": "6d221758230288520cb441df3256fd7fc085725c5eb9e8080e2420ed14a66b6a"
+  }
+}
