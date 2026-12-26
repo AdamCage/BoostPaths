@@ -1,0 +1,23 @@
+{
+  "fits": 12288,
+  "histories": 384,
+  "test_rows": 1024,
+  "train_seed": 73590145,
+  "test_seed": 73590147,
+  "numpy": "2.3.2",
+  "scipy": "1.15.2",
+  "sklearn": "1.8.0",
+  "pandas": "3.1.2",
+  "t_individual": 5.451311495283972,
+  "t_policy": 3.4424045952546716,
+  "sha256_LF": {
+    "oracle.py": "97032c669f964408fcd461ea508866c7c960913a0eebc076c10bf5d7c6950db6",
+    "oracle-design.md": "08388119c76e4ce1d3236386bc927f869b6a22adbd4458cca897cc07c4f6f612",
+    "laws.py": "564a8cfbea6317f44b4e5355e8f520d4482757e1e3c40517d06d29ecfcee1fd7",
+    "phase_model.py": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a",
+    "oracle-policies.csv": "cfccce7ad844e69b24354147a2a679d1c9eaa7d195ffa3673d9278177ac66d02",
+    "oracle-times.csv": "18a191eb7b58a52a9d3ce7df0647e9cba7d151f29c06bd5452e11d9229e287f8",
+    "oracle-intervals.csv": "77dcdf8a6a19f25696dbb2a0a43fbf765b8a0bded33dde0b0d9c6e212e0db061",
+    "oracle-turns.csv": "232d86658b5e622889875af96c8600412e81008198ed4439618df44c830d0451"
+  }
+}

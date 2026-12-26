@@ -1,0 +1,18 @@
+{
+  "files": {
+    "laws.py": "564a8cfbea6317f44b4e5355e8f520d4482757e1e3c40517d06d29ecfcee1fd7",
+    "measure.py": "755cf5d12ac8a04d708879943b216837046b5ca4d5cf6ec154f49e35207d7df9",
+    "run.py": "eb645ef49b44ac40492157c119277585a494f3251aee69f2e68f664f2de84075",
+    "design.md": "c32984bd21de5b792831fcd4b79807d65d10eab71abb19116df542636423c83f",
+    "timing-addendum.md": "e43c6b10783be211ff0dbd83b15ebc9200d9547c07ae666db9b15c7a361b530a",
+    "pilot.csv": "2731c62ca1dea3a42a236ca3028b6bbaae3fefc9df79377ece33c4a8824d0946",
+    "pilot.py": "7dad7d94c11520019af59399eecf1fca3fefe4cc56883c928f75944280754826",
+    "phase_model.py": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a"
+  },
+  "numpy": "2.3.2",
+  "sklearn": "1.8.0",
+  "pandas": "3.1.2",
+  "series": "main",
+  "arms": 56,
+  "histories": 17920
+}

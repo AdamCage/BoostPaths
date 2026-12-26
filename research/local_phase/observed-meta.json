@@ -1,0 +1,40 @@
+{
+  "local_design": "c5333e23a1db3ebfa19daa1a038e4f9db83a4bdcdc501e63780da04a0265d630",
+  "engine": "56c2f9dfc6b06e5bdb2d44be7ded54ccbd6b9cfb4efdd861553b355aff3c7805",
+  "prior": {
+    "observed.py": "1f3318bc8c529d89289f708ff7d5e5ad47c7659dfc005bf324e10ac9e4c57397",
+    "observed_runs.csv": "9b3529442381c32ba864c4612d15984054b6a094ac32b6a7fd88263619968acf",
+    "observed_pairs.csv": "02099062358d9a91ec221da0848d4d189df3e91c6efc973f7352f6a70a99a643"
+  },
+  "setup": {
+    "design": "f654e4d1f4b7aedd858fd64f3f13115ff14b7b4f2c30e50f5fe77b366e7c0036",
+    "addendum": "3dba1a309de2b98401bb224a1340d363df8630f9f0287df7a3d4200831dda5b6",
+    "engine": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a",
+    "python": "3.13.1",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "sklearn": "1.8.0",
+    "catboost": "1.2.10",
+    "pandas": "3.1.2",
+    "sources": {
+      "breast_cancer": {
+        "n": 569,
+        "d": 30,
+        "k": 2,
+        "arrays": "cdd5f37c36cbdfc2e5ee074cec7540fac54340874afb25917a673e446270d0d0"
+      },
+      "digits": {
+        "n": 1797,
+        "d": 64,
+        "k": 10,
+        "arrays": "f19a7d92591ca0a1ffc65ec172e8149afdff995e0d2c4cb0afd151f38471ff90"
+      },
+      "diabetes": {
+        "n": 442,
+        "d": 10,
+        "k": 1,
+        "arrays": "e9c1f7559552854a24dc45b41c446ce5f79f96e5da081bcce24b57492720b3f7"
+      }
+    }
+  }
+}

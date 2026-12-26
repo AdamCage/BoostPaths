@@ -1,0 +1,19 @@
+{
+  "files": {
+    "run.py": "9165e441a5bb8a6eb2d129efbbfc46571b9c3762764309e6b9afd59f6516e41b",
+    "assessment.py": "dc38a8c53a280358401a93328e65658229de2a7045fdf31b0e1c6f17cc6bb378",
+    "protocol.md": "905a6a640da7bdf16a1b9ac3dfff47e17210552736e50ebf110ddf8965ff5f00",
+    "laws.py": "564a8cfbea6317f44b4e5355e8f520d4482757e1e3c40517d06d29ecfcee1fd7",
+    "measure.py": "755cf5d12ac8a04d708879943b216837046b5ca4d5cf6ec154f49e35207d7df9",
+    "local_phase.py": "56c2f9dfc6b06e5bdb2d44be7ded54ccbd6b9cfb4efdd861553b355aff3c7805",
+    "phase_model.py": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a"
+  },
+  "numpy": "2.3.2",
+  "scipy": "1.15.2",
+  "pandas": "3.1.2",
+  "python": "3.13.1",
+  "sklearn": "1.8.0",
+  "series": "stress",
+  "seed": 60103,
+  "R": 384
+}

@@ -1,0 +1,18 @@
+{
+  "max_phase_model_error": 0.0,
+  "max_same_schedule_replay_error": 8.881784197001252e-16,
+  "histories": 1536,
+  "records": 19968,
+  "seed": 91260833,
+  "numpy": "2.3.2",
+  "sklearn": "1.8.0",
+  "scipy": "1.15.2",
+  "pandas": "3.1.2",
+  "sha256_LF": {
+    "discovery-design.md": "8977337724d1458cad24d69344cb4f5fe23428263f65158426f0b496a510358c",
+    "discovery.py": "c2f2e6f5aec8e313f406db3208c5058765d7570d82469924fc827efe73fd9a01",
+    "discovery-runs.csv": "db97d827edf73f37b5b812f8fea79136f20bd152977cccd2b7dccf2a3c115231",
+    "discovery-means.csv": "13232ba4a369caa87ef055b793af2442094bfd3d33bcfd57ae281651095da787",
+    "discovery-contrasts.csv": "a7af1848d46793f0e12a7445b8265b6605642e1be470c5433a3d4534335a29a9"
+  }
+}

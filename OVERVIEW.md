@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## When should individual predictions stop changing?
+
+[Study 059](research/059.md) tests whether the same block of boosting rounds helps some observations and hurts others. At 128 training labels, independent refits confirmed opposite changes in conditional risk for two groups in 9 of 16 simulation settings. On 192 fresh training and test samples from one heterogeneous regression problem, choosing a prefix for each observation reduced normalized MSE by 0.00784 relative to a shared cross-validated prefix. Changing tree training with local weights increased the loss by 0.01819 relative to global damping. Training paths became smoother but less reproducible across refits. Classification results do not establish an advantage. The external evaluation remains unopened.
+
+[Review of studies 001–058](research/review-058/README.md) · [Early and late phases](research/two_phase/README.md) · [Local stopping and damping](research/local_phase/README.md) · [Examples and reproduction](research/local_phase/reproduce.md) · [Release](https://github.com/AdamCage/BoostPaths/releases/tag/v0.40.0)
+
 ## How much protection does shared noise offer against near duplicates?
 
 [Study 058](research/058.md) isolates the effect of dependence at a balanced root with identical positive gains. With 16 splits differing pairwise on 16 of 512 rows, the weak-signal family wins with probability 0.624 for linear noise and 0.675 for quadratic substitution. Independent noise gives 0.941. Changing the test label law reverses the risk ordering on the same training root. Studies 056 and 057 found no stable advantage for the proposed ensemble over randomized controls at 128 labels. The external evaluation was never opened.

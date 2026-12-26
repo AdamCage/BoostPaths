@@ -1,0 +1,28 @@
+{
+  "release": "v0.40.0",
+  "study": "059",
+  "scope": "Development studies of boosting phases. No external evaluation.",
+  "source": "research/local_phase/main_effects.csv",
+  "measure": "risk",
+  "column": "delta",
+  "inputs": {
+    "research/059.md": "5ca396a5dd69f5eb1a810f7f6eaf892e3f725641fb5d4e5b22434559a08f31b3",
+    "research/protocols/059.md": "0bec3a26f81f28441c5d1a0959b014d909898b2fa8039e923c66244f37cc1a9d",
+    "research/review-058/checksums.json": "74bd1f909a34adfeb65c21f222336e3d503266aab44631e26e3b4fa72a76732f",
+    "research/two_phase/manifest.json": "eb1bb077ca332c5f37a965b9c9b0c3134ce4a8005b6d075ad53ac4d40f7f462f",
+    "research/local_phase/manifest.json": "6d61f24333204e77c2c61468291e13522989addd16e4d5d1098bd79b370f0f20",
+    "research/local_phase/protocol.md": "905a6a640da7bdf16a1b9ac3dfff47e17210552736e50ebf110ddf8965ff5f00",
+    "research/local_phase/main_effects.csv": "90d489ff70feb9bcbaaba6e0f5ad515245159743088fa09b5cb25b356abc1801",
+    "research/local_phase/decisions.csv": "8754a356863f03402e1faeb7ea2e142a48dd9b9d9398b9c5a30dc4dbdad2b66a",
+    "research/local_phase/repeat-effects.csv": "9fb8acbfa7e2c3cdeed9df15301473b1b45397340cc5c0fea5afca65d8f0d1fe",
+    "research/local_phase/oracle-intervals.csv": "77dcdf8a6a19f25696dbb2a0a43fbf765b8a0bded33dde0b0d9c6e212e0db061",
+    "research/local_phase/main_inputs.json": "e8614677bfb765b04dec169b4fdb9a1a5b273c128bd7989908e6b80348fd53bd",
+    "src/boostpaths/phase_model.py": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a",
+    "src/boostpaths/local_phase.py": "56c2f9dfc6b06e5bdb2d44be7ded54ccbd6b9cfb4efdd861553b355aff3c7805",
+    "src/boostpaths/local_prefix.py": "c3a1eb8bde7e233a9ceb3bd847b109538238c1683848fd1b796a857722dc43f9",
+    "src/boostpaths/sequential_phase.py": "fcb501647e913efb1b7f46f69f1067a7b4691fb4039ceb85bcb0c9e236ea6897"
+  },
+  "files": {
+    "effects.csv": "4c0564905ab4c2a7eb94d49f06162e01f49cf2c9d0f3217dcf3f40203bd8bb20"
+  }
+}

@@ -1,0 +1,9 @@
+k,world,count,p_joint,risk_shrink,H_90_shrink,W_90_shrink,D_shrink,V65_shrink,risk_plain,risk_stop,risk_constant,risk_short,risk_cv,holm,decision
+2,additive,8,1,1,1,1,0,0,1,1,1,1,1,1,False
+2,interaction,5,1,1,1,1,0,0,1,0,0,1,0,1,False
+3,additive,7,1,1,1,1,0,0,1,0,1,1,1,1,False
+3,interaction,5,1,1,1,1,0,0,1,0,0,1,0,1,False
+8,additive,5,1,0,1,1,0,0,1,0,1,1,0,1,False
+8,interaction,4,1,0,1,1,0,0,1,0,0,1,0,1,False
+1,additive,7,1,1,1,1,0,0,1,0,1,1,1,1,False
+1,interaction,3,1,0,1,1,0,0,1,0,0,0,0,1,False

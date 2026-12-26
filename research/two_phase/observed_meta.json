@@ -1,0 +1,31 @@
+{
+  "design": "f654e4d1f4b7aedd858fd64f3f13115ff14b7b4f2c30e50f5fe77b366e7c0036",
+  "addendum": "3dba1a309de2b98401bb224a1340d363df8630f9f0287df7a3d4200831dda5b6",
+  "engine": "2380a0cbe951e085ea155c690b0cb2c7dc9bf8d6a7c75d0b9af2ab4b84767f2a",
+  "python": "3.13.1",
+  "numpy": "2.3.2",
+  "scipy": "1.15.2",
+  "sklearn": "1.8.0",
+  "catboost": "1.2.10",
+  "pandas": "3.1.2",
+  "sources": {
+    "breast_cancer": {
+      "n": 569,
+      "d": 30,
+      "k": 2,
+      "arrays": "cdd5f37c36cbdfc2e5ee074cec7540fac54340874afb25917a673e446270d0d0"
+    },
+    "digits": {
+      "n": 1797,
+      "d": 64,
+      "k": 10,
+      "arrays": "f19a7d92591ca0a1ffc65ec172e8149afdff995e0d2c4cb0afd151f38471ff90"
+    },
+    "diabetes": {
+      "n": 442,
+      "d": 10,
+      "k": 1,
+      "arrays": "e9c1f7559552854a24dc45b41c446ce5f79f96e5da081bcce24b57492720b3f7"
+    }
+  }
+}
