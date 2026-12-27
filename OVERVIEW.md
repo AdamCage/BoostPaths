@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## How many candidate splits should a small sample support?
+
+[Study 060](research/060.md) compares adaptive search budgets, permutation centering and a penalty for disagreement between three boosting paths. On 42 development tasks with 128 training labels, calibrated SearchBoost achieved mean log loss of 0.35666 versus 0.36148 for calibrated CatBoost and 0.35568 for a fixed budget profile. Both primary paired intervals include zero after adjustment for the two comparisons. Generalization to new task families remains untested.
+
+[Model](src/boostpaths/search.py) · [Local bound and assumptions](research/budget/theory.md) · [Results](results/060/effects.csv) · [Reproduction](research/budget/reproduce.md) · [Release v0.41.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0)
+
 ## When should individual predictions stop changing?
 
 [Study 059](research/059.md) tests whether the same block of boosting rounds helps some observations and hurts others. At 128 training labels, independent refits confirmed opposite changes in conditional risk for two groups in 9 of 16 simulation settings. On 192 fresh training and test samples from one heterogeneous regression problem, choosing a prefix for each observation reduced normalized MSE by 0.00784 relative to a shared cross-validated prefix. Changing tree training with local weights increased the loss by 0.01819 relative to global damping. Training paths became smoother but less reproducible across refits. Classification results do not establish an advantage. The external evaluation remains unopened.

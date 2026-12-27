@@ -1,0 +1,16 @@
+{
+  "python": "3.13.1",
+  "scipy": "1.15.2",
+  "sklearn": "1.8.0",
+  "catboost": "1.2.10",
+  "numpy": "2.3.2",
+  "pandas": "3.1.2",
+  "diabetes_sha256": "e9c1f7559552854a24dc45b41c446ce5f79f96e5da081bcce24b57492720b3f7",
+  "sha256_lf": {
+    "research/direction/regression.py": "d34b6de34f8961cdeafad5d37e731bb4bb31de4e6d473bb5d16e90273b46b1d4",
+    "research/direction/regression_design.md": "47e815943847ce2bd516c0b049e56050c594e4d5be9a9a3a1b77a5d1a147d104",
+    "research/strategy_review/stress.py": "0888843cf4fabd3316804d43067f40a7ee26fc35af1fec2cf1a833f53ab418ed",
+    "src/boostpaths/direction.py": "23e9c64f61419f5e895e344127c3d339429d1e2acc32956e969f9b7125770400",
+    "src/boostpaths/direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7"
+  }
+}

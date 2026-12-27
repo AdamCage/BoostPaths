@@ -8,6 +8,22 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Удаётся ли улучшить бустинг на малых выборках?
+
+[060. Обзор выпуска](research/060.md) · [Протоколы](research/protocols/060.md) · [Релиз v0.41.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0)
+
+[Адаптивный поиск разбиений](research/budget/README.md) · [Математическое обоснование](research/budget/theory.md) · [Обзор литературы](research/budget/README.md#1-что-известно-из-литературы-и-в-чём-состоит-проверяемый-вклад) · [Воспроизведение](research/budget/reproduce.md)
+
+На 42 задачах с 128 метками адаптивный бюджет дал Log Loss 0,35666 против 0,36148 у стандартного CatBoost и 0,35568 у фиксированного профиля. Все модели откалиброваны. Преимущество адаптации по двум главным сравнениям не подтверждено. В отчёте отдельно проверены поправка на смещение критерия и штраф за расхождение траекторий.
+
+[Симметричные деревья и контроль шага](research/strong/README.md) · [Реализация и пример](research/strong/methods.md) · [Факторный разбор](research/strong/factorial.md)
+
+На 168 новых делениях тех же 42 задач при 128 метках калиброванная модель с выбором глубины без направленного штрафа получила среднюю Log Loss 0,35493 против 0,35800 у калиброванного CatBoost. Парный 95% интервал разности [−0,00735, +0,00123] включает ноль. На шести задачах ухудшение превысило 0,01. Условия перехода к внешней проверке не выполнены.
+
+[DirectionBoost и калиброванный CatBoost](research/direction/README.md) · [Модель и пример](research/direction/methods.md) · [Научное ревью 001–059](research/strategy_review/README.md)
+
+При одинаковом бюджете в 128 меток на 42 задачах разработки средняя Log Loss после калибровки составила 0,38774 у DirectionBoost и 0,35623 у CatBoost. Выигрыш от штрафа за расхождение пилотов на части симуляций не сохранился после калибровки в среднем по восьми законам. Закрытая внешняя панель не использовалась.
+
 ## Могут ли разные объекты одновременно находиться на разных фазах бустинга?
 
 [059. Обзор выпуска](research/059.md) · [Научное ревью опытов 001–058](research/review-058/README.md) · [План исследований](research/review-058/plan.md) · [Релиз v0.40.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.40.0)
@@ -275,6 +291,7 @@
 | 057. Адаптация по балансу классов | [Протокол](research/protocols/057.md) | [Отчёт](research/057.md), [результаты](results/057), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.38.0) |
 | 058. Близкие копии разбиений и риск пня | [Протокол](research/protocols/058.md) | [Отчёт](research/058.md), [доказательства](research/058-theory.md), [результаты](results/058), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.39.0) |
 | 059. Индивидуальные фазы бустинга | [Протоколы](research/protocols/059.md) | [Отчёт](research/059.md), [реализации](research/local_phase/reproduce.md), [результаты](results/059), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.40.0) |
+| 060. Поиск разбиений на малых выборках | [Протоколы](research/protocols/060.md) | [Отчёт](research/060.md), [реализация](src/boostpaths/search.py), [результаты](results/060), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

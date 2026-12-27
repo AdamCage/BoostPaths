@@ -1,0 +1,16 @@
+{
+  "screen.py": "3efb0ff0d4a4b69a3ad2e5d63008ac5db822288668e894c72c0ec517d7ee04ea",
+  "design.md": "f8461e187923cb28b70e282b9b67a32cb7888b498c401e1a31ab02c75a4606b9",
+  "real_data.py": "32fb537e679777fab9c9a0bda6582bb00387abc9d0d9d6f46f1c266ea13b6a32",
+  "symmetric_kernel.py": "11d5a4c8612653cbdbb49630a4acb948adf8983c777fb049f22e624c4996e7c0",
+  "direction.py": "23e9c64f61419f5e895e344127c3d339429d1e2acc32956e969f9b7125770400",
+  "direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7",
+  "direction_calibration.py": "f2687c3caa3e11fe70f22cdd1d5a6c8ae59eec4991b3c70b83bc577c05b9d35e",
+  "symmetric_path": "8edff859af69d296c9170bcdf4af779e03ff3df6a0be75dd9d1f701f4c83ed34",
+  "experiment.py": "3ec0dbaf7c290d5966fb4885c18315dbf94f76c4edd9fba7d44531d19fbc6ff0",
+  "profile_lock.md": "791bd564dcd1597ab5f7e32ff78b83280c5b930753fb4fe68a38aed845954880",
+  "screen_choice.json": "f206a7c16096f7183fc860bce5613a86f82ca647e70dc478b6df44f717e4f633",
+  "fresh_data.py": "133bf6fd75928262e13a969e1f2270e39a56426e6555ed09b58bd8c8ecc1627d",
+  "sim_data.py": "a2763081a4f340e86a635c28966a5f4c69fa81f2cc1dbcb76c54d9b0025c837d",
+  "symmetric.py": "3b787f2d39a163fbc99023152e593f71d70eb566a035cc279f002c1ec2a518da"
+}

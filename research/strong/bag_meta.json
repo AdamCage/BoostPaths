@@ -1,0 +1,19 @@
+{
+  "python": "3.13.1",
+  "catboost": "1.2.10",
+  "numpy": "2.3.2",
+  "sklearn": "1.8.0",
+  "scipy": "1.15.2",
+  "pandas": "3.1.2",
+  "sha256_lf": {
+    "research/strong/bag.py": "18e17955450395c350459414eadf4bbd58a672b3fdd7269a71cc8b6655a77063",
+    "research/strong/bag_design.md": "a8654991b2a30d2afe4cefdefecb2f00fbfa253127b65a83bfe20d5fba874fb7",
+    "research/direction/real_data.py": "32fb537e679777fab9c9a0bda6582bb00387abc9d0d9d6f46f1c266ea13b6a32",
+    "research/direction/real_cat.py": "a5f4ecf4b0d6096daa8b291f56ba7ec5b25689eafacf66649fca33c6bce0156c",
+    "research/direction/real_cat_runs.csv": "4d57e224ceca43488eb0eb1ad3d5b60b368def77bcee1a0b6de9a2d1a3b09626",
+    "experiments/054.json": "e7bd6d3f754de5a9145589dc51404204338692b5ebb02c80ee5b99305b28e00f",
+    "src/boostpaths/label_budget.py": "8c8258f80f6e4b0d22f74509f546ae5ec33c8481cb09a9c787f863b494bd8905",
+    "src/boostpaths/direction.py": "23e9c64f61419f5e895e344127c3d339429d1e2acc32956e969f9b7125770400",
+    "src/boostpaths/direction_calibration.py": "f2687c3caa3e11fe70f22cdd1d5a6c8ae59eec4991b3c70b83bc577c05b9d35e"
+  }
+}

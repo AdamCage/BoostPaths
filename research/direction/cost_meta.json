@@ -1,0 +1,13 @@
+{
+  "python": "3.13.1",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "versions": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "numba": "0.67.0",
+    "catboost": "1.2.10",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  }
+}

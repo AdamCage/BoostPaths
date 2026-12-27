@@ -1,0 +1,11 @@
+{
+  "aggregate.py": "dc4140ea204dcfe403eb6b78b48304fb03402fa7353064bc6f500c27dc6b80b8",
+  "fresh_data.py": "133bf6fd75928262e13a969e1f2270e39a56426e6555ed09b58bd8c8ecc1627d",
+  "fresh_runs.csv": "7f6db3832b77e16b9363f0907ad35c5dcdd0a4768319c79e6a25d40c28ca227d",
+  "aggregate_design.md": "e1ad48ea1e4c92cfbc21f63c7d540e943ac27d76591a768b34ac03ab16bcac6f",
+  "symmetric.py": "3b787f2d39a163fbc99023152e593f71d70eb566a035cc279f002c1ec2a518da",
+  "direction.py": "23e9c64f61419f5e895e344127c3d339429d1e2acc32956e969f9b7125770400",
+  "direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7",
+  "direction_calibration.py": "f2687c3caa3e11fe70f22cdd1d5a6c8ae59eec4991b3c70b83bc577c05b9d35e",
+  "symmetric_kernel.py": "11d5a4c8612653cbdbb49630a4acb948adf8983c777fb049f22e624c4996e7c0"
+}

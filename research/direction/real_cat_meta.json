@@ -1,0 +1,20 @@
+{
+  "python": "3.13.1",
+  "catboost": "1.2.10",
+  "sklearn": "1.8.0",
+  "scipy": "1.15.2",
+  "pandas": "3.1.2",
+  "numpy": "2.3.2",
+  "sha256_lf": {
+    "experiments/054.json": "e7bd6d3f754de5a9145589dc51404204338692b5ebb02c80ee5b99305b28e00f",
+    "research/strategy_review/mixture_runs.csv": "d912be3f204f798f69fb36b6d382bb68cc1752fea565dd8c9c22c1d598d641d3",
+    "research/strategy_review/mixture.py": "ffad27a9562bf1692ddc031e2aa4652f96ce50aa1ea91810e64718119f2e2ca6",
+    "results/054/manifest.json": "0a57efb9347e0fc1ce1b9c5a9af158e2a902ad008625c2524d2ad3bc960a5696",
+    "results/054/splits.csv": "a8439c7d4fd27408bed0924a02f2775c91b38c806d0236ec910ef5b86f32ec37",
+    "results/054/choices.csv": "bf89bd915b5db4d646e11e9d7eea747be123bcf5b815d2345737dd9aadfebdc0",
+    "research/direction/real_cat_design.md": "761d1883eea1a147f80715a15e60910c533fb531f8f3588a7533c82cfefbbc1d",
+    "research/direction/real_data.py": "32fb537e679777fab9c9a0bda6582bb00387abc9d0d9d6f46f1c266ea13b6a32",
+    "research/direction/real_cat.py": "a5f4ecf4b0d6096daa8b291f56ba7ec5b25689eafacf66649fca33c6bce0156c",
+    "research/direction/real_cat_audit.py": "ae933c1cf924e31547f9ae9a1317ef920752ae5dfd347fab42bd4e70bf930214"
+  }
+}

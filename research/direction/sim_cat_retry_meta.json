@@ -1,0 +1,19 @@
+{
+  "base": {
+    "python": "3.13.1",
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "sklearn": "1.8.0",
+    "catboost": "1.2.10",
+    "sha256_lf": {
+      "sim_cat.py": "a3ec0f968428de8ee25892848d6faedc87a285751a0656b829e9de943941675a",
+      "sim_data.py": "a2763081a4f340e86a635c28966a5f4c69fa81f2cc1dbcb76c54d9b0025c837d",
+      "sim_cat_plan.md": "47a485317c07a31bdd9fafcbf0f12f4fbca0d0cd5c4a73d501ee1f0576e52135",
+      "mixture.py": "ffad27a9562bf1692ddc031e2aa4652f96ce50aa1ea91810e64718119f2e2ca6"
+    }
+  },
+  "sha256_lf": {
+    "sim_cat_retry.py": "647594e234066b240583efbf6796c2ef21ccbe4a363e6c707121763083ce731b",
+    "direction_calibration.py": "f2687c3caa3e11fe70f22cdd1d5a6c8ae59eec4991b3c70b83bc577c05b9d35e"
+  }
+}
