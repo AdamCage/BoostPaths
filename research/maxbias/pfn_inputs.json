@@ -1,0 +1,18 @@
+{
+  "model": "tabpfn-v3.5-20260909.safetensors",
+  "weights_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "cuda": "12.8",
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "tabpfn": "10.5.0",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0"
+  },
+  "sha256_lf": {
+    "pfn.py": "ca3317bb13fa38be28166f8ef203361e53b0c270ccb92e0482cf34ccb61744d5",
+    "study.py": "61f514351b0bebf180a93164e407100f5db677e3da366397e113ed355524d641",
+    "novel.py": "8d92370f4dc2ac2d6a8252b05ef6cb005bd4f40d04e26b7903227da09143e02e"
+  }
+}

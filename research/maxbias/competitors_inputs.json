@@ -1,0 +1,37 @@
+{
+  "python": "3.13.1",
+  "packages": {
+    "numpy": "2.3.2",
+    "scipy": "1.15.2",
+    "pandas": "3.1.2",
+    "numba": "0.67.0"
+  },
+  "competitors": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "sklearn": "1.8.0",
+    "boostpaths_abi": null,
+    "lightgbm_sha256": "7e366d2e49cd061aac3ab21676b2f99b0c7a758dc3e888d4b23812af1b7d301c"
+  },
+  "batch": "competitors",
+  "sha256_lf": {
+    "research/maxbias/plan.md": "da5bd55a3e2301938dd92902c64b7b79736e4c2e1e48721e56355a8f5352a6ac",
+    "research/maxbias/study.py": "61f514351b0bebf180a93164e407100f5db677e3da366397e113ed355524d641",
+    "research/maxbias/competitors.py": "847ae36ff99a98b37dca06cff93d79a0d1da964687c0157d5c988401b0b267a0",
+    "research/maxbias/novel.py": "8d92370f4dc2ac2d6a8252b05ef6cb005bd4f40d04e26b7903227da09143e02e",
+    "research/maxbias/novel_sources.json": "967a1cf6f3b5176b22817994decc01d9e1263fba7e15e134a9e1d901f6fe24e3",
+    "src/boostpaths/direction.py": "23e9c64f61419f5e895e344127c3d339429d1e2acc32956e969f9b7125770400",
+    "src/boostpaths/direction_calibration.py": "f2687c3caa3e11fe70f22cdd1d5a6c8ae59eec4991b3c70b83bc577c05b9d35e",
+    "src/boostpaths/direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7",
+    "src/boostpaths/symmetric.py": "3b787f2d39a163fbc99023152e593f71d70eb566a035cc279f002c1ec2a518da",
+    "src/boostpaths/symmetric_kernel.py": "11d5a4c8612653cbdbb49630a4acb948adf8983c777fb049f22e624c4996e7c0",
+    "src/boostpaths/search.py": "8b25c8d053354234cd65bad3a5f8ac7a66a4f0938d3d238bee1e8a5c4289160e",
+    "src/boostpaths/search_kernel.py": "f202c547b289784800ada7c30ce53ff3c79976dabf02ea255b63792932fd51fd",
+    "src/boostpaths/maxbias.py": "d1d2cd2c1add7c8540e2539cd328b1b80c8d363a50f59ef0bd89679a2d0b6b36",
+    "src/boostpaths/maxbias_kernel.py": "6b53ee14f4a8a41f0b2a02c2597c405e49ce78f68460f47eec547456830f63d0",
+    "src/boostpaths/development_registry.py": "a2472a9e10d60ef5a2c98fa77b329b1d506358f78a36c4d4713671fd4434e9d9",
+    "src/boostpaths/label_budget.py": "8c8258f80f6e4b0d22f74509f546ae5ec33c8481cb09a9c787f863b494bd8905",
+    "research/development-registry.csv": "375b077cfe2a027df9af6e2a9e7902d87f603dcabf5896354b43b8570c683cec",
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07"
+  }
+}

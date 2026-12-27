@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Does correcting the maximum improve split selection?
+
+[Study 061](research/061.md) estimates the remaining optimism of the largest of several individually centered scores. [MaxBiasBoost](src/boostpaths/maxbias.py) permutes gradients jointly across candidates and uses the estimated bias to shrink Newton predictions toward shallower trees. On 12 additional UCI tasks with 128 labels, calibrated log loss averaged 0.32347 for Max, 0.32218 for the original FB and 0.32795 for internally tuned CatBoost. Both primary paired intervals included zero. On noise, the correction centered the first root approximately and overcorrected late in training.
+
+[English manuscript draft](research/maxbias/paper.md) · [Prospective protocol](research/maxbias/plan.md) · [Reproduction](research/maxbias/reproduce.md) · [Release v0.42.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0)
+
 ## How many candidate splits should a small sample support?
 
 [Study 060](research/060.md) compares adaptive search budgets, permutation centering and a penalty for disagreement between three boosting paths. On 42 development tasks with 128 training labels, calibrated SearchBoost achieved mean log loss of 0.35666 versus 0.36148 for calibrated CatBoost and 0.35568 for a fixed budget profile. Both primary paired intervals include zero after adjustment for the two comparisons. Generalization to new task families remains untested.

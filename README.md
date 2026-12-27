@@ -8,6 +8,14 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+## Помогает ли поправка на выбор лучшего разбиения?
+
+[061. Обзор выпуска](research/061.md) · [Математика](research/maxbias/theory.md) · [Результаты](research/maxbias/README.md) · [Article draft](research/maxbias/paper.md) · [Релиз v0.42.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0)
+
+Даже если каждое разбиение в среднем получает нулевую оценку на шуме, максимум нескольких оценок может быть положительным. MaxBiasBoost оценивает эту прибавку совместными перестановками градиентов и по ней выбирает вес нового уровня дерева.
+
+На 12 дополнительных источниках UCI при 128 метках после калибровки средняя Log Loss равна 0,32347 у Max, 0,32218 у FB и 0,32795 у CatBoost с внутренним подбором. Оба первичных интервала включают ноль. На шуме в первом дереве поправка почти устраняет смещение, а к концу обучения завышает его. Оснований заменить FB пока нет.
+
 ## Удаётся ли улучшить бустинг на малых выборках?
 
 [060. Обзор выпуска](research/060.md) · [Протоколы](research/protocols/060.md) · [Релиз v0.41.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0)
@@ -292,6 +300,7 @@
 | 058. Близкие копии разбиений и риск пня | [Протокол](research/protocols/058.md) | [Отчёт](research/058.md), [доказательства](research/058-theory.md), [результаты](results/058), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.39.0) |
 | 059. Индивидуальные фазы бустинга | [Протоколы](research/protocols/059.md) | [Отчёт](research/059.md), [реализации](research/local_phase/reproduce.md), [результаты](results/059), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.40.0) |
 | 060. Поиск разбиений на малых выборках | [Протоколы](research/protocols/060.md) | [Отчёт](research/060.md), [реализация](src/boostpaths/search.py), [результаты](results/060), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0) |
+| 061. Поправка на максимум оценок | [Протоколы](research/protocols/061.md) | [Отчёт](research/061.md), [реализация](src/boostpaths/maxbias.py), [результаты](results/061), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

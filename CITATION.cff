@@ -5,8 +5,8 @@ title: BoostPaths
 authors:
   - name: BoostPaths contributors
 repository-code: "https://github.com/AdamCage/BoostPaths"
-url: "https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0"
-version: "0.41.0"
+url: "https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0"
+version: "0.42.0"
 date-released: 2026-12-27
 keywords:
   - gradient boosting
