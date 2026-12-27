@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "task": "abalone",
+    "title": "Abalone",
+    "doi": "10.24432/C55C7W",
+    "url": "https://archive.ics.uci.edu/dataset/1/abalone",
+    "license": "CC-BY-4.0",
+    "sha256": "25f3dc964447fcb3d68cf1048c04ed69d1474771c4fb34318e10778800a4342f",
+    "stats": {
+      "raw_rows": 4177,
+      "complete": 4177,
+      "unique": 4177,
+      "conflicting_groups": 0,
+      "n": 3000,
+      "p": 10,
+      "positive": 1488,
+      "prepared_sha256": "f11780984f4c59e4707c784478446efdb65c1c12869072d649f0cf91caf73d61"
+    }
+  },
+  {
+    "id": 12,
+    "task": "balance",
+    "title": "Balance Scale",
+    "doi": "10.24432/C5488X",
+    "url": "https://archive.ics.uci.edu/dataset/12/balance+scale",
+    "license": "CC-BY-4.0",
+    "sha256": "a17c0a1969fde30247e8d446c889287e4ecdb14b2e2ecc02bee3c9e8221206a9",
+    "stats": {
+      "raw_rows": 625,
+      "complete": 625,
+      "unique": 625,
+      "conflicting_groups": 0,
+      "n": 625,
+      "p": 4,
+      "positive": 288,
+      "prepared_sha256": "eee3510a44e355b6aceaae42e2cdb21f929baeeeeac8b661e1bd9f1f97e0ac87"
+    }
+  },
+  {
+    "id": 14,
+    "task": "ljubljana",
+    "title": "Breast Cancer",
+    "doi": "10.24432/C51P4M",
+    "url": "https://archive.ics.uci.edu/dataset/14/breast+cancer",
+    "license": "CC-BY-4.0",
+    "sha256": "a97b0fa611429d057b021b5edda3f9f5791de0e01ddcac76bb045be4199fe749",
+    "stats": {
+      "raw_rows": 286,
+      "complete": 277,
+      "unique": 257,
+      "conflicting_groups": 6,
+      "n": 257,
+      "p": 38,
+      "positive": 71,
+      "prepared_sha256": "449e73aac05ea0068218c7954e04420689dbca819ad15f6794f14610e2b50e76"
+    }
+  },
+  {
+    "id": 30,
+    "task": "cmc",
+    "title": "Contraceptive Method Choice",
+    "doi": "10.24432/C59W2D",
+    "url": "https://archive.ics.uci.edu/dataset/30/contraceptive+method+choice",
+    "license": "CC-BY-4.0",
+    "sha256": "3a150623738e0fe1d2ad3803f102e94f3120f9ff6e3d27cc335af895e124d963",
+    "stats": {
+      "raw_rows": 1473,
+      "complete": 1473,
+      "unique": 1358,
+      "conflicting_groups": 32,
+      "n": 1358,
+      "p": 12,
+      "positive": 600,
+      "prepared_sha256": "553887b48493ac1d53b89c758006b89840b4f4b002a30af97532daa39d79f651"
+    }
+  },
+  {
+    "id": 33,
+    "task": "dermatology",
+    "title": "Dermatology",
+    "doi": "10.24432/C5FK5P",
+    "url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+    "license": "CC-BY-4.0",
+    "sha256": "8702228ddfe36a0e816c3982340d70a4a28956024dfdceafdfd808584e949f32",
+    "stats": {
+      "raw_rows": 366,
+      "complete": 358,
+      "unique": 358,
+      "conflicting_groups": 0,
+      "n": 358,
+      "p": 34,
+      "positive": 111,
+      "prepared_sha256": "8178d0e7eab7b06fd1e1332fd38df57c15ad5814dd83ca426b256f67e7fac004"
+    }
+  },
+  {
+    "id": 42,
+    "task": "glass",
+    "title": "Glass Identification",
+    "doi": "10.24432/C5WW2P",
+    "url": "https://archive.ics.uci.edu/dataset/42/glass+identification",
+    "license": "CC-BY-4.0",
+    "sha256": "84e7e49a57bbd4cc46b2b9a5498a91ac8ea890e2adb988f3641e4a63ee079cb9",
+    "stats": {
+      "raw_rows": 214,
+      "complete": 214,
+      "unique": 213,
+      "conflicting_groups": 0,
+      "n": 213,
+      "p": 9,
+      "positive": 69,
+      "prepared_sha256": "bedb2259c87c1291b7252fb10ecec5c13714990bea65d7863f49fe1d1a400313"
+    }
+  },
+  {
+    "id": 80,
+    "task": "optdigits",
+    "title": "Optical Recognition of Handwritten Digits",
+    "doi": "10.24432/C50P49",
+    "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "license": "CC-BY-4.0",
+    "sha256": "75fc37d1cb6590c84f567c6bd65c73051cdede2568f148a7b23ddd5ecbfdda2b",
+    "stats": {
+      "raw_rows": 5620,
+      "complete": 5620,
+      "unique": 5620,
+      "conflicting_groups": 0,
+      "n": 3000,
+      "p": 64,
+      "positive": 1508,
+      "prepared_sha256": "691cf489d13a75ebf5fb07f153d5267eb2454a9a0ac73b3fc39734f74d980c96"
+    }
+  },
+  {
+    "id": 165,
+    "task": "concrete",
+    "title": "Concrete Compressive Strength",
+    "doi": "10.24432/C5PK67",
+    "url": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "license": "CC-BY-4.0",
+    "sha256": "8d4b15b6fc68cd932d745cbd663d5ceae66dd54422e99c1e4865f2936ab7e2af",
+    "stats": {
+      "raw_rows": 1030,
+      "complete": 1030,
+      "unique": 992,
+      "conflicting_groups": 2,
+      "n": 992,
+      "p": 8,
+      "positive": 599,
+      "prepared_sha256": "c0670271b43595100ecf7f3108e5a15c12ce236496593df9af1cf1e19265093a"
+    }
+  },
+  {
+    "id": 292,
+    "task": "wholesale",
+    "title": "Wholesale customers",
+    "doi": "10.24432/C5030X",
+    "url": "https://archive.ics.uci.edu/dataset/292/wholesale+customers",
+    "license": "CC-BY-4.0",
+    "sha256": "c3d018c643565b85cee733c4a2ac76dd76e080e857cb23f0ccfcc2e15a6c17ef",
+    "stats": {
+      "raw_rows": 440,
+      "complete": 440,
+      "unique": 440,
+      "conflicting_groups": 0,
+      "n": 440,
+      "p": 6,
+      "positive": 142,
+      "prepared_sha256": "f341c15a246147d9968be8123a03af2347772d4fb6987d1547190360a8bd3610"
+    }
+  },
+  {
+    "id": 320,
+    "task": "student",
+    "title": "Student Performance",
+    "doi": "10.24432/C5TG7T",
+    "url": "https://archive.ics.uci.edu/dataset/320/student+performance",
+    "license": "CC-BY-4.0",
+    "sha256": "5be7b02f13f5800fddd66e2c8d834cd00ece14c552fb404def2397b31b63236b",
+    "stats": {
+      "raw_rows": 649,
+      "complete": 649,
+      "unique": 649,
+      "conflicting_groups": 0,
+      "n": 649,
+      "p": 43,
+      "positive": 100,
+      "prepared_sha256": "0cbb059912d03e3694d1c66fddf9abc4efc58a8c54b011aeeb2e1ab6798c45b5"
+    }
+  },
+  {
+    "id": 602,
+    "task": "drybean",
+    "title": "Dry Bean",
+    "doi": "10.24432/C50S4B",
+    "url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+    "license": "CC-BY-4.0",
+    "sha256": "c91a086bb4357e69409d23287ec22be1be9512145cead1d8ca988c918be38fcb",
+    "stats": {
+      "raw_rows": 13611,
+      "complete": 13611,
+      "unique": 13543,
+      "conflicting_groups": 0,
+      "n": 3000,
+      "p": 16,
+      "positive": 784,
+      "prepared_sha256": "0c633978fa4dddb0232046a0aa93990a73fc3892d006ba764df8b119872f831f"
+    }
+  },
+  {
+    "id": 850,
+    "task": "raisin",
+    "title": "Raisin",
+    "doi": "10.24432/C5660T",
+    "url": "https://archive.ics.uci.edu/dataset/850/raisin",
+    "license": "CC-BY-4.0",
+    "sha256": "175ecbc52d351e0e0d9aa00605de09425b3a4826c5db294fabcbc24bcba955ab",
+    "stats": {
+      "raw_rows": 900,
+      "complete": 900,
+      "unique": 900,
+      "conflicting_groups": 0,
+      "n": 900,
+      "p": 7,
+      "positive": 450,
+      "prepared_sha256": "dd1566726c45194f7589ce0336dca4e57329b6a401b8157a09d8562015e61eb9"
+    }
+  }
+]
