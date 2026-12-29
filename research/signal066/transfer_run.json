@@ -1,0 +1,18 @@
+{
+  "tag": "transfer",
+  "signature": "ffc4198abf8c5e1ac8ba093309df8564876809207f330242c34811c22885710b",
+  "workers": 16,
+  "methods": [
+    "Signal",
+    "Fresh",
+    "Always",
+    "Off",
+    "Gate",
+    "GateFull",
+    "CatWide",
+    "CatPath",
+    "Decision"
+  ],
+  "jobs": 312,
+  "points": 33761
+}

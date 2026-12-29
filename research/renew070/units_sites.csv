@@ -1,0 +1,11 @@
+area,task_a,task_b,sites_a,sites_b,shared
+nyc,nycrane,nyhousing,841,2996,84
+nyc,nycrane,squirrels,841,314,0
+nyc,nyhousing,squirrels,2996,314,0
+colorado,codam,cosnap,2022,372,0
+edmonton,edgarage,edwork,3000,645,0
+edmonton,edgarage,edfruit,3000,3000,0
+edmonton,edwork,edfruit,645,3000,0
+winnipeg,winnipeg,winwalk,581,1377,0
+winnipeg,winnipeg,wincycle,581,5110,0
+winnipeg,winwalk,wincycle,1377,5110,0

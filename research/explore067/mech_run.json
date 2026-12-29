@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-29T20:01:08+03:00",
+  "workers": 7,
+  "signature": {
+    "research/explore067/mech_plan.md": "e2e125fc15e5ff62c0d55fcb4f62e4b91479351ac109c629257167af03f39ff2",
+    "research/explore067/mech67.py": "c6e58c0019abe5e9c26ae26b031b9321ee1852dc3ffd974ad57c68cce347933a",
+    "research/signal066/mech_run.py": "2014914a6e5168c34592d7ece9268231fabad51136a302bb1602ec6ccdf28095",
+    "research/auto064/signal_run.py": "5798a0b55ca25f68472597990b9d8d02689ce607f314b71cae79dcb009e53465",
+    "src/boostpaths/blendpair.py": "776d292868d26da2c0c23108af889da48a2d3b9c35df49e42673f53efd276160",
+    "src/boostpaths/blend_components.py": "8738b911599f86ba0ee93cd28a3b4a8c39ed8673700e616a729825ade0bf94c7",
+    "src/boostpaths/signalpair.py": "733cee8775886b9f706c2b4405eba5a5f4ff92abf2de1cc97b1221879a991c91",
+    "src/boostpaths/decisionpair.py": "f33a0f01720b015195f58175dcf2238360fce613d8058b9bef56c45d4b3c9bfb",
+    "src/boostpaths/validated_kernel.py": "2f806e8efc566e7953050c60cf841b2fd5a8853126d057b41bf9757543982f6f"
+  },
+  "end": "2026-12-29T20:03:32+03:00",
+  "seconds": 144.2060869000852,
+  "conditions": 1536,
+  "api_checks": 72
+}

@@ -1,0 +1,18 @@
+{
+  "tag": "known",
+  "signature": "6c573e5311056b3d60c8f1a18e3241ff1e86b367117b16f0cc650831aeb6d881",
+  "workers": 20,
+  "methods": [
+    "Decision",
+    "DirectFresh",
+    "DirectAlways",
+    "DirectOff",
+    "Gate",
+    "GateFull",
+    "CatPath",
+    "CatWide",
+    "PrefixPair"
+  ],
+  "jobs": 744,
+  "points": 67860
+}

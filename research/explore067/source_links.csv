@@ -1,0 +1,6 @@
+task,author,card,conditions,license,url,status,bytes,sha256
+nbi24,FHWA,https://www.fhwa.dot.gov/bridge/nbi/ascii2024.cfm,https://www.fhwa.dot.gov/bridge/nbi/disclaim.cfm?nbiYear=2024hwybronefiledel&nbiZip=zip,No release-specific open license confirmed,,rights_unconfirmed,,
+cfpb16,CFPB,https://catalog.data.gov/dataset/consumer-complaint-database,https://www.consumerfinance.gov/privacy/website-privacy-policy/,US agency content only,,protocol_exclusion,,
+rays,Rambahiniarison et al.,https://doi.org/10.5061/dryad.f3bm7,https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.f3bm7,CC0-1.0,https://datadryad.org/api/v2/files/44618/download,auth_required,,
+nests,Ribic and Herkert,https://doi.org/10.5061/dryad.cjsxksnb8,https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.cjsxksnb8,CC0-1.0,https://datadryad.org/api/v2/files/2631869/download,auth_required,,
+laptop23,US Census Bureau,https://www.census.gov/programs-surveys/acs/microdata/access.2023.html,https://www2.census.gov/foia/ds_policies/ds027.pdf#page=9,US public-use federal data,https://www2.census.gov/programs-surveys/acs/data/pums/2023/1-Year/csv_hoh.zip,screen,9462908,e1ba66bc16cd3cab5c47087d35e2f9799228f009a1795ee81b69490d27e878f9

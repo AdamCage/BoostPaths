@@ -1,0 +1,18 @@
+{
+  "tag": "transfer",
+  "signature": "6f4d1eac662b09515799e8a5a992352e282f31e6c4264a42f78674be71033ea3",
+  "workers": 20,
+  "methods": [
+    "Probe",
+    "Force",
+    "Smooth",
+    "Blend",
+    "Fresh",
+    "Always",
+    "Off",
+    "Gate",
+    "CatWide"
+  ],
+  "jobs": 588,
+  "points": 65076
+}

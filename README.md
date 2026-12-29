@@ -8,6 +8,64 @@
 
 [Программа исследования](research/programme.md) · [Релиз v0.1.0 с опытами 001–012](https://github.com/AdamCage/BoostPaths/releases/tag/v0.1.0)
 
+[Научное ревью 001–061](research/review-061/README.md) · [План независимой проверки](research/review-061/roadmap.md) · [Новизна и публикация](research/review-061/publication.md)
+
+## Что даёт повторный поиск наклонных границ?
+
+[Релиз v0.43.0 · исследования 062–070](https://github.com/AdamCage/BoostPaths/releases/tag/v0.43.0) · [Скачать отчёт 070 в HTML](https://github.com/AdamCage/BoostPaths/releases/download/v0.43.0/BoostPaths-070.html)
+
+[070. PursuitPairBoost](research/070.md) · [Сравнение шести процедур](research/renew070/README.md) · [Вклад самого повтора](research/renew070/weight.md) · [Где теряются взаимодействия](research/renew070/recovery.md) · [Воспроизведение](research/renew070/reproduce.md)
+
+При одинаковом лимите CPU на 98 знакомых задачах PursuitPairBoost снизил среднюю Log Loss относительно Gate на 0,92%, относительно CatWide на 1,02%. Оба результата устойчивы на этой коллекции. Дополнительный выигрыш относительно базы без повтора мал, его интервал включает ноль. Для вывода о переносе нужны новые независимые источники.
+
+## Когда полезно повторно проверять пару?
+
+[069. ProbePairBoost](research/069.md) · [Сравнение на 98 таблицах](research/policy069/README.md) · [Алгоритм](research/policy069/model.md) · [Контрольные взаимодействия](research/policy069/controlled.md) · [Воспроизведение](research/policy069/reproduce.md)
+
+При 64 и 128 метках с равным лимитом CPU Probe снизил среднюю Log Loss относительно Gate на 0,85% и относительно CatWide на 0,79%. Для CatWide интервал включает ноль. Повтор полезен на специально заданных взаимодействиях. На знакомых таблицах с реальными ответами он не превзошёл отключение этой части алгоритма.
+
+## Переносится ли результат BlendPairBoost на новые задачи?
+
+[068. Внешняя проверка](research/068.md) · [46 таблиц при равном бюджете](research/confirm068/README.md) · [Вклад повторов](research/confirm068/mechanism.md) · [Ошибка на SLID](research/confirm068/case.md) · [Воспроизведение](research/confirm068/reproduce.md)
+
+При 64 и 128 метках BlendPairBoost снизил среднюю Log Loss относительно Gate на 1,04%. Для CatWide оценка снижения 0,52%, интервал включает ноль. Автоматическая проверка пар не превзошла постоянные стратегии. На 17 реестрах результат слабее, чем на остальных 29 таблицах.
+
+## Когда повторная проверка улучшает прогноз?
+
+[067. Выводы](research/067.md) · [52 задачи при равном бюджете](research/explore067/README.md) · [Механизм](research/explore067/mech.md) · [Ширина таблицы](research/explore067/width.md) · [API и проверка](research/explore067/reproduce.md)
+
+BlendPairBoost снизил среднюю Log Loss на 1,12% к Gate и на 1,48% к CatWide на 52 знакомых задачах вне пилота. Оба основных интервала ниже нуля. На этих таблицах почти весь выигрыш сохраняется без пар. На новых синтетических взаимодействиях повторная подгонка выбранной пары полезна. Внешняя проверка приведена в 068.
+
+## Помогает ли отложенная проверка пары?
+
+[066. Выводы](research/066.md) · [Равный бюджет](research/signal066/README.md) · [Новые источники](research/signal066/external.md) · [Эффект повторов](research/signal066/mech.md) · [API и проверка](research/signal066/reproduce.md)
+
+SignalPairBoost проверяет кандидатов на отложенных строках обучения и отдельно оценивает вес парного пути. На 13 новых задачах средняя Log Loss снизилась на 0,66% к Gate и на 1,23% к CatWide. Преимущество над обоими соперниками не подтверждено. Повторы полезны на сильных синтетических взаимодействиях. На новых таблицах основная прибавка сохраняется без пар.
+
+## Когда повторно показывать выигравшую пару?
+
+[065. Выводы](research/065.md) · [Общий бюджет](research/decision065/README.md) · [Перенос](research/decision065/external.md) · [Время повтора](research/decision065/timing.md) · [Модель и проверка](research/decision065/reproduce.md)
+
+DecisionPairBoost принимает решение на каждом шаге по совместному сигналу признаков и сроку следующей плановой проверки. При 64 и 128 метках на 93 знакомых задачах Log Loss снизилась на 0,94% к Gate и на 3,15% к CatPath. На 13 новых прикладных задачах преимущество над Gate и CatWide не подтверждено. На синтетических взаимодействиях при 128 метках адресный повтор полезен. На реальных данных его вклад в итоговый прогноз пока мал.
+
+## Может ли PairBoost сам выбирать повторный поиск?
+
+[064. Выводы](research/064.md) · [Сравнение при одном бюджете](research/auto064/README.md) · [Перенос](research/auto064/transfer.md) · [Повторяемость](research/auto064/precision_report.md) · [Модель и проверка](research/auto064/reproduce.md)
+
+PrefixPairBoost выбирает режим по внутренним прогнозам обучения. При 64 и 128 метках и лимите 1 CPU-с на 26 новых задачах за 18 разбиений средняя Log Loss ниже на 0,42% относительно Gate и на 0,61% относительно CatBoost с обучаемой смесью трёх горизонтов. Для второго сравнения интервал по задачам включает ноль. Усиленный GateFull немного впереди. Отдельная польза повтора на реальных таблицах пока не установлена.
+
+## Когда полезно повторно проверить пару признаков?
+
+[063. Решение](research/063.md) · [Научный отчёт](research/pair063/README.md) · [Протоколы](research/protocols/063.md) · [Модель и воспроизведение](research/pair063/reproduce.md)
+
+PairBoost совместно выбирает два порога и может повторно проверить победившую пару на следующем шаге. При 128 обучающих метках и 128 признаках повтор снизил Log Loss с 0,695 до 0,615 на XOR. На 42 известных задачах смесь PairGate получила 0,35270 против 0,35383 у Gate и 0,36018 у CatBoost с подбором и тремя семенами. На дополнительных делениях вклад пар относительно Gate остаётся неопределённым.
+
+## Когда полезно продолжать поиск после слабого разбиения?
+
+[062. Решение](research/062.md) · [Научный отчёт](research/gate062/README.md) · [Протоколы](research/protocols/062.md) · [Воспроизведение](research/gate062/reproduce.md)
+
+На двух генераторах с чистым взаимодействием Gate сохраняет полезные пары признаков. При 128 обучающих метках после калибровки выигрыш у ранней остановки составил 0,00681 и 0,00550 Log Loss. До калибровки Gate проиграл в обоих случаях. На 42 задачах разработки средняя разность после калибровки равна −0,00031, интервал включает ноль.
+
 ## Помогает ли поправка на выбор лучшего разбиения?
 
 [061. Обзор выпуска](research/061.md) · [Математика](research/maxbias/theory.md) · [Результаты](research/maxbias/README.md) · [Article draft](research/maxbias/paper.md) · [Релиз v0.42.0](https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0)
@@ -301,6 +359,15 @@
 | 059. Индивидуальные фазы бустинга | [Протоколы](research/protocols/059.md) | [Отчёт](research/059.md), [реализации](research/local_phase/reproduce.md), [результаты](results/059), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.40.0) |
 | 060. Поиск разбиений на малых выборках | [Протоколы](research/protocols/060.md) | [Отчёт](research/060.md), [реализация](src/boostpaths/search.py), [результаты](results/060), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.41.0) |
 | 061. Поправка на максимум оценок | [Протоколы](research/protocols/061.md) | [Отчёт](research/061.md), [реализация](src/boostpaths/maxbias.py), [результаты](results/061), [релиз](https://github.com/AdamCage/BoostPaths/releases/tag/v0.42.0) |
+| 062. Отложенный выбор глубины | [Протокол](research/protocols/062.md) | [Отчёт](research/062.md), [результаты](results/062/effects.csv), [ведомость](results/062/manifest.json) |
+| 063. Возврат к предыдущей паре | [Протокол](research/protocols/063.md) | [Отчёт](research/063.md), [результаты](results/063/effects.csv), [ведомость](results/063/manifest.json) |
+| 064. Автоматический допуск повтора | [Протокол](research/protocols/064.md) | [Отчёт](research/064.md), [результаты](results/064/effects.csv), [ведомость](results/064/manifest.json) |
+| 065. Выбор пары по локальному контрасту | [Протокол](research/protocols/065.md) | [Отчёт](research/065.md), [результаты](results/065/effects.csv), [ведомость](results/065/manifest.json) |
+| 066. Проверка сигнала на отложенных строках | [Протокол](research/protocols/066.md) | [Отчёт](research/066.md), [результаты](results/066/effects.csv), [ведомость](results/066/manifest.json) |
+| 067. BlendPairBoost на малых выборках | [Протокол](research/protocols/067.md) | [Отчёт](research/067.md), [результаты](results/067/effects.csv), [ведомость](results/067/manifest.json) |
+| 068. Внешняя проверка BlendPairBoost | [Протокол](research/protocols/068.md) | [Отчёт](research/068.md), [результаты](results/068/effects.csv), [ведомость](results/068/manifest.json) |
+| 069. Оценка полезности повтора | [Протокол](research/protocols/069.md) | [Отчёт](research/069.md), [результаты](results/069/effects.csv), [ведомость](results/069/manifest.json) |
+| 070. Повторный поиск по проекциям | [Протокол](research/protocols/070.md) | [Отчёт](research/070.md), [результаты](results/070/effects.csv), [ведомость](results/070/manifest.json) |
 | Дополнительный анализ с SHAP и без него | [Сравнение наборов](research/ablation.md), [время](research/lean.md) | [Полнота](results/ablation/metrics.csv), [замеры](results/lean-timing.json) |
 | Стоимость вычислений | [Описание замеров](research/benchmark.md) | [Медианы, квартильные интервалы и отдельные измерения](results/timing.json) |
 

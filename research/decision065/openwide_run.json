@@ -1,0 +1,17 @@
+{
+  "tag": "openwide",
+  "signature": "2a5be6ad6af5ced66373663540c825e89ea41e1fd6a0e427b31ef69ee1895bc3",
+  "workers": 16,
+  "methods": [
+    "Decision",
+    "DirectFresh",
+    "DirectAlways",
+    "DirectOff",
+    "Gate",
+    "GateFull",
+    "CatPath",
+    "CatWide"
+  ],
+  "jobs": 180,
+  "points": 31498
+}

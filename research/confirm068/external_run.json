@@ -1,0 +1,18 @@
+{
+  "tag": "external",
+  "signature": "7b5ea39b31eef69684a292f52b5250b3f29f3cb077e513ba50c1c5367e6da406",
+  "workers": 20,
+  "methods": [
+    "Blend",
+    "Fresh",
+    "Always",
+    "Off",
+    "Gate",
+    "GateFull",
+    "CatWide",
+    "CatPath",
+    "Signal"
+  ],
+  "jobs": 552,
+  "points": 63465
+}

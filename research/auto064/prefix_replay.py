@@ -1,0 +1,92 @@
+"""Refit exact recorded ensemble prefixes. Never claim clock repeatability."""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+import pandas as pd
+from inputs64 import HERE, ss
+from prefix_budget import KEYS, METHODS, digest, fit, stream_seed, warm
+from replicate64 import experiments
+
+
+def one(item):
+    j, table = item
+    meta, x, y, test, yt, folds, seed = ss.real(j)
+    checked = 0
+    exact = 0
+    worst = 0.0
+    for name in METHODS:
+        points = table.loc[table.model == name].sort_values("step")
+        prefix = np.zeros(len(test))
+        for _, r in points.iterrows():
+            assert all(meta[k] == r[k] for k in meta)
+            i = int(r.step)
+            if i == 0:
+                z = np.full(
+                    len(test), float(np.log((y.sum() + 0.5) / (len(y) - y.sum() + 0.5)))
+                )
+            else:
+                s = stream_seed(seed, i - 1)
+                assert r.member_seed == s
+                model = fit(name, x, y, folds, s)
+                assert r.policy == getattr(model, "policy_", "-")
+                prefix += model.decision_function(test)
+                z = prefix / i
+            ref = ss.study.metrics(yt, z)
+            for k, v in ref.items():
+                if np.isnan(v):
+                    assert np.isnan(r[k])
+                else:
+                    worst = max(worst, abs(v - r[k]))
+            assert worst < 1.0e-9, (name, meta["task"], worst)
+            checked += 1
+            exact += int(digest(z) == r.digest)
+    return checked, exact, worst
+
+
+def run(tag, workers, all_steps, subset):
+    z = pd.read_csv(HERE / (tag + "_curve.csv.gz"))
+    items = list(experiments(tag))
+    if not all_steps:
+        z = z[z.step <= 1]
+    if subset:
+        items = [j for j in items if j[2] == 0]
+    groups = {key: rows for key, rows in z.groupby(KEYS)}
+    total = exact = 0
+    worst = 0.0
+    with ProcessPoolExecutor(workers, initializer=warm) as pool:
+        for i, (cnt, hit, err) in enumerate(
+            pool.map(one, [(j, groups[j[:4]]) for j in items]), 1
+        ):
+            total += cnt
+            exact += hit
+            worst = max(worst, err)
+            if i % 108 == 0:
+                print(tag, i, total, exact, worst, flush=True)
+    print(
+        tag,
+        "splits",
+        len(items),
+        "points",
+        total,
+        "hash matches",
+        exact,
+        "max discrepancy",
+        worst,
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--subset", action="store_true")
+    p.add_argument(
+        "--tag",
+        default="prefix",
+        choices=("prefix", "further", "third", "precision1", "precision2"),
+    )
+    a = p.parse_args()
+    run(a.tag, a.workers, a.all, a.subset)

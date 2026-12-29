@@ -1,0 +1,15 @@
+{
+  "tag": "laws",
+  "signature": "c0cb83958e258b9aa3d8e557a2267d086c7c9f5dabe3a59f965e10189659935f",
+  "workers": 20,
+  "methods": [
+    "Pursuit",
+    "Off",
+    "Force",
+    "Probe",
+    "Gate",
+    "CatWide"
+  ],
+  "jobs": 240,
+  "points": 15546
+}

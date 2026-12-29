@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## When should boosting revisit a feature pair?
+
+[Studies 062–070](https://github.com/AdamCage/BoostPaths/releases/tag/v0.43.0) examine how to decide whether to revisit feature pairs using held-out predictions. In [study 070](research/070.md), [PursuitPairBoost](src/boostpaths/pursuitpair.py) revisits selected pairs with oblique and product thresholds. On 98 previously studied datasets with 64 or 128 training labels, it reduced mean log loss by 0.92% relative to Gate and 1.02% relative to CatWide, a calibrated CPU CatBoost procedure. The training CPU cap was one second for up to 64 features and three seconds otherwise.
+
+The gain relative to the same base with pair search disabled was 0.000104 in log loss, with a paired 95% interval crossing zero. Most of the observed gain over the two primary baselines was already present without pair search. Further validation on independent sources is needed.
+
+[Results](results/070/effects.csv) · [Study design](research/protocols/070.md) · [Mechanism](research/renew070/weight.md) · [Reproduction](research/renew070/reproduce.md) · [Scientific review of studies 001–061](research/review-061/README.md)
+
 ## Does correcting the maximum improve split selection?
 
 [Study 061](research/061.md) estimates the remaining optimism of the largest of several individually centered scores. [MaxBiasBoost](src/boostpaths/maxbias.py) permutes gradients jointly across candidates and uses the estimated bias to shrink Newton predictions toward shallower trees. On 12 additional UCI tasks with 128 labels, calibrated log loss averaged 0.32347 for Max, 0.32218 for the original FB and 0.32795 for internally tuned CatBoost. Both primary paired intervals included zero. On noise, the correction centered the first root approximately and overcorrected late in training.

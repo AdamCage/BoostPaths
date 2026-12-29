@@ -1,0 +1,13 @@
+{
+  "seed": 670707,
+  "histories": 96,
+  "workers": 4,
+  "fits": 2304,
+  "elapsed": 99.19527620007284,
+  "old_step_cpu_ns": 671875000,
+  "old_step_wall_ns": 689274300,
+  "fit_cpu_ns": 302640625000,
+  "fit_wall_ns": 304266793200,
+  "new_step_cpu_ns": 671875000,
+  "new_step_wall_ns": 769485100
+}

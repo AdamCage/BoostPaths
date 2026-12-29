@@ -1,0 +1,6 @@
+task,raw,eligible,complete,unique,conflicts,n,p,ones,sensitive,high,separation_before,separation_after,status,sha256
+nbi24,,,,,,,,,,,,,rights_unconfirmed,
+cfpb16,,,,,,,,,,,,,protocol_exclusion,
+rays,,,,,,,,,,,,,auth_required,
+nests,,,,,,,,,,,,,auth_required,
+laptop23,58710,49826,49826,45346,1062,3000,19,2319,0,0,0,0,include,ce71bad68ec42f2f6220e15253ed9aae78c37fb03c8bb964caeb9a5537fe9feb

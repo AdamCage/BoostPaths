@@ -1,0 +1,14 @@
+{
+  "tag": "cost",
+  "signature": "0363ab8a5af85cd12c08a77a37a48ae6e02376919a34c94eaeff58fbf8e572dd",
+  "workers": 16,
+  "methods": [
+    "PrefixPair",
+    "Fresh",
+    "Always",
+    "NoPair",
+    "GateBlend"
+  ],
+  "jobs": 744,
+  "points": 48013
+}
