@@ -4,9 +4,19 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
-## External evaluation and compressed explanations
+## Multivariate splits and external validation
 
-[34 new sources](research/143.md) · [Interactive report](results/143/Benchmark.html) · [Certificates](research/149.md) · [Reproduction](research/confirm143/reproduce.md)
+[Interactive example](results/157/Branches.html) · [Joint evaluation on 34 tasks](results/143/Benchmark.html) · [Large external panel](research/161.md) · [Replication 143–156](research/confirm143/reproduce.md) · [Code example and replication 157–164](research/duo157/reproduce.md)
+
+[DuoTableBoost](src/boostpaths/duo_table.py) allows a bivariate lookup to compete with scalar tests at any level of selected decision tables. Each parent can learn its own map for the chosen columns. Subsequent branches use the resulting partition. Five raw columns per table suffice for this design, limiting each exact grouped fixed-reference Shapley calculation to 32 coalitions per table.
+
+The [mechanism paper](research/order159/manuscript.md) gives a sharp log-loss floor under a four-field support constraint and a finite-sample certificate for selecting a particular pair. With five informative signs, adding a fifth ordinary level closed almost the entire gap. Adding four irrelevant signs gave the bivariate method a mean advantage of 0.02635 over this deeper control. The separate [compression paper](research/ranks149/manuscript.md) establishes sharp bounds for signed pairs of Shapley values and [an exact finite calculation](research/norm150/proof.md) through eight players.
+
+The [empirical paper](research/confirm143/manuscript.md) reports a different classifier, ConcentratedTableBoost, on 34 new binary tasks. It passed two of three predictive requirements and all nine automatic explanation criteria. The CatBoost comparison was inconclusive. The predictive conclusions were sensitive to removing 16 sources in a broad post hoc audit.
+
+On seven further sources with 1,314,401 rows, DuoTableBoost achieved mean log loss 0.223354 versus 0.236437 for CatBoost, 0.228505 for LightGBM and 0.227069 for XGBoost. None of the twelve requirements passed. Removing both wildfire registries reversed the mean comparisons against LightGBM and XGBoost. [StableDuoBoost](src/boostpaths/stable_duo.py), developed on that panel, improved mean log loss to 0.222631 and repeat agreement of the top three fields from 83.93% to 87.65%. Both external studies used shared numerical inputs and compared six paths per fit. The numbers of repeats per prediction and limits per path differed across studies. Neither joint hypothesis was established.
+
+In an additional [matched weighting control](research/164.md), all library fits also received the same entropy budget. The mean log loss of DuoTableBoost with entropy weighting was 0.222293. All three adjusted intervals included zero. LightGBM achieved the highest agreement of the top three fields at 94.49%.
 
 ## AdaptiveTableBoost and ConcentratedTableBoost
 
