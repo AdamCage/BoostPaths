@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 250. TemplateBoost and the cost of changing a Boolean split
+
+[Comparison on 25 sources](results/250/Review.html) · [Interactive example](results/250/Geometry.html) · [Manuscript PDF](output/pdf/TemplateBoost.pdf) · [Proof and results](research/common250/theory.md) · [Related work](research/common250/related.md) · [Model](src/boostpaths/common_paths/model.py) · [Reproduction](research/common250/reproduce.md)
+
+A single configuration of the common rule from 249 wins 15, 17 and 18 sources against CatBoost, LightGBM and XGBoost. It has lower mean log loss and meets both explanation requirements in that setting. Under a common CPU limit XGBoost has lower mean loss and greater signed stability. None of the primary sign tests passes the Holm adjustment.
+
+TemplateBoost allows local edits to a shared truth table. At price two it trails the common rule on average. We prove a sharp bound on the number of affine pieces of the fixed-level value function and supply an [exact certificate](research/common250/proof.py). The study includes a native [Interaction Forests comparison](research/common250/forest.md), two search passes and a replay of all 1,410 validation incumbents. Run `python -BS research/common250/verify.py` to check the archived results without source data.
+
 ## 249. SharedBoost and a common Boolean split per level
 
 [Explore 22 sources](results/249/Review.html) · [Interactive split selection](results/249/Geometry.html) · [Paper](output/pdf/SharedBoost.pdf) · [Proofs](research/shared249/theory.md) · [Prior work](research/shared249/related.md) · [Estimator](src/boostpaths/shared_paths/model.py) · [Replication](research/shared249/reproduce.md)

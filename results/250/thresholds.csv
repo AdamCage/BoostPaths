@@ -1,0 +1,15 @@
+rule,rival,test,start,radius,num,den,inclusive
+cpu,catboost,negative,1,0.6380952380952,67,105,1
+cpu,catboost,majority,1,0.5145631067961,53,103,1
+cpu,lightgbm,negative,1,0.8251366120219,151,183,0
+cpu,lightgbm,majority,1,0.2326203208556,87,374,0
+cpu,xgboost,negative,0,0.3846153846154,5,13,0
+cpu,xgboost,majority,1,0.5384615384615,7,13,0
+five,catboost,negative,1,0.3406998158379,185,543,1
+five,catboost,majority,0,0.06761565836299,19,281,0
+five,lightgbm,negative,1,0.8251366120219,151,183,0
+five,lightgbm,majority,1,0.7922987164527,679,857,0
+five,xgboost,negative,0,0.675,27,40,0
+five,xgboost,majority,1,0.6153846153846,8,13,0
+five,iforest,negative,1,,,,
+five,iforest,majority,1,,,,

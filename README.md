@@ -2,6 +2,14 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 250. TemplateBoost и цена изменения формы разбиения
+
+[Сравнение на 25 источниках](results/250/Review.html) · [Интерактивный выбор условий](results/250/Geometry.html) · [Отчёт](research/250.md) · [Рукопись PDF](output/pdf/TemplateBoost.pdf) · [Доказательство](research/common250/theory.md) · [Модель](src/boostpaths/common_paths/model.py) · [Как повторить](research/common250/reproduce.md)
+
+Общее условие `common` из 249 при одной настройке выигрывает у CatBoost, LightGBM и XGBoost на 15, 17 и 18 задачах из 25. Средняя Log Loss ниже, оба заданных показателя объяснений лучше. При общем лимите CPU XGBoost опережает `common` по средней потере и устойчивости. После поправки Холма статистического подтверждения нет.
+
+TemplateBoost разрешает узлам менять общий шаблон по цене за ячейку. При цене 2 он уступает `common` по средней потере. Для фиксированного уровня получена точная граница числа участков пути штрафа и [проверяемый пример](research/common250/proof.py), достигающий её. Отдельно проверен [Interaction Forests](research/common250/forest.md). Две серии подбора и повторное обучение всех 1 410 валидационных победителей совпали по проверяемым численным результатам. Проверка готовых материалов без данных — `python -BS research/common250/verify.py`.
+
 ## 249. SharedBoost и парное условие на весь уровень
 
 [Сравнение на 22 источниках](results/249/Review.html) · [Интерактивный выбор XOR и порога](results/249/Geometry.html) · [Отчёт](research/249.md) · [Рукопись PDF](output/pdf/SharedBoost.pdf) · [Доказательства](research/shared249/theory.md) · [Модель](src/boostpaths/shared_paths/model.py) · [Как повторить](research/shared249/reproduce.md)
