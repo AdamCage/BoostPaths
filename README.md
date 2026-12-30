@@ -2,6 +2,44 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## CompactBoostSix. Точные вклады признаков и проверка на 30 задачах
+
+[Интерактивный отчёт](results/090/CompactBoostSix.html) · [Классификатор](src/boostpaths/compact_six.py) · [Черновик статьи](research/compact085/manuscript.md) · [Математика](research/compact085/method.md) · [Сопоставление с литературой](research/compact085/related.md) · [Воспроизведение](research/compact085/reproduce.md)
+
+CompactBoost обучает деревья, разреженные проекции, нейроны и произведения пороговых функций до четвёртого порядка. На поисковых шагах алгоритм одновременно выбирает, сколько оставить от дерева и сколько добавить от одной поправки. Каждый нелинейный член использует ограниченное число столбцов. В результате модель вычисляет **точные групповые значения Шепли для разности логитов с заданной опорой**.
+
+| Средняя Log Loss ↓ | CompactBoost | PulseBoost | CatBoost | LightGBM | XGBoost |
+|---|---:|---:|---:|---:|---:|
+| [088. Первичная проверка, по два пути](research/088.md) | 0,381872 | **0,380123** | 0,387536 | 0,386941 | 0,386937 |
+| [090. Те же 30 задач, по шесть путей](research/090.md) | 0,381167 | **0,379287** | 0,387455 | 0,386160 | 0,387181 |
+| [092. Новые строки четырёх крупных источников, по шесть путей](research/092.md) | 0,314567 | 0,315076 | **0,310586** | 0,311208 | 0,311071 |
+
+В [первичной проверке](results/088/CompactBoost.html) преимущество CompactBoost по заданному критерию установлено только над LightGBM. В дополнительном сравнении с шестью конфигурациями у каждого метода выигрыш относительно библиотек составил 1,29–1,62%. У CompactBoostSix лучший средний ранг. [Значительная часть выигрыша приходится на небольшие таблицы](research/usage090/robustness.md). На 376 523 новых строках из четырёх источников по среднему Log Loss лидирует CatBoost.
+
+При [сопоставимом подборе](research/095.md) пройдены четыре из девяти проверок объяснений с допуском три процентных пункта. Устойчивость ведущей тройки признаков после переобучения остаётся открытым вопросом. В [48 проверках полным перебором](research/093.md) максимальное расхождение встроенных вкладов составило 2,49 × 10⁻¹⁴.
+
+~~~python
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from boostpaths.compact_six import CompactBoostSix
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=7
+)
+model = CompactBoostSix(random_state=7).fit(X_train, y_train)
+probability = model.predict_proba(X_test)[:, 1]
+base, effects = model.explain(X_test, reference=X_train[0])
+np.testing.assert_allclose(base + effects.sum(axis=1), model.decision_function(X_test), atol=1e-10)
+~~~
+
+Поддерживаются бинарная классификация и конечные числовые матрицы. В примере внутреннее разбиение стратифицировано. Для групп и временных рядов укажите `validation_indices` в методе `fit`. В 090 использовано явное разбиение по совпадающим профилям. При кодировании категорий передайте в `explain` массив `groups` с общим номером для индикаторов одного поля.
+
+* [085. Архитектура и выбор версии](research/085.md) · [086. Сравнение компонентов](research/086.md) · [087. Объяснения двух путей](research/087.md)
+* [089. Что дают подвижные пороги](research/089.md) · [091. Теорема об одном проходе и контрпример](research/091.md) · [094. Оценка листьев на крупных выборках](research/094.md)
+* [Программа научных работ и ограничения](research/compact085/publication.md)
+
 ## PulseBoost. Когда стоит дополнить дерево
 
 [Интерактивный отчёт](results/081/PulseBoost.html) · [Новые данные](research/078.md) · [Код](src/boostpaths/pulse.py) · [Математика](research/fast076/method.md) · [Черновик статьи](research/fast076/manuscript.md) · [Перспективы публикаций](research/fast076/publication.md) · [Воспроизведение](research/fast076/reproduce.md)

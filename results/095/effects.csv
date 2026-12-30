@@ -1,0 +1,10 @@
+metric,competitor,tasks,complete,harm,upper,critical,worse,better,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp
+fraction90,catboost,20,True,-0.0271869582116,0.00349352459136,2.81272763443,5,14,wine,0.0377604166667,False,True,True,True,True
+fraction90,lightgbm,20,True,0.0158647515485,0.0416459712701,2.81272763443,14,5,rice,0.0915178571429,False,False,False,False,True
+fraction90,xgboost,20,True,0.0021527195588,0.0305916702623,2.81272763443,11,8,rice,0.0580357142857,False,False,False,False,True
+top3,catboost,20,True,-0.0119791666667,0.0462819916951,2.81272763443,9,9,ionosphere,0.135416666667,False,False,False,False,True
+top3,lightgbm,20,True,0.0239583333333,0.069700532132,2.81272763443,11,7,wdbc,0.177083333333,False,False,False,False,False
+top3,xgboost,20,True,0.00260416666667,0.049746060057,2.81272763443,11,7,ionosphere,0.125,False,False,False,False,True
+mask_win,catboost,20,True,-0.010498046875,0.0172392013219,2.81272763443,6,14,retinopathy,0.119018554688,False,False,True,True,True
+mask_win,lightgbm,20,True,-0.004248046875,0.017999199663,2.81272763443,7,13,retinopathy,0.088623046875,False,False,True,True,True
+mask_win,xgboost,20,True,-0.00451049804688,0.0167331558263,2.81272763443,7,13,retinopathy,0.09375,False,False,True,True,True

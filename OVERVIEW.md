@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## CompactBoost and CompactBoostSix
+
+[Interactive results](results/090/CompactBoostSix.html) · [Binary classifier](src/boostpaths/compact_six.py) · [Working paper](research/compact085/manuscript.md) · [Training and exact grouped attributions](research/compact085/method.md) · [Prior work](research/compact085/related.md) · [Recovery theorem](research/recovery091/theory.md) · [Replication](research/compact085/reproduce.md)
+
+CompactBoost trains bounded-support nonlinear corrections alongside symmetric trees. The public six-path estimator reproduces all 90 outer splits of [experiment 090](research/090.md) when given the same validation indices. It computes exact logit-scale Shapley values for a fixed reference row and a user-defined grouping of columns.
+
+In the primary two-path comparison on 30 additional tasks, only the contrast against LightGBM met the prespecified superiority rule. With six configurations per method on the same panel, mean log loss fell to 0.381167 for CompactBoostSix, compared with 0.387455 for CatBoost, 0.386160 for LightGBM and 0.387181 for XGBoost. PulseBoost had the lowest mean loss at 0.379287. The six-path results are exploratory. CatBoost led on three of [four larger cohorts](research/092.md). Four of [nine matched explanation checks](research/095.md) met the three-point tolerance. Refit stability remains unresolved.
+
 ## PulseBoost
 
 [Paper draft](research/fast076/manuscript.md) · [Method and proofs](research/fast076/method.md) · [Classifier](src/boostpaths/pulse.py) · [Offline viewer](results/081/PulseBoost.html) · [Reproduction](research/fast076/reproduce.md)

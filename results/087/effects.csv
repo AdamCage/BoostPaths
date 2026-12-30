@@ -1,0 +1,16 @@
+metric,competitor,tasks,complete,harm,upper,critical,worse,better,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp
+fraction90,pulse,20,True,-0.0364527816022,-0.000642240647465,3.04472144249,6,14,taiwan,0.0129076086957,True,True,True,True,True
+fraction90,trees,20,True,-0.0102396108565,0.0150583725248,3.04472144249,9,11,wine,0.0260416666667,False,False,True,True,True
+fraction90,catboost,20,True,-0.0310508496035,0.00609134876695,3.04472144249,6,14,wine,0.04296875,False,True,True,True,True
+fraction90,lightgbm,20,True,0.0171934528462,0.048783099842,3.04472144249,14,6,rice,0.122767857143,False,False,False,False,True
+fraction90,xgboost,20,True,-0.00101174644248,0.0294075941649,3.04472144249,12,8,shoppers,0.0559895833333,False,False,False,True,True
+top3,pulse,20,True,0.00885416666667,0.0442219969725,3.04472144249,10,6,retinopathy,0.114583333333,False,False,False,False,True
+top3,trees,20,True,0.0208333333333,0.0527156702295,3.04472144249,11,6,liver,0.135416666667,False,False,False,False,False
+top3,catboost,20,True,-0.00572916666667,0.0307585713218,3.04472144249,5,11,liver,0.114583333333,False,False,False,False,True
+top3,lightgbm,20,True,0.0130208333333,0.0613330838503,3.04472144249,10,6,shoppers,0.114583333333,False,False,False,False,False
+top3,xgboost,20,True,0.0135416666667,0.0595080565233,3.04472144249,12,7,ionosphere,0.166666666667,False,False,False,False,False
+mask_win,pulse,20,True,-0.0186096191406,0.0109297123561,3.04472144249,7,13,dropout,0.0186767578125,False,False,True,True,True
+mask_win,trees,20,True,0.00223999023438,0.018535827985,3.04472144249,10,10,liver,0.047119140625,False,False,True,True,True
+mask_win,catboost,20,True,-0.00958251953125,0.0159357131367,3.04472144249,7,13,retinopathy,0.068115234375,False,False,True,True,True
+mask_win,lightgbm,20,True,0.00275268554688,0.0244359846303,3.04472144249,11,9,wine,0.0653076171875,False,False,False,True,True
+mask_win,xgboost,20,True,-0.00629272460937,0.0129884631414,3.04472144249,7,13,retinopathy,0.05419921875,False,False,True,True,True
