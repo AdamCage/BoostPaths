@@ -1,0 +1,7 @@
+rival,test,start,radius,num,den,inclusive
+catboost,negative,0,0.06407766990291,33,515,0
+catboost,majority,0,0.06407766990291,33,515,0
+lightgbm,negative,1,0.3734335839599,149,399,0
+lightgbm,majority,1,0.3483146067416,31,89,0
+xgboost,negative,1,0.5238095238095,11,21,0
+xgboost,majority,1,0.08926261319534,69,773,1

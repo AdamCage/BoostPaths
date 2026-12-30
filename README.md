@@ -2,6 +2,14 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 249. SharedBoost и парное условие на весь уровень
+
+[Сравнение на 22 источниках](results/249/Review.html) · [Интерактивный выбор XOR и порога](results/249/Geometry.html) · [Отчёт](research/249.md) · [Рукопись PDF](output/pdf/SharedBoost.pdf) · [Доказательства](research/shared249/theory.md) · [Модель](src/boostpaths/shared_paths/model.py) · [Как повторить](research/shared249/reproduce.md)
+
+На одной настройке у SharedBoost 13 побед из 22 над CatBoost, 15 над LightGBM и 18 над XGBoost по Log Loss. После поправки Холма значимо только последнее сравнение. При общем лимите CPU получены 11, 12 и 13 побед. Совместное требование по качеству и устойчивости объяснений не выполнено.
+
+При росте дерева вариант `common` может заменить обычное условие целого уровня одной парной функцией. У него наименьшая средняя потеря 0,490227. Прямые сравнения этого контроля с библиотеками проведены после просмотра. В отчёте также разобрано, когда изменение измеренной стоимости поиска меняет вывод. Проверка готового выпуска — `python -BS research/shared249/verify.py`.
+
 ## 248. PooledBoost и локальные исключения из общего порога
 
 [Сравнение на 18 источниках](results/248/Review.html) · [Интерактивный выбор порога](results/248/Geometry.html) · [Отчёт](research/248.md) · [Рукопись PDF](output/pdf/PooledBoost.pdf) · [Доказательства](research/pooled248/theory.md) · [Модель](src/boostpaths/pooled_paths/model.py) · [Как повторить](research/pooled248/reproduce.md)

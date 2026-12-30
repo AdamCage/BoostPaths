@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 249. SharedBoost and a common Boolean split per level
+
+[Explore 22 sources](results/249/Review.html) · [Interactive split selection](results/249/Geometry.html) · [Paper](output/pdf/SharedBoost.pdf) · [Proofs](research/shared249/theory.md) · [Prior work](research/shared249/related.md) · [Estimator](src/boostpaths/shared_paths/model.py) · [Replication](research/shared249/reproduce.md)
+
+With one configuration, the shared-axis estimator wins on 13, 15 and 18 of 22 sources against CatBoost, LightGBM and XGBoost by log loss. Only the last contrast survives Holm adjustment. A common CPU limit gives 11, 12 and 13 wins. Joint performance and explanation criteria fail.
+
+The `common` control can replace an entire level with one corner or XOR rule. Its mean loss of 0.490227 is the lowest in the panel. Its direct comparisons with the libraries are exploratory. We also derive the exact sensitivity of a common search budget to multiplicative changes in measured costs. Verify the archive with `python -BS research/shared249/verify.py`.
+
 ## 248. PooledBoost and local exceptions to a shared cut
 
 [Explore the results](results/248/Review.html) · [Interactive example](results/248/Geometry.html) · [Paper](output/pdf/PooledBoost.pdf) · [Derivation](research/pooled248/theory.md) · [Related work](research/pooled248/related.md) · [Estimator](src/boostpaths/pooled_paths/model.py) · [Replication](research/pooled248/reproduce.md)

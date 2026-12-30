@@ -1,0 +1,23 @@
+# 249. Where the proposed contributions begin
+
+[Manuscript](theory.md) · [Benchmark plan](plan.md) · [Previous review](../pooled248/related.md) · [Implementation](../../src/boostpaths/shared_paths/kernel.py)
+
+## Split sharing and the Boolean family
+
+[CatBoost, `4](https://arxiv.org/pdf/1706.09516#page=6) describes the symmetry constraint in which nodes on a level share one test. [Kohavi and Li](https://ijcai.org/proceedings/1995/0139.pdf) discuss common feature order and [Lou and Obukhov](https://yinlou.github.io/papers/lou-kdd17.pdf) revisit oblivious trees by backfitting. Our first configuration retains a common threshold, permits stopping and scores separate curvature-centered jumps in the surviving parents. The estimator itself was selected for replication after study 248. We verify its new streaming implementation by matching all 54 archived fits.
+
+[Hornung and Boulesteix, Interaction Forests](https://doi.org/10.5282/UBM%2FEPUB.75269) supply the closest split vocabulary. Their [seven diagrams](https://www.en.ibe.med.uni-muenchen.de/mitarbeiter/mitarbeiter/hornung/vortraege/hornung_roes2021.pdf#page=4) cover two main effects, four corners and a diagonal partition. For two binary tests these exhaust nonconstant two-way partitions up to branch reversal. XOR is already in this family. The experiments should preclude a novelty claim for the masks themselves. An important missing empirical baseline is an implementation of Interaction Forests with appropriate tuning.
+
+[JointBoost](https://www.cs.ubc.ca/~murphyk/Papers/jointBoostPami07.pdf#page=5) studies a subset of classes sharing a stump. [Multi-task boosting](https://www.cs.columbia.edu/~pks2103/pubs/multiboost.pdf#page=4) compares shared and task-specific additions. Here the subset consists of current tree parents. For one common interaction the gain over the best shared axis equals a sum of thresholded parent improvements less one opening cost. Each jump can have its own sign. Consequently, membership needs one pass once the anchor and offer are fixed. The search over alternative anchors is deliberately incomplete. The common variant removes parent choice to test the stronger symmetry constraint.
+
+## Tree regularization and explanations
+
+[Agarwal et al., `3](https://proceedings.mlr.press/v162/agarwal22b/agarwal22b.pdf#page=4) relate hierarchical shrinkage to regularization on orthogonal stumps. The weighted contrast here is constructed at the current Newton step and used during split selection. Study [248](../248.md) already used the basis, with a coupling penalty in its primary procedure. The penalty toward the initial logit in 249 is separate from the ridge on coefficients within one tree. Its specific scale is an experimental choice.
+
+[TreeSHAP](https://arxiv.org/abs/1802.03888) and [GPUTreeShap](https://arxiv.org/abs/2010.13972) motivate exact tree-path calculations. [Covert, Lundberg and Lee](https://jmlr.org/papers/v22/20-1316.html) distinguish removal operations for prediction explanations. Here groups of coded columns are replaced together against actual training rows. Both inputs to a Boolean gate must be considered jointly when computing the game. The implementation and the stability criterion are inherited from studies [246](../capped246/checks.md) and [247](../guarded247/checks.md). This comparison tests a specific definition of stability. Correlated fields and unphysical replacement profiles remain limitations.
+
+## Comparing finite searches
+
+[Dolan and Moré](https://arxiv.org/abs/cs/0102001) characterize solver performance through profiles of relative cost. [Tušar, Hansen and Brockhoff](https://dis.ijs.si/tea/Publications/Tusar17Anytime.pdf) explain the difficulty of reading an anytime trajectory when an algorithm depends on its total budget. Our candidate order is fixed before the budget calculation. [Bischl et al.](https://doi.org/10.1002/widm.1484) review choices and pitfalls in hyperparameter optimization. The finite proposals here give no guarantee of optimal tuning.
+
+Our narrow methodological question concerns a budget computed from the same uncertain clocks that decide which prefixes fit. One method has to attain the cap even if it is outside the pair being compared. The exact feasibility result covers ties, a possible zero cap and the distinction between an open and closed transition. This supports an audit of a specified selection policy. It neither models system noise probabilistically nor estimates its magnitude. Independent replication and a wider review of interval analysis and algorithm comparison would be required before a priority claim.

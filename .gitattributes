@@ -9,6 +9,7 @@ output/pdf/GateAngles.pdf binary
 output/pdf/RelayBoost.pdf binary
 output/pdf/GuardBoost.pdf binary
 output/pdf/PooledBoost.pdf binary
+output/pdf/SharedBoost.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text
