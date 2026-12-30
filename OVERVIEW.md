@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 252. CycleBoost and the robustness of pair splits
+
+[18-task comparison](results/252/Review.html) · [Interactive exchange game](results/252/Cycles.html) · [Manuscript](research/gate252/theory.md) · [PDF](output/pdf/CycleBoost.pdf) · [Estimator](src/boostpaths/cycle_paths/model.py) · [Reproduction](research/gate252/reproduce.md)
+
+CycleBoost asks whether a pair split still beats its axis when label exchanges preserve both one-bit tables. A single level-wide minimax problem gives the adoption test and the protected jumps. The manuscript proves a sharp upper bound on the value of refitting after the exchanges.
+
+At one configuration CycleBoost wins **14, 18 and 17** of the 18 binary TabArena tasks against CatBoost, LightGBM and XGBoost by log loss. All three pass Holm adjustment within this family. Averaging all six settings yields nine wins and nine losses against CatBoost. The joint criterion for predictive quality and explanations fails. An incremental gain over the nominal pair learner remains unproven.
+
+```powershell
+python -BS research/gate252/verify.py
+```
+
 ## 251. CornerVote and the stability of validation winners
 
 [31-source comparison](results/251/Review.html) · [Weight transfer demonstration](results/251/Transfer.html) · [Russian report](research/251.md) · [English manuscript](output/pdf/CornerVote.pdf) · [Proofs](research/corner251/theory.md) · [Estimator](src/boostpaths/corner_paths/ensemble.py) · [Replication](research/corner251/reproduce.md)
