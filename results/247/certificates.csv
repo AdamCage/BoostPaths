@@ -1,0 +1,4 @@
+regime,n,infinite,at_center,contrasts,crossing,solved,zero_stable,zero_failure,zero_uncertain,unit_stable,unit_failure,unit_uncertain
+original,576,263,576,32256,1106,792,499,77,0,435,141,0
+preserve,576,140,301,558576,21378,1021,263,313,0,230,346,0
+free,576,90,184,548352,23059,520,163,413,0,145,431,0

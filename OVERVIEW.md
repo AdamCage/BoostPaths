@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 247. GuardBoost and the cost of changing an explanation
+
+[Explore the results](results/247/Review.html) · [Try a mixture](results/247/Triangle.html) · [English manuscript](output/pdf/GuardBoost.pdf) · [Derivations](research/guarded247/theory.md) · [Related work](research/guarded247/related.md) · [Full report](research/247.md) · [Model](src/boostpaths/guarded_paths/model.py) · [Reproduction](research/guarded247/reproduce.md)
+
+The primary single-path replication fails. Flat wins on 20 of 24 sources against LightGBM, 18 against XGBoost and five against CatBoost. A few large losses leave Flat slightly behind XGBoost on mean log loss. CatBoost leads.
+
+GuardBoost pools three stopped paths against paired validation label exchanges. It improves on its first path on 15 sources and ties nine after averaging three splits per source. It regresses on two of 72 individual splits. Uniform logit averaging achieves lower mean loss. GuardBoost retains more signed top-three sets at a fixed background mean but needs more fields for 90 percent of attribution mass than LightGBM and XGBoost.
+
+Run `python -BS research/guarded247/verify.py` to check both records, eleven CSV tables, the additional blocking analysis, two interactive pages and tables in both reports.
+
 ## 246. What changes below the first two-field split?
 
 [Explore one prediction](results/246/Relay.html) · [Compare CPU budgets](results/246/Budget.html) · [English manuscript](output/pdf/RelayBoost.pdf) · [Derivations](research/capped246/theory.md) · [Results](research/246.md) · [Model](src/boostpaths/capped_paths/model.py) · [Reproduction](research/capped246/reproduce.md)
