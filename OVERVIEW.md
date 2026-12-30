@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 243. CanopyBoost and sharp bounds for binary splits
+
+[Try the fitted model](results/243/Canopy.html) · [Explore the bound](results/243/Envelope.html) · [English draft](output/pdf/BinarySplits.pdf) · [Proofs](research/canopy243/theory.md) · [Study](research/243.md) · [Model](src/boostpaths/canopy_paths/model.py) · [Reproduction](research/canopy243/reproduce.md)
+
+At each node, a threshold competes with four corners and a diagonal on a two-feature grid. On three new numerical tasks CanopyBoost beat its axis-only control three times and the libraries in eight of nine comparisons. Its mean log loss was 0.220680 against 0.221147 for LightGBM. Removing Year reverses that ordering. On the separate development task Jannis the primary method ranked last. The paper derives sharp bounds on within-node dispersion under regularized score constraints. The estimator returns exact grouped Shapley values for the logit relative to a reference.
+
 ## 242. Entropy-constrained logit ensembles from finite tuples
 
 [Compare 108 tasks](results/242/Compare.html) · [Interactive example](results/242/Tuples.html) · [English draft](output/pdf/TupleWeights.pdf) · [Proofs](research/paired242/theory.md) · [Study](research/242.md) · [Model](src/boostpaths/paired_paths/model.py) · [Reproduction](research/paired242/reproduce.md)
