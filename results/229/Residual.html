@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoostPaths · 229 · Поиск скрытого правила</title><style>
+*{box-sizing:border-box}body{margin:0;color:#163043;background:#f0f3f2;font:16px/1.45 'Segoe UI',sans-serif}
+header{background:#123245;color:#fff;border-top:5px solid #52c5aa}header div,main{max-width:1080px;margin:auto;padding:21px 30px}
+small{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#136b63}
+header small{color:#8edfc8}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);line-height:1.3;margin-top:3px}
+input{position:absolute;opacity:0;width:1px;height:1px}nav{display:flex;flex-wrap:wrap;gap:6px}
+label{cursor:pointer;border:1px solid #bdcecc;border-radius:20px;padding:7px 17px;font-weight:600;background:white;font-size:15px}
+label:hover{border-color:#136b63}section{display:none}.hero{display:flex;gap:45px;padding:22px 0;align-items:center}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.18;margin:5px 0 9px}aside{min-width:215px;text-align:center;color:#136b63;
+font-size:14px;border-left:1px solid #baccce;padding-left:22px}
+em{display:block;font:600 43px/1.2 'Segoe UI',sans-serif;letter-spacing:-1px}.twins aside{color:#ac4724}
+.box{padding:16px 21px;background:white;border-radius:10px;border:1px solid #d5dfdf}
+.box p,.hint,.scale{color:#456070;font-size:14px}.hint{margin:9px 1px 15px}
+.row{display:grid;grid-template-columns:186px 1fr 293px;gap:14px;align-items:center;min-height:31px;font-size:15px}
+.row code{text-align:right;font:14px Consolas,monospace;white-space:nowrap}.axis{position:relative;height:100%;
+background:linear-gradient(to right,#f1f8f6 50%,#f8f6f2 50%)}
+.axis:before{content:'';position:absolute;left:50%;height:100%;border-left:1px dashed #829597}
+.row b,.row i{position:absolute;top:50%;background:#687980;height:3px;transform:translateY(-50%)}
+.row i{width:11px;height:11px;border-radius:100%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px white}
+.yes b,.yes i{background:#007566}.no b,.no i{background:#bd4a26}
+.scale{font-size:13px;margin:4px 0;text-align:right}.scale div{display:flex;justify-content:space-between}
+.scale strong{position:absolute;left:50%;transform:translateX(-50%)}.scale div{position:relative}
+table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:5px 9px;text-align:right;border-bottom:1px solid #e6eaeb}th:first-child{text-align:left}
+thead{color:#456070;font-size:14px}.scroll{overflow:auto;padding:7px 10px}.residual{background:#e2f5ee;color:#005f53;font-weight:700}
+.note{padding:14px 20px;background:#dce7ea;border-left:4px solid #214760;font-weight:600}
+footer{font-size:13px;color:#496575;margin-top:18px}
+@media(max-width:860px){.hero{display:block}.row{grid-template-columns:1fr;gap:1px;margin:9px 0;font-weight:600}
+aside{border:0;text-align:left;padding:10px 0 0}em{font-size:28px;display:inline;margin-right:10px}
+.axis{height:20px}.scale>span{display:none}.scale{margin-bottom:0}.row code{text-align:left;font-size:13px}
+main,header div{padding:15px}.box{padding:11px}.row.scale{min-height:16px}
+label{font-size:14px;padding:6px 10px}.hero{padding:18px 0}body{font-size:15px}}
+@media print{body{background:white;print-color-adjust:exact}header,nav,footer{display:none}
+section{display:block;break-after:page}main{padding:0}table{font-size:12px}thead{font-size:11px}
+.row{grid-template-columns:152px 1fr 245px;font-size:13px;gap:6px}.row code{font-size:11px}}
+#dominant:checked~section.dominant{display:block}#dominant:checked~nav .dominant{background:#136b63;color:white;border-color:#136b63}#dominant:focus-visible~nav .dominant{outline:3px solid #d79a2e}#mixed:checked~section.mixed{display:block}#mixed:checked~nav .mixed{background:#136b63;color:white;border-color:#136b63}#mixed:focus-visible~nav .mixed{outline:3px solid #d79a2e}#twins:checked~section.twins{display:block}#twins:checked~nav .twins{background:#136b63;color:white;border-color:#136b63}#twins:focus-visible~nav .twins{outline:3px solid #d79a2e}#real:checked~section.real{display:block}#real:checked~nav .real{background:#136b63;color:white;border-color:#136b63}#real:focus-visible~nav .real{outline:3px solid #d79a2e}</style></head>
+<body><header><div><small>BoostPaths &nbsp; / &nbsp; Эксперимент 229</small>
+<h1>Когда сильный признак мешает найти скрытое правило</h1></div></header>
+<main><input id="dominant" type="radio" name="case" checked><input id="mixed" type="radio" name="case" ><input id="twins" type="radio" name="case" ><input id="real" type="radio" name="case" ><nav aria-label="Сценарий"><label for="dominant" class="dominant">Один сильный признак</label><label for="mixed" class="mixed">Без доминирования</label><label for="twins" class="twins">Два сильных</label><label for="real" class="real">Реальные задачи</label></nav><section class="dominant"><div class="hero"><div><small>Основной сценарий · Один сильный признак</small>
+    <h2>Восстановлены все шесть полей</h2><p>Из поиска убран один признак с сильным собственным эффектом. Деревья по-прежнему могут его использовать. Прежняя версия пропустила нужную пару во всех 24 случаях.</p></div><aside><em>24 / 24</em>полных восстановлений</aside></div>
+    <div class="box"><h3>Разность потерь с каждым соперником</h3>
+    <p>Из потери ResidualRouteBoost вычтена потеря указанного метода.</p>
+    <div class="row scale"><span></span><div><span>Лучше ←</span><strong>0</strong><span>→ Хуже</span></div>
+    <span>Среднее и интервал</span></div><div class="row na"><span>Только исключение</span>
+          <div class="axis"><b style="left:48.3935%;width:2.5415%"></b>
+          <i style="left:49.6642%"></i></div><code>−0,00039 &nbsp;[−0,00188 … +0,00109]</code></div><div class="row yes"><span>CompetingRouteBoost</span>
+          <div class="axis"><b style="left:13.3785%;width:11.9763%"></b>
+          <i style="left:19.3666%"></i></div><code>−0,03583 &nbsp;[−0,04284 … −0,02883]</code></div><div class="row yes"><span>ScalePathBoost</span>
+          <div class="axis"><b style="left:3.0642%;width:3.2780%"></b>
+          <i style="left:4.7032%"></i></div><code>−0,05299 &nbsp;[−0,05490 … −0,05107]</code></div><div class="row yes"><span>CatBoost</span>
+          <div class="axis"><b style="left:2.0000%;width:4.2494%"></b>
+          <i style="left:4.1247%"></i></div><code>−0,05366 &nbsp;[−0,05615 … −0,05118]</code></div><div class="row yes"><span>LightGBM</span>
+          <div class="axis"><b style="left:2.2983%;width:3.9757%"></b>
+          <i style="left:4.2862%"></i></div><code>−0,05347 &nbsp;[−0,05580 … −0,05115]</code></div><div class="row yes"><span>XGBoost</span>
+          <div class="axis"><b style="left:2.0494%;width:3.5724%"></b>
+          <i style="left:3.8356%"></i></div><code>−0,05400 &nbsp;[−0,05609 … −0,05191]</code></div></div><p class="hint">24 общих семени. Парные t-интервалы с поправкой Бонферрони на 12 сравнений внутри закона. Основной сценарий задан до расчётов.</p><div class="box scroll"><table><thead><tr><th>Модель</th>
+    <th>Риск ↓</th><th>По меткам ↓</th><th>Ошибка ↓</th><th>Точная* ↓</th><th>Поля ↑</th><th>CPU, с</th></tr></thead><tbody><tr class="residual"><th>ResidualRouteBoost</th><td>0,429345</td><td>0,4287</td><td>2,1746</td><td>2,0068</td><td>24/24</td><td>4,74</td></tr><tr class="exclude"><th>Только исключение</th><td>0,429738</td><td>0,4290</td><td>2,1910</td><td>2,0230</td><td>24/24</td><td>4,72</td></tr><tr class="original"><th>CompetingRouteBoost</th><td>0,465178</td><td>0,4651</td><td>2,7624</td><td>2,7312</td><td>0/24</td><td>4,71</td></tr><tr class="scaled"><th>ScalePathBoost</th><td>0,482330</td><td>0,4830</td><td>3,0691</td><td>3,0684</td><td>—</td><td>4,50</td></tr><tr class="lightgbm"><th>LightGBM</th><td>0,482818</td><td>0,4838</td><td>3,0829</td><td>—</td><td>—</td><td>2,28</td></tr><tr class="catboost"><th>CatBoost</th><td>0,483007</td><td>0,4835</td><td>3,0311</td><td>—</td><td>—</td><td>17,40</td></tr><tr class="xgboost"><th>XGBoost</th><td>0,483345</td><td>0,4844</td><td>3,0598</td><td>—</td><td>—</td><td>5,82</td></tr></tbody></table></div>
+    <p class="hint">Риск вычислен по истинным вероятностям. Ошибка вкладов на шкале логита использует 16 общих перестановок. *В столбце «Точная» те же эталонные вклады сравниваются с точными вкладами собственной модели. Прочерк означает отсутствие оценки. Поля — число полных восстановлений набора из шести переменных, без требования точного совпадения порогов.</p><p class="note">Выигрыш относительно пяти основных соперников есть по обеим метрикам. Дополнительная польза от вычитания по сравнению с одним исключением не установлена.</p></section><section class="mixed"><div class="hero"><div><small>Контроль · Без доминирования</small>
+    <h2>Правило не вмешалось в удачный поиск</h2><p>При восьми одинаковых слабых добавках оба нужных эксперта и так выходят на первые места. Исключений не было. Во всех трёх вариантах с переключателем выбраны правильные поля.</p></div><aside><em>24 / 24</em>полных восстановлений</aside></div>
+    <div class="box"><h3>Разность потерь с каждым соперником</h3>
+    <p>Из потери ResidualRouteBoost вычтена потеря указанного метода.</p>
+    <div class="row scale"><span></span><div><span>Лучше ←</span><strong>0</strong><span>→ Хуже</span></div>
+    <span>Среднее и интервал</span></div><div class="row na"><span>Только исключение</span>
+          <div class="axis"><b style="left:50.0000%;width:0.0000%"></b>
+          <i style="left:50.0000%"></i></div><code>0,00000 &nbsp;[0,00000 … 0,00000]</code></div><div class="row na"><span>CompetingRouteBoost</span>
+          <div class="axis"><b style="left:50.0000%;width:0.0000%"></b>
+          <i style="left:50.0000%"></i></div><code>0,00000 &nbsp;[0,00000 … 0,00000]</code></div><div class="row yes"><span>ScalePathBoost</span>
+          <div class="axis"><b style="left:4.1280%;width:2.3401%"></b>
+          <i style="left:5.2980%"></i></div><code>−0,07745 &nbsp;[−0,07948 … −0,07542]</code></div><div class="row yes"><span>CatBoost</span>
+          <div class="axis"><b style="left:3.4220%;width:2.6139%"></b>
+          <i style="left:4.7290%"></i></div><code>−0,07844 &nbsp;[−0,08070 … −0,07617]</code></div><div class="row yes"><span>LightGBM</span>
+          <div class="axis"><b style="left:2.2692%;width:2.5014%"></b>
+          <i style="left:3.5199%"></i></div><code>−0,08053 &nbsp;[−0,08270 … −0,07837]</code></div><div class="row yes"><span>XGBoost</span>
+          <div class="axis"><b style="left:2.0000%;width:2.4745%"></b>
+          <i style="left:3.2372%"></i></div><code>−0,08102 &nbsp;[−0,08317 … −0,07888]</code></div></div><p class="hint">24 общих семени. Парные t-интервалы с поправкой Бонферрони на 12 сравнений внутри закона. Дополнительный сценарий.</p><div class="box scroll"><table><thead><tr><th>Модель</th>
+    <th>Риск ↓</th><th>По меткам ↓</th><th>Ошибка ↓</th><th>Точная* ↓</th><th>Поля ↑</th><th>CPU, с</th></tr></thead><tbody><tr class="residual"><th>ResidualRouteBoost</th><td>0,495781</td><td>0,4929</td><td>1,7184</td><td>1,4673</td><td>24/24</td><td>4,67</td></tr><tr class="exclude"><th>Только исключение</th><td>0,495781</td><td>0,4929</td><td>1,7184</td><td>1,4673</td><td>24/24</td><td>4,65</td></tr><tr class="original"><th>CompetingRouteBoost</th><td>0,495781</td><td>0,4929</td><td>1,7184</td><td>1,4673</td><td>24/24</td><td>4,68</td></tr><tr class="scaled"><th>ScalePathBoost</th><td>0,573233</td><td>0,5725</td><td>2,6406</td><td>2,6386</td><td>—</td><td>4,46</td></tr><tr class="catboost"><th>CatBoost</th><td>0,574219</td><td>0,5735</td><td>2,6395</td><td>—</td><td>—</td><td>16,28</td></tr><tr class="lightgbm"><th>LightGBM</th><td>0,576314</td><td>0,5755</td><td>2,6582</td><td>—</td><td>—</td><td>2,20</td></tr><tr class="xgboost"><th>XGBoost</th><td>0,576803</td><td>0,5759</td><td>2,6616</td><td>—</td><td>—</td><td>5,54</td></tr></tbody></table></div>
+    <p class="hint">Риск вычислен по истинным вероятностям. Ошибка вкладов на шкале логита использует 16 общих перестановок. *В столбце «Точная» те же эталонные вклады сравниваются с точными вкладами собственной модели. Прочерк означает отсутствие оценки. Поля — число полных восстановлений набора из шести переменных, без требования точного совпадения порогов.</p><p class="note">Совпадение прогнозов в этом контроле ожидаемо. Оно проверено по отдельным подгонкам.</p></section><section class="twins"><div class="hero"><div><small>Контроль · Два сильных</small>
+    <h2>Два лидера скрыли нужную пару</h2><p>У двух признаков одинаково сильные собственные эффекты. Отношение их оценок мало, исключений нет. На разногласиях этих признаков сигнал о скрытом выборе исчезает.</p></div><aside><em>0 / 24</em>полных восстановлений</aside></div>
+    <div class="box"><h3>Разность потерь с каждым соперником</h3>
+    <p>Из потери ResidualRouteBoost вычтена потеря указанного метода.</p>
+    <div class="row scale"><span></span><div><span>Лучше ←</span><strong>0</strong><span>→ Хуже</span></div>
+    <span>Среднее и интервал</span></div><div class="row na"><span>Только исключение</span>
+          <div class="axis"><b style="left:50.0000%;width:0.0000%"></b>
+          <i style="left:50.0000%"></i></div><code>0,00000 &nbsp;[0,00000 … 0,00000]</code></div><div class="row na"><span>CompetingRouteBoost</span>
+          <div class="axis"><b style="left:50.0000%;width:0.0000%"></b>
+          <i style="left:50.0000%"></i></div><code>0,00000 &nbsp;[0,00000 … 0,00000]</code></div><div class="row yes"><span>ScalePathBoost</span>
+          <div class="axis"><b style="left:10.3414%;width:29.4823%"></b>
+          <i style="left:25.0826%"></i></div><code>−0,00113 &nbsp;[−0,00180 … −0,00046]</code></div><div class="row na"><span>CatBoost</span>
+          <div class="axis"><b style="left:5.1540%;width:50.6236%"></b>
+          <i style="left:30.4657%"></i></div><code>−0,00089 &nbsp;[−0,00204 … +0,00026]</code></div><div class="row na"><span>LightGBM</span>
+          <div class="axis"><b style="left:18.0340%;width:53.4328%"></b>
+          <i style="left:44.7504%"></i></div><code>−0,00024 &nbsp;[−0,00145 … +0,00098]</code></div><div class="row na"><span>XGBoost</span>
+          <div class="axis"><b style="left:2.0000%;width:48.3251%"></b>
+          <i style="left:26.1626%"></i></div><code>−0,00108 &nbsp;[−0,00218 … +0,00001]</code></div></div><p class="hint">24 общих семени. Парные t-интервалы с поправкой Бонферрони на 12 сравнений внутри закона. Дополнительный сценарий.</p><div class="box scroll"><table><thead><tr><th>Модель</th>
+    <th>Риск ↓</th><th>По меткам ↓</th><th>Ошибка ↓</th><th>Точная* ↓</th><th>Поля ↑</th><th>CPU, с</th></tr></thead><tbody><tr class="residual"><th>ResidualRouteBoost</th><td>0,425927</td><td>0,4248</td><td>3,5428</td><td>3,5407</td><td>0/24</td><td>4,66</td></tr><tr class="exclude"><th>Только исключение</th><td>0,425927</td><td>0,4248</td><td>3,5428</td><td>3,5407</td><td>0/24</td><td>4,62</td></tr><tr class="original"><th>CompetingRouteBoost</th><td>0,425927</td><td>0,4248</td><td>3,5428</td><td>3,5407</td><td>0/24</td><td>4,65</td></tr><tr class="lightgbm"><th>LightGBM</th><td>0,426166</td><td>0,4251</td><td>3,6063</td><td>—</td><td>—</td><td>2,37</td></tr><tr class="catboost"><th>CatBoost</th><td>0,426816</td><td>0,4259</td><td>3,4279</td><td>—</td><td>—</td><td>17,38</td></tr><tr class="xgboost"><th>XGBoost</th><td>0,427011</td><td>0,4258</td><td>3,5634</td><td>—</td><td>—</td><td>5,99</td></tr><tr class="scaled"><th>ScalePathBoost</th><td>0,427061</td><td>0,4260</td><td>3,6278</td><td>3,6273</td><td>—</td><td>4,51</td></tr></tbody></table></div>
+    <p class="hint">Риск вычислен по истинным вероятностям. Ошибка вкладов на шкале логита использует 16 общих перестановок. *В столбце «Точная» те же эталонные вклады сравниваются с точными вкладами собственной модели. Прочерк означает отсутствие оценки. Поля — число полных восстановлений набора из шести переменных, без требования точного совпадения порогов.</p><p class="note">Получен отрицательный контроль. Ошибка вкладов у CatBoost ниже. Истинное правило не восстановлено ни в одном из 24 запусков.</p></section><section class="real"><div class="hero"><div><small>Разведочная проверка · Реальные задачи</small>
+    <h2>На 108 задачах улучшение не подтверждено</h2><p>Правило сработало в 25 из 216 подгонок на 13 задачах. По сравнению с CompetingRouteBoost потеря ниже на 7 задачах, выше на 5, ещё на 96 различий в пределах допуска нет.</p></div><aside><em>7 / 108</em>задач с улучшением против 227</aside></div>
+    <div class="box"><h3>Разность потерь с каждым соперником</h3>
+    <p>Из потери ResidualRouteBoost вычтена потеря указанного метода.</p>
+    <div class="row scale"><span></span><div><span>Лучше ←</span><strong>0</strong><span>→ Хуже</span></div>
+    <span>Среднее и интервал</span></div><div class="row na"><span>Только исключение</span>
+          <div class="axis"><b style="left:49.5553%;width:1.2948%"></b>
+          <i style="left:50.2027%"></i></div><code>+0,00003 &nbsp;[−0,00007 … +0,00013]</code></div><div class="row na"><span>CompetingRouteBoost</span>
+          <div class="axis"><b style="left:48.2076%;width:7.1642%"></b>
+          <i style="left:51.7897%"></i></div><code>+0,00027 &nbsp;[−0,00027 … +0,00081]</code></div><div class="row na"><span>ScalePathBoost</span>
+          <div class="axis"><b style="left:49.1630%;width:7.5283%"></b>
+          <i style="left:52.9272%"></i></div><code>+0,00044 &nbsp;[−0,00013 … +0,00101]</code></div><div class="row na"><span>CatBoost</span>
+          <div class="axis"><b style="left:30.5994%;width:33.8301%"></b>
+          <i style="left:47.5144%"></i></div><code>−0,00037 &nbsp;[−0,00292 … +0,00217]</code></div><div class="row na"><span>LightGBM</span>
+          <div class="axis"><b style="left:3.6116%;width:50.9561%"></b>
+          <i style="left:29.0896%"></i></div><code>−0,00314 &nbsp;[−0,00698 … +0,00069]</code></div><div class="row na"><span>XGBoost</span>
+          <div class="axis"><b style="left:2.0000%;width:51.7371%"></b>
+          <i style="left:27.8685%"></i></div><code>−0,00333 &nbsp;[−0,00722 … +0,00056]</code></div></div><p class="hint">Обе ранее открытые панели, 83 и 25 задач. Среднее по источникам. Парные 95 % интервалы без поправок. Сравнение разведочное. Без срабатывания использованы данные 227, с полным контрольным повтором каждой десятой задачи.</p><div class="box scroll"><table><thead><tr><th>Модель</th>
+    <th>Log loss ↓</th><th>AUC ↑</th><th>Brier ↓</th><th>Доля 90 % ↓</th><th>Топ-3 ↑</th><th>Маска ↑</th></tr></thead><tbody><tr class="scaled"><th>ScalePathBoost</th><td>0,436062</td><td>0,7620</td><td>0,1434</td><td>0,5520</td><td>0,8965</td><td>0,6760</td></tr><tr class="original"><th>CompetingRouteBoost</th><td>0,436233</td><td>0,7616</td><td>0,1435</td><td>0,5496</td><td>0,8833</td><td>0,6729</td></tr><tr class="exclude"><th>Только исключение</th><td>0,436472</td><td>0,7615</td><td>0,1435</td><td>0,5499</td><td>0,8827</td><td>0,6728</td></tr><tr class="residual"><th>ResidualRouteBoost</th><td>0,436502</td><td>0,7613</td><td>0,1436</td><td>0,5509</td><td>0,8821</td><td>0,6733</td></tr><tr class="catboost"><th>CatBoost</th><td>0,436876</td><td>0,7628</td><td>0,1434</td><td>0,6003</td><td>0,8677</td><td>0,6478</td></tr><tr class="lightgbm"><th>LightGBM</th><td>0,439647</td><td>0,7576</td><td>0,1442</td><td>0,5658</td><td>0,8811</td><td>0,6610</td></tr><tr class="xgboost"><th>XGBoost</th><td>0,439830</td><td>0,7552</td><td>0,1444</td><td>0,5774</td><td>0,8769</td><td>0,6589</td></tr></tbody></table></div>
+    <p class="hint">Доля признаков для набора 90 % суммы абсолютных вкладов, совпадение троек и результат маскирования характеризуют объяснения косвенно. Истинные вклады неизвестны.</p><p class="note">По средней потере лидирует ScalePathBoost, по ROC AUC и Brier — CatBoost. Все шесть интервалов для разности потерь включают ноль.</p></section>
+<footer>BoostPaths · 229 &nbsp; / &nbsp; Бинарная классификация · 6 траекторий или настроек ·
+128 раундов на синтетике, 768 на реальных данных. Время CPU не уравнивалось.
+Таблицы и протокол входят в архив исследования.</footer></main></body></html>

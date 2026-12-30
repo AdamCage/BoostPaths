@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 229. Screening for hidden switches under a dominant additive effect
+
+[Results](research/229.md) · [Interactive report](results/229/Residual.html) · [Estimator](src/boostpaths/peel_paths/model.py) · [Theory](research/peel229/theory.md) · [Reproduction](research/peel229/reproduce.md)
+
+Excluding the leading field from the auxiliary search recovered all six switch inputs in 24 of 24 new synthetic samples, up from 0 of 24 for CompetingRouteBoost. Expected test log loss dropped from 0.465178 to 0.429345. Exclusion alone reached 0.429738. The additional benefit of residualization remains uncertain. Two equally strong additive fields still blocked recovery in every trial.
+
+On 108 previously inspected tasks ResidualRouteBoost averaged 0.436502 log loss, versus 0.436062 for ScalePathBoost and 0.436876 for CatBoost. It beat CatBoost on 44 tasks and lost on 64. Paired intervals against each of the three libraries include zero.
+
 ## Allowing a hidden switch to compete in every boosting round
 
 [English research draft](output/pdf/HiddenSwitch.pdf) · [Model](src/boostpaths/step_switch/model.py) · [Runnable example](research/mixed228/demo.py) · [Reproduction](research/mixed228/reproduce.md)
