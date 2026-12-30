@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## PulseBoost
+
+[Paper draft](research/fast076/manuscript.md) · [Method and proofs](research/fast076/method.md) · [Classifier](src/boostpaths/pulse.py) · [Offline viewer](results/081/PulseBoost.html) · [Reproduction](research/fast076/reproduce.md)
+
+PulseBoost jointly selects how much of a tree to retain and how much of one additional function to add. The interval between searches increases after unsuccessful attempts. A separate tree trajectory is retained. The binary classifier accepts finite numeric matrices and supports [compiled inference](src/boostpaths/compiled.py) and [grouped reference Shapley values](src/boostpaths/shapley.py) for the full logit.
+
+On [22 additional datasets](research/078.md), average log loss was 0.394516 for PulseBoost, 0.396661 for a matched tree control, 0.396983 for CatBoost, 0.398275 for LightGBM and 0.397342 for XGBoost. The 95% paired interval for the difference against the tree control was entirely negative. Each adjusted interval against a library included zero. CatBoost attained the best mean ROC AUC. The [six-path comparison](research/083.md) and [study of interaction recovery](research/084.md) show how the findings depend on tuning and feature count. The [explanation audit](research/079.md) identifies a failure of secant-based attributions addressed by [full trajectory evaluation](research/081.md).
+
 ## When should a boosting step depart from a tree?
 
 [ContrastBoost](src/boostpaths/contrast.py) compares a histogram tree with linear, recurrent, spectral and sign-product updates. [PathContrastBoost](src/boostpaths/pathcontrast.py) preserves a separate tree path and weights both paths using validation curves. Both classifiers provide additive logit explanations. The complete model uses a combination of reference Shapley and secant rules.

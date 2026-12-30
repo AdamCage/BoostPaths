@@ -1,0 +1,45 @@
+{
+  "features": 16,
+  "files": {
+    "env/regularization/uv.lock": "97cbfc2baa51cafc3291c702c98412d9771ecdf5629cd639191f3ca05969cc07",
+    "research/hybrid071/baselines.py": "6e63bcd0d6d4bcae8d996db319a21e555b4754a369fc2822e1aa42a66d5a998a",
+    "research/scale080/plan.md": "e9cad0cc246ae58e27663a844a21de99963c727d86a18851a8a1639895194f46",
+    "research/scale080/run.py": "588b3dada478e399b122be7d478854aea85b90a29aeb34c513c8dce43907bff6",
+    "src/boostpaths/contrast.py": "0ff29daa52a33cbcf1721aefc1b45d272c405b939acca2fd83cf494fb2587174",
+    "src/boostpaths/contrast_kernel.py": "7a49b5d8af4d55f34691b7283b7869f4f413bf7a7d7beda7f39283900b173816",
+    "src/boostpaths/direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7",
+    "src/boostpaths/pathcontrast.py": "658dddfc779571171806e7d792011c96f968640698f51379c643672c345dcf48",
+    "src/boostpaths/pulse.py": "f76d968ace86bd59725c956e0d1671d842c9e5350921d5b802887e9e36de5507",
+    "src/boostpaths/pulse_kernel.py": "5b16ceeb2e6e0c27732592ea62de2da4252c9b272ecafee5af152e1458e03545"
+  },
+  "methods": [
+    "pulse",
+    "trees",
+    "catboost",
+    "lightgbm",
+    "xgboost"
+  ],
+  "n_test": 100000,
+  "python": "3.13.1",
+  "rounds": 64,
+  "seeds": [
+    80011,
+    80012,
+    80013
+  ],
+  "sizes": [
+    10000,
+    100000,
+    1000000
+  ],
+  "system": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "numba": "0.67.0",
+    "numpy": "2.3.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.2",
+    "xgboost": "3.4.1"
+  }
+}
