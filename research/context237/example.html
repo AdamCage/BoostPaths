@@ -1,0 +1,110 @@
+<style>
+.demo{background:white;border:1px solid var(--line);border-radius:8px;padding:22px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#inputs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0 20px}
+.demo button{background:#fffcf6;color:var(--ink);border:1px solid #879da1;border-radius:4px;
+font:inherit;cursor:pointer;font-weight:600;min-height:44px}
+.demo button:hover{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#inputs button[aria-pressed=true]{color:white;background:#235162;border-color:#235162}
+#inputs button:nth-child(-n+2){border-bottom:5px solid #da8c46}
+#reset{font-size:14px;padding:4px 12px}
+#branches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#branches>div{background:#f5f6f5;padding:12px;border-top:4px solid #bbc9cb;color:#546574}
+#branches .chosen{background:#def1e9;color:#064b42;border-color:#086654}
+#branches b{display:block;font-size:19px}
+#branches span{display:block;font-size:15px}
+#branches .chosen b::after{content:" ✓"}
+.chart{display:grid;gap:5px;margin:14px 0;font-size:15px}
+.item{display:grid;grid-template-columns:18px 1fr 88px;gap:8px;align-items:center}
+.axis{background:#f5f6f5;position:relative;height:18px}
+.axis::after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #8099a6}
+.axis i{position:absolute;height:100%;background:#087565}
+.axis .neg{background:#a84b28}
+.item span{text-align:right}
+#eq{font-size:19px;font-weight:600;color:var(--teal)}
+@media(max-width:620px){
+#inputs{grid-template-columns:repeat(4,1fr)}
+.demo{padding:12px}
+#branches b{font-size:16px}
+#branches span{font-size:13px}
+#eq{font-size:16px}
+}
+</style>
+<h2>Как меняется решение дерева</h2>
+<p>Здесь показан один обученный шаг первой траектории до взвешивания в ансамбле.
+Нажимайте на поля A–H, чтобы менять их знаки. Если знаки A и B совпадают, дерево выбирает правую ветвь.</p>
+<div class="demo">
+<div class="line"><strong>Входные признаки</strong><button id="reset" type="button">Вернуть все +1</button></div>
+<div id="inputs"></div>
+<div id="branches">
+<div id="left"><b>Разные знаки</b><span>Дальше C, E, F, G</span></div>
+<div id="right"><b>Одинаковые знаки</b><span>Дальше C, D, E, G</span></div>
+</div>
+<div id="out" aria-live="polite"></div>
+<div class="chart" id="chart"></div>
+<div id="eq"></div>
+<small>Значение на опоре + сумма вкладов = поправка к логиту. Опора задаёт −1 во всех полях.
+Числа округлены при отображении.</small>
+<noscript>Для переключения входных признаков включите JavaScript. Остальные результаты доступны без него.</noscript>
+</div>
+<p><strong>Попробуйте переключить F при всех остальных +1.</strong> Прогноз останется прежним.
+Однако исходный вклад F равен +0,061354. Если в пути от опоры к объекту сначала
+меняется знак A и только позже знак B, между ними действует левая ветвь.
+В ней F может влиять на прогноз. Вклады Шепли усредняют такие переходы по всем порядкам.</p>
+<details><summary>Как получен пример</summary>
+<p>Для каждой из 256 комбинаций взяты 16 копий. У положительных примеров ранг копии,
+отсчитанный от 0,5 с шагом один и поделённый на 16, меньше истинной вероятности.
+Логит равен 1,35 AB плюс 0,9 C + 0,7 D + 0,5 E при равенстве A и B.
+При разных знаках слагаемое равно 0,9 F + 0,7 G + 0,5 H.</p>
+<p>Отображается реальное разбиение при зерне 0. Оно пропускает H, хотя H входит
+в порождающую функцию. На примере показано объяснение модели. Оценка качества на новых данных
+использует отдельную серию ниже. Проверены все 256 выходов и 2048 вкладов относительно одной опоры.</p>
+</details>
+<script>
+"use strict";
+const example = __EXAMPLE__;
+const alphabet = "ABCDEFGH";
+const el = id => document.getElementById(id);
+let mask = 255;
+const fmt = v => (v < -0.0000005 ? "−" : v > 0.0000005 ? "+" : "") + Math.abs(v).toFixed(6).replace(".",",");
+const bound = Math.max(...example.phi.flat().map(Math.abs));
+const controls = Array.from(alphabet, (label, j) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.addEventListener("click", () => {mask ^= (128 >> j); draw()});
+  el("inputs").append(button);
+  return button;
+});
+function draw(){
+  controls.forEach((button,j) => {
+    const active = Boolean(mask & (128 >> j));
+    button.textContent = alphabet[j] + (active ? " +1" : " −1");
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const equal = Boolean(mask & 128) === Boolean(mask & 64);
+  el("left").classList.toggle("chosen", !equal);
+  el("right").classList.toggle("chosen", equal);
+  el("out").textContent = (equal ? "Правая ветвь" : "Левая ветвь") + " · Поправка " + fmt(example.step[mask]);
+  el("chart").replaceChildren();
+  example.phi[mask].forEach((value,j) => {
+    const row = document.createElement("div");
+    row.className="item";
+    const field = document.createElement("b");
+    field.textContent=alphabet[j];
+    const axis = document.createElement("div");
+    axis.className="axis";
+    const rect = document.createElement("i");
+    rect.style.width=(50*Math.abs(value)/bound)+"%";
+    if(value<0){rect.className="neg";rect.style.right="50%"}else{rect.style.left="50%"}
+    axis.append(rect);
+    const number = document.createElement("span");
+    number.textContent=fmt(value);
+    row.append(field,axis,number);
+    el("chart").append(row);
+  });
+  const total = example.phi[mask].reduce((a,b)=>a+b,0);
+  el("eq").textContent = fmt(example.step[0]) + " " + (total===0?"+":"") + fmt(total) + " = " + fmt(example.step[mask]);
+}
+el("reset").addEventListener("click",()=>{mask=255;draw()});
+draw();
+</script>

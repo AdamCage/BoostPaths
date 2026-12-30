@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 237. Different features on each side of a split
+
+[Interactive example and results](results/237/Context.html) · [Study](research/237.md) · [Model](src/boostpaths/context_paths/model.py) · [Derivation](research/context237/theory.md) · [Reproduction](research/context237/reproduce.md)
+
+ContextPathBoost lets a binary partition of a two-column grid compete with an axis threshold at the root. Each branch learns its own thresholds. Two masked tables with at most six columns each preserve exact single-reference Shapley values. The model allowing grid roots beat the 232 control on 69 of 108 previously examined tasks. Restricting the root to an axis gave 73 wins. All ten adjusted log loss intervals covered zero.
+
 ## 236. Which thresholds can be tested?
 
 [Interactive results](results/236/Feasible.html) · [Study](research/236.md) · [Model](src/boostpaths/feasible_paths/model.py) · [Derivation](research/feasible236/theory.md) · [Reproduction](research/feasible236/reproduce.md)
