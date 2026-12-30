@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 240. Neighboring leaves and the accuracy of explanations
+
+[Smoothing and XOR](results/240/Cube.html) · [Reference calculator](results/240/References.html) · [English research draft](output/pdf/ReferencePairs.pdf) · [Study](research/240.md) · [Model](src/boostpaths/cube_paths/model.py) · [Reproduction](research/cube240/reproduce.md)
+
+CubePathBoost reduced the edge energy of accepted corrections by 86%. Mean log loss across 108 tasks was 0.434783 versus 0.434665 for the original model. All ten adjusted intervals covered zero. A separate analysis gives an exact formula for the mean squared error of Shapley values averaged over finitely many references. For independent fair bits, pairing references with their complements lowers the sharp upper bound by one third.
+
 ## 239. Can leaf refinement transfer to three new tasks?
 
 [Interactive results](results/239/Shift.html) · [English research draft](output/pdf/AnchoredLeaves.pdf) · [Study](research/239.md) · [Single-crossing result](research/shift239/rate.md) · [Reproduction](research/shift239/reproduce.md)

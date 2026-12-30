@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairing reference rows · BoostPaths 240</title><style>
+*{box-sizing:border-box}
+:root{--ink:#172e3e;--muted:#415b69;--line:#c8d7dc;--teal:#086654;--rust:#954225}
+body{margin:0 auto;padding:36px 40px 48px;max-width:1070px;background:#f8f8f4;color:var(--ink);
+font:17px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;font-size:13px;font-weight:650;letter-spacing:1.6px;
+border-bottom:2px solid;color:var(--teal);padding-bottom:12px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+h1{font-size:clamp(38px,5vw,62px);margin:26px 0 15px}
+h2{font-size:31px;margin:32px 0 14px}
+h3{font-size:24px;margin:28px 0 12px}
+p{margin:12px 0 18px;max-width:87ch}
+.intro{font-size:22px;max-width:72ch;color:var(--teal);font-weight:600;line-height:1.35}
+small{display:block;color:var(--muted);font-size:15px}
+.scroll{overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}
+tr{border-bottom:1px solid var(--line);background:white}
+thead tr{background:#e8eeed}
+th,td{text-align:right;padding:10px 14px}
+th:first-child{text-align:left}
+.win,.loss{display:inline-block;min-width:106px;text-align:center;padding:4px 8px}
+.win{background:#d9efe8;color:var(--teal)}.loss{background:#f9e3da;color:var(--rust)}
+strong{color:var(--teal)}td strong{text-decoration:underline;text-underline-offset:3px}
+input[type=radio]{accent-color:var(--teal);margin:0 6px 0 0}
+label{cursor:pointer;white-space:nowrap;margin-right:20px}
+input:checked+label{color:var(--teal);font-weight:650}
+section{display:none}
+#tuned:checked~.tuned,#fixed:checked~.fixed{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.stats b{font-size:clamp(20px,2.1vw,25px)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{padding:20px 0;margin-top:30px;font-size:15px;border-top:2px solid var(--teal);color:var(--muted)}
+@media(max-width:720px){body{padding:23px 16px;font-size:16px}
+.stats{grid-template-columns:1fr;gap:12px}.stats div{display:flex;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:2px 6px}.stats b{font-size:17px}
+.intro{font-size:19px}header{font-size:10px;letter-spacing:1px}
+label{font-size:14px;margin-right:4px}table{font-size:13px}th,td{padding:8px 9px}}
+@media print{section{display:block;break-before:page}body{padding:0;font-size:12px}
+thead{display:table-header-group}input,label{display:none}table{font-size:11px}th,td{padding:4px}}
+
+.bits{display:flex;align-items:center;gap:8px;margin:12px 0}
+.bits>b{width:128px}
+button,.digit{font:600 19px/36px 'Segoe UI',sans-serif;min-width:52px;text-align:center;border-radius:4px;
+color:white;background:var(--teal);border:1px solid var(--teal);height:40px;padding:0}
+button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.same{color:var(--teal);background:#d9efe8}
+#x button{background:var(--ink);border-color:var(--ink);color:white}
+#x button[aria-pressed=false]{background:white;color:var(--ink)}
+select{font:inherit;color:var(--ink);padding:4px;max-width:100%}input{accent-color:var(--teal)}
+.bar{height:13px;border-radius:2px;background:#d8e5e3;margin:6px 0 15px}
+.bar>div{height:100%;background:var(--teal)}#ind{background:var(--rust)}
+.val{float:right;font-weight:bold}.muted{color:var(--muted)}
+@media(max-width:500px){.bits{gap:5px}.bits>b{width:100px;font-size:14px}button,.digit{min-width:40px}
+th,td{font-size:11.5px;padding:7px 4px}label{white-space:normal} .val{font-size:14px}}
+</style><body>
+<header><span>BOOSTPATHS</span><span>STUDY 240 · EXPLANATIONS</span></header>
+<h1>What changes with the reference?</h1>
+<p class="intro">Try all 16 target rows on a four-bit model. Every contribution is exact for its
+reference. An average over a few rows can still differ from the population explanation.</p>
+<label>Score
+<select id="rule">
+<option value="mixed">Linear term and two interactions</option>
+<option value="linear">Additive score</option><option value="pair">Two-bit parity</option>
+<option value="triple">Three-bit parity</option><option value="four">Four-bit parity</option>
+<option value="hole">One missing correction</option>
+<option value="smooth">Smoothed correction</option></select></label>
+<p id="equation" class="muted"></p>
+<div class="bits" id="x"><b>Target</b></div>
+<div class="bits" id="z"><b>Reference</b></div>
+<div class="bits" id="flip"><b>Complement</b></div>
+<small>Click any target or reference bit to flip it. Dark green marks a difference from the target.
+When a bit already matches the target, inserting it changes nothing.</small>
+<div class="scroll"><table><thead><tr><th>Game</th><th>Base</th><th>A</th><th>B</th><th>C</th><th>D</th>
+<th>Score</th></tr></thead><tbody id="values"></tbody></table></div>
+<p id="activity" aria-live="polite"></p>
+<h2>Expected error at this target</h2>
+<p>Choose an even number of exact games. All 16 backgrounds have the same probability.
+The calculation below averages over the reference distribution. Changing the selected
+reference above affects only the example.</p>
+<label>Games <input type="range" min="2" max="40" step="2" value="4" id="q">
+<output id="count">4</output></label>
+<div style="margin-top:20px">Independent rows <span class="val" id="iid"></span></div>
+<div class="bar"><div id="ind"></div></div>
+<div>Complementary pairs <span class="val" id="anti"></span></div>
+<div class="bar"><div id="pair"></div></div>
+<p id="reduction"></p>
+<details><summary>Derivation and scope</summary>
+<p>For a fixed target, one reference gives a contribution vector P with mean U. In a complementary
+pair, exactly one reference matches the target at each bit. Each coordinate therefore has a zero
+contribution in at least one of the two games. The dot product of their vectors vanishes.</p>
+<p>The pair average has second moment E‖P‖²/2. With q/2 independent pairs its squared error
+in expectation is (E‖P‖² − 2‖U‖²)/q. With q independent rows it is (E‖P‖² − ‖U‖²)/q.
+These expressions concern the contributions, excluding the baseline.</p>
+<p>The pointwise reduction requires invariance under complementing every field at once.
+This page uses a uniform binary distribution and one player per bit. It is an illustration
+separate from the tabular benchmark.</p></details>
+<footer>Every reference is evaluated over every coalition. Values are rounded for display.
+Nothing leaves your browser.</footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const domain=Array.from({length:16},(_,i)=>i),flags=[8,4,2,1];
+const bits=x=>flags.map(i=>Number(Boolean(i&x)));
+const signs=x=>bits(x).map(v=>2*v-1);
+const sum=x=>x.reduce((s,v)=>s+v,0);
+const norm=x=>sum(x.map(v=>v*v));
+const mix=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+const avg=a=>a[0].map((v,i)=>sum(a.map(t=>t[i]))/a.length);
+const sq=(a,b)=>norm(a.map((v,i)=>v-b[i]));
+const fmt=v=>Math.abs(v)<.0000005?"0":Number(v.toFixed(5)).toString();
+const rules={
+ mixed:["Using signs a, b, c, d = 2 × bit − 1, the score is a + b c − a c d.",(a,b,c,d)=>a+b*c-a*c*d],
+ linear:["The score is 3A − B + C − 2D with bits coded 0 or 1.",(a,b,c,d)=>.5*(3*a-b+c-2*d+1)],
+ pair:["The score is (2A − 1)(2B − 1).",(a,b)=>a*b],
+ triple:["The score is (2A − 1)(2B − 1)(2C − 1).",(a,b,c)=>a*b*c],
+ four:["The score is the product of all four signs.",(a,b,c,d)=>a*b*c*d],
+ hole:["The score vanishes at 0000. Every other address scores 1.",(...z)=>Number(sum(z)>-4)],
+ smooth:["The score is 0 at 0000, 0.8 on its four neighbors and 1 elsewhere.",
+         (...z)=>sum(z)==-4?0:sum(z)==-2 ? .8 : 1]
+};
+let x=11,z=6;
+function contribution(f,x,z){
+ return flags.map(i=>{
+   let total=0;
+   for(const mask of domain)if(!(mask&i)){
+     const a=(x&mask)|(z&~mask);
+     const b=(a&~i)|(x&i);
+     total+=(f[b]-f[a])/[4,12,12,4][sum(bits(mask))];
+   }
+   return total;
+ });
+}
+function compute(name,x,z,q){
+ const f=domain.map(v=>rules[name][1](...signs(v)));
+ const ph=domain.map(t=>contribution(f,x,t)),pop=avg(ph);
+ const paired=domain.map(t=>mix(ph[t],ph[15-t]));
+ const iid=sum(ph.map(v=>sq(v,pop)))/(16*q);
+ const anti=2*sum(paired.map(v=>sq(v,pop)))/(16*q);
+ return {f,ph,pop,paired,iid,anti,gain:norm(pop)/q};
+}
+function update(){
+ const q=Number(el("q").value),rule=el("rule").value;
+ const {f,ph,pop,paired,iid,anti,gain}=compute(rule,x,z,q);
+ el("equation").textContent=rules[rule][0];
+ for(const [id,v] of [["x",x],["z",z],["flip",15-z]]){
+   const list=el(id).children;
+   bits(v).forEach((value,i)=>{
+     let node=list[i+1];
+     node.textContent=value;
+     node.classList.toggle("same",id!=="x"&&value===bits(x)[i]);
+     if(id!=="flip")node.setAttribute("aria-pressed",Boolean(value));
+   });
+ }
+ el("values").textContent="";
+ for(const [label,b,phi] of [["Reference",f[z],ph[z]],["Complement",f[15-z],ph[15-z]],
+    ["Pair mean",(f[z]+f[15-z])/2,paired[z]],["Population",sum(f)/16,pop]]){
+   const tr=document.createElement("tr");
+   const head=document.createElement("th");head.scope="row";head.textContent=label;tr.append(head);
+   for(const a of [b,...phi,b+sum(phi)]){
+     const td=document.createElement("td");td.textContent=fmt(a);tr.append(td);
+   }
+   el("values").append(tr);
+ }
+ el("activity").textContent="For this pair the squared distance to the population contributions is "+fmt(sq(paired[z],pop))+".";
+ el("count").textContent=q;
+ el("iid").textContent=fmt(iid);el("anti").textContent=fmt(anti);
+ el("ind").style.width=iid>1e-14?"100%":"0";
+ el("pair").style.width=iid>1e-14?100*anti/iid+"%":"0";
+ el("reduction").textContent="Mean squared error falls by "+fmt(gain)+
+  ". This equals the squared norm of the population contributions divided by "+q+".";
+}
+for(const id of ["x","z","flip"])flags.forEach((value,i)=>{
+ const b=document.createElement(id==="flip"?"span":"button");
+ b.setAttribute("aria-label",id+" "+"ABCD"[i]);
+ if(id==="flip")b.className="digit";
+ else b.onclick=()=>{if(id==="x")x^=value;else z^=value;update()};
+ el(id).append(b);
+});
+el("rule").onchange=update;el("q").oninput=update;update();
+</script></body></html>
