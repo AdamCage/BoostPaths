@@ -1,0 +1,13 @@
+model,family,metric,competitor,tasks,critical,harm,upper,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+geo_all,internal,fraction90,compact_six,26,2.25227555725,0.00407066891442,0.0109128594867,6,17,orbital,0.03515625,False,False,True,True,True,True
+geo_all,libraries,fraction90,catboost,26,2.74232136353,-0.0105124693015,0.0220422717655,15,10,toronto,0.0647321428571,False,False,False,True,True,False
+geo_all,libraries,fraction90,lightgbm,26,2.74232136353,0.0156564789377,0.0450988268989,10,16,thermogram,0.151041666667,False,False,False,False,True,False
+geo_all,libraries,fraction90,xgboost,26,2.74232136353,0.0210536858974,0.0435381766003,6,19,thermogram,0.130208333333,False,False,False,False,True,False
+geo_all,internal,top3,compact_six,26,2.25227555725,0.00520833333333,0.0218361491452,9,13,doctors,0.0729166666667,False,False,False,True,True,True
+geo_all,libraries,top3,catboost,26,2.74232136353,0.0108173076923,0.0423685524067,10,13,palmfruit,0.135416666667,False,False,False,False,True,False
+geo_all,libraries,top3,lightgbm,26,2.74232136353,0.0160256410256,0.0600872140073,16,10,thermogram,0.239583333333,False,False,False,False,False,False
+geo_all,libraries,top3,xgboost,26,2.74232136353,0.0196314102564,0.0774907878802,10,12,thermogram,0.4375,False,False,False,False,False,False
+geo_all,internal,mask_win,compact_six,26,2.25227555725,-0.00532414362981,0.00152476541521,15,9,fixit,0.030517578125,False,True,True,True,True,True
+geo_all,libraries,mask_win,catboost,26,2.74232136353,-0.00239915114183,0.0249395760832,11,15,orbital,0.09619140625,False,False,False,True,True,False
+geo_all,libraries,mask_win,lightgbm,26,2.74232136353,-0.00558236929087,0.0123952022481,12,14,milwaukee,0.04931640625,False,False,True,True,True,False
+geo_all,libraries,mask_win,xgboost,26,2.74232136353,-0.0169396033654,0.00272296901964,16,10,waterpoint,0.0260009765625,False,True,True,True,True,False

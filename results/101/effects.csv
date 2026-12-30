@@ -1,0 +1,13 @@
+family,metric,competitor,tasks,critical,harm,upper,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+internal,fraction90,compact_six,26,2.25227555725,-0.00812143585581,-0.00165095226663,19,7,palmfruit,0.025,True,True,True,True,True,True
+libraries,fraction90,catboost,26,2.74232136353,-0.0227045740718,0.00971918316822,16,9,summit,0.0546875,False,True,True,True,True,False
+libraries,fraction90,lightgbm,26,2.74232136353,0.0034643741675,0.0367517578181,11,15,thermogram,0.131628787879,False,False,False,False,True,False
+libraries,fraction90,xgboost,26,2.74232136353,0.00886158112721,0.03518506943,10,15,thermogram,0.110795454545,False,False,False,False,True,False
+internal,top3,compact_six,26,2.25227555725,-0.00120192307692,0.0074625549204,12,12,perinatal,0.03125,False,True,True,True,True,True
+libraries,top3,catboost,26,2.74232136353,0.00440705128205,0.0399508737585,11,13,framing,0.145833333333,False,False,False,False,True,False
+libraries,top3,lightgbm,26,2.74232136353,0.00961538461538,0.0504132088087,11,14,furniture,0.177083333333,False,False,False,False,False,False
+libraries,top3,xgboost,26,2.74232136353,0.0132211538462,0.0643104278931,10,13,thermogram,0.375,False,False,False,False,False,False
+internal,mask_win,compact_six,26,2.25227555725,-0.00816932091346,-0.00387590438409,20,6,mplsstops,0.0078125,True,True,True,True,True,True
+libraries,mask_win,catboost,26,2.74232136353,-0.00524432842548,0.0223312634575,13,13,orbital,0.0887451171875,False,False,False,True,True,False
+libraries,mask_win,lightgbm,26,2.74232136353,-0.00842754657452,0.011978884735,14,12,milwaukee,0.0670166015625,False,False,True,True,True,False
+libraries,mask_win,xgboost,26,2.74232136353,-0.019784780649,0.00213384872696,17,9,palmfruit,0.054443359375,False,True,True,True,True,False

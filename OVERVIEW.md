@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## GeometryBoost and GeometryBoostSix
+
+[Interactive tree](results/110/GeometryBoost.html) · [Single path](src/boostpaths/geometry.py) · [Six paths](src/boostpaths/geometry_six.py) · [Working paper](research/geometry110/manuscript.md) · [Specification](research/geometry110/method.md) · [Prior work](research/geometry110/related.md) · [Examples and replication](research/geometry110/reproduce.md)
+
+GeometryBoost chooses among axis, projection, radial, product and parity tests at each node. A multivariate test can have two different subtrees. Each test reads up to four columns and each path up to eight, permitting exact grouped Shapley values for a fixed-reference logit contrast.
+
+The [synthetic study](research/110.md) includes 748 fits. A [depth-two example](research/depth112/theory.md) separates two successive four-field conditions from any finite sum of terms each missing at least one of eight signs. The learner crossed the population risk floor in all 16 repetitions with strong root signal and in none without root signal. A [proposal probability bound](research/geometry110/coverage.md) explains why widening the table can prevent a suitable pair from ever reaching the learner.
+
+On 26 previously examined real tasks, replacing the fourth path of CompactBoostSix with GeometryBoost yielded [mean log loss](research/113.md) of 0.445099 versus 0.445409 for a matched axis replacement, 0.445127 for CompactBoostSix and 0.447990 to 0.448266 for the three library ensembles. The adjusted intervals all included zero. Training CPU increased from 4.81 seconds for CompactBoostSix to 12.35 seconds. [Four of nine external explanation checks](research/114.md) met a three-point tolerance. These results are exploratory.
+
+Run `python research/geometry110/verify.py` from the repository root for offline checks of experiments 096–114, including [TailBoost](results/100/TailBoost.html), the [large-task evaluation](research/102.md) and [geographic transfer](research/107.md).
+
 ## CompactBoost and CompactBoostSix
 
 [Interactive results](results/090/CompactBoostSix.html) · [Binary classifier](src/boostpaths/compact_six.py) · [Working paper](research/compact085/manuscript.md) · [Training and exact grouped attributions](research/compact085/method.md) · [Prior work](research/compact085/related.md) · [Recovery theorem](research/recovery091/theory.md) · [Replication](research/compact085/reproduce.md)

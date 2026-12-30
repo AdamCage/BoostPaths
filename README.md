@@ -2,6 +2,47 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## GeometryBoost. Выбор формы разреза в каждом узле
+
+[Интерактивное дерево](results/110/GeometryBoost.html) · [Классификатор](src/boostpaths/geometry.py) · [Шестипутевая версия](src/boostpaths/geometry_six.py) · [Черновик статьи](research/geometry110/manuscript.md) · [Программа публикаций](research/geometry110/publication.md) · [Обзор литературы](research/geometry110/related.md) · [Воспроизведение и карта 096–114](research/geometry110/reproduce.md)
+
+**GeometryBoost** строит разные поддеревья после многомерного условия. В каждом узле за лучшее разбиение конкурируют обычный порог, наклонная прямая, радиус, произведение и чётность двух–четырёх знаков. На пути от корня до листа используются до восьми столбцов. Это позволяет точно вычислять групповые значения Шепли для разности логитов с заданной опорой. [Описание метода](research/geometry110/method.md)
+
+В [748 синтетических подгонках](research/110.md) проверены 17 вариантов на 11 законах. В [специальном примере](research/112.md) два последовательных условия по четыре признака позволили получить риск 0,53831 при доказанной нижней границе 0,61086 для ограниченных альтернатив. Без сигнала в корне обычный поиск не преодолел границу ни разу из 16. На широких таблицах действует ещё одно ограничение — [вероятность предложить обе нужные четвёрки](research/geometry110/coverage.md).
+
+В [111](research/111.md) проверено одно дерево на каждом шаге бустинга. В [113](research/113.md) GeometryBoost заменяет четвёртый путь CompactBoostSix. Ниже средние по 26 знакомым задачам бинарной классификации с тремя внешними разбиениями на задачу. Все методы получили по шесть настроек и одну числовую матрицу.
+
+| Метод | GeometryBoostSix | Осевой контроль | CompactBoostSix | CatBoost | LightGBM | XGBoost |
+|---|---:|---:|---:|---:|---:|---:|
+| Log Loss ↓ | **0,445099** | 0,445409 | 0,445127 | 0,447990 | 0,448266 | 0,448053 |
+| Победы GeometryBoostSix из 26 | — | 21 | 15 | 19 | 21 | 18 |
+| CPU обучения, с | 12,35 | 5,75 | 4,81 | 5,54 | 0,61 | 1,14 |
+
+Все скорректированные интервалы парных разностей содержат ноль. На 15 задачах с обучением свыше 2000 строк по средней потере впереди три библиотеки. В [114](research/114.md) прошли 4 из 9 внешних проверок объяснений с допуском 3 п. п. Устойчивость ведущей тройки признаков после переобучения остаётся открытым вопросом. Для повседневных расчётов прежний CompactBoostSix даёт близкую среднюю потерю при меньшей цене.
+
+Из корня проекта в [окружении исследования](research/geometry110/reproduce.md) этот пример повторяет первый вложенный XOR. Ожидаемая Log Loss равна 0,349936.
+
+~~~python
+import numpy as np
+from boostpaths.geometry import GeometryBoost
+from research.geometry110.panel import load_split
+from research.validation078.bench import split
+
+seed = 110011
+X, y, test, _, truth = load_split("nested_xor", seed)
+_, val = split(X, y, seed)
+model = GeometryBoost(n_estimators=64, patience=12, random_state=seed)
+model.fit(X, y, validation_indices=val)
+raw = model.decision_function(test)
+print(np.mean(np.logaddexp(0., raw) - truth * raw))
+base, phi = model.explain(test[:8], reference=X[0])
+np.testing.assert_allclose(base + phi.sum(axis=1), raw[:8], atol=1e-10, rtol=0)
+~~~
+
+Для шестипутевой модели используйте `from boostpaths.geometry_six import GeometryBoostSix`. [Пример с группами признаков](research/geometry110/reproduce.md) повторяет одно разбиение 113. Быстрая проверка архивов без сети и обучения запускается командой `python research/geometry110/verify.py`.
+
+Смежные исследования включают [TailBoost на 26 новых таблицах](results/100/TailBoost.html), [шесть крупных таблиц](research/102.md), [зависимость качества от размера обучения на 62 задачах](research/105.md) и [проверку локальной поправки на пространственных блоках](research/107.md).
+
 ## CompactBoostSix. Точные вклады признаков и проверка на 30 задачах
 
 [Интерактивный отчёт](results/090/CompactBoostSix.html) · [Классификатор](src/boostpaths/compact_six.py) · [Черновик статьи](research/compact085/manuscript.md) · [Математика](research/compact085/method.md) · [Сопоставление с литературой](research/compact085/related.md) · [Воспроизведение](research/compact085/reproduce.md)
