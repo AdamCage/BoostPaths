@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 246. What changes below the first two-field split?
+
+[Explore one prediction](results/246/Relay.html) · [Compare CPU budgets](results/246/Budget.html) · [English manuscript](output/pdf/RelayBoost.pdf) · [Derivations](research/capped246/theory.md) · [Results](research/246.md) · [Model](src/boostpaths/capped_paths/model.py) · [Reproduction](research/capped246/reproduce.md)
+
+At a common CPU cap per task, Flat beats LightGBM on seven of eleven new tasks and XGBoost on eight. CatBoost wins six against Flat and leads on mean test log loss, 0.345327 versus 0.349323. The primary criterion fails. LightGBM has more compact and more stable explanations on the prespecified measures.
+
+Removing the score changes below the first pair worsens ten fitted models. Retraining without pairs gives a much closer result. RelayBoost estimates separate weights for entry and continuation without adding inference decisions. Its mean loss is worse at 0.356837. A joint sensitivity calculation measures when the signed top three can change under recalibration and reference transfers.
+
+The portable model uses 643 trees trained on 1,103,294 inspection records. Both HTML pages run offline. Run `python -BS research/capped246/verify.py` to check the released records, tables, reports and export without raw data.
+
 ## 245. The cost of replacing a threshold with a two-field gate
 
 [Try both models](results/245/Explain.html) · [Compare methods](results/245/Angles.html) · [English manuscript](output/pdf/GateAngles.pdf) · [Proofs](research/angle245/theory.md) · [Study](research/245.md) · [Model](src/boostpaths/angle_paths/model.py) · [Reproduction](research/angle245/reproduce.md)

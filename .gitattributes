@@ -6,6 +6,7 @@ output/pdf/HiddenSwitch.pdf binary
 output/pdf/LatticeStep.pdf binary
 output/pdf/FixedBaseline.pdf binary
 output/pdf/GateAngles.pdf binary
+output/pdf/RelayBoost.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text
