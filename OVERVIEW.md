@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## A root split with no marginal label signal
+
+[Interactive example](results/221/Switch.html) · [Model](src/boostpaths/switch_paths/model.py) · [Theory](research/switch221/theory.md) · [Related work](research/switch221/related.md) · [Reproduction](research/switch221/reproduce.md)
+
+In [221](research/221.md) four threshold signs determine which of two other variables a tree should test next. Their entire block is independent of the label. SwitchRouteBoost learns a product split on disagreements between two fitted signs. On 16 fresh samples of this law in [222](research/222.md) it reduced expected log loss from 0.5944 to 0.5078. All 12 primary comparisons with three libraries and three controls passed. On [108 previously examined datasets](research/223.md) the proposed tree never replaced a boosted path. The model therefore reproduced ScalePathBoost on this panel.
+
+[224](research/224.md) isolates the selector search on 64 further samples. Even when given the same transformed label and rows, six standard boosted classifiers made more routing errors. The contrast with the same product search on a random subset was inconclusive. In [225](research/225.md) one four-leaf tree retained almost the entire reduction in expected log loss. Exact reference Shapley values reversed one conclusion drawn using a limited permutation sample.
+
+Run `python -BS research/switch221/verify.py` for standard-library verification. With the locked environment, `python -m research.switch221.demo` retrains the illustrated fit and checks all 64 inputs. For studies 221–223 use `python -m research.switch221.replay 222 --workers 6` with the relevant number to compare serialized tuples consistently.
+
 ## Sharing effects and continuing below a multivariate split
 
 [English research draft](output/pdf/SharedEffects.pdf) · [Finite-sample theory](research/share215/theory.md) · [Related methods](research/context210/pooling.md) · [Interactive comparison](results/212/Scale.html) · [Reproduction](research/context210/reproduce.md)

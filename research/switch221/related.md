@@ -1,0 +1,29 @@
+# Learning a switch that is invisible to marginal screening
+
+## What has already been done
+
+**The closest precedent is an exact reduction.** [Clivio et al. (2025)](https://doi.org/10.48550/arXiv.2502.13132) derive a binary classification problem for choosing between two fixed binary predictors under zero–one loss. Their [ICLR workshop paper, §§2.3–2.4, p. 5](https://openreview.net/attachment?id=BD21mAyddj&name=pdf#page=5) keeps their disagreements and predicts whether one designated expert is correct. In our notation, for expert signs $A,B$ and response $R=2Y-1$, their training target on $D=\{A\ne B\}$ is
+
+$$
+\mathbf 1\{A=R\}=\frac{1+AR}{2}.
+$$
+
+Thus both the restriction to disagreements and the signed target in [our search](../../src/boostpaths/switch_paths/screen.py) have a direct precedent. Their application concerns pairwise causal discovery. The reduction itself is general. An earlier [arbiter tree of Chan and Stolfo (1993), §3](https://cs.fit.edu/~pkc/papers/kdd93.pdf) already trained a classifier on rows where two lower classifiers differed. Their *meta-different* scheme uses the original class as the arbiter's target, a material distinction when only the selector fields are available.
+
+**Expert routing is established.** [Jordan and Jacobs (1994)](https://doi.org/10.1162/neco.1994.6.2.181) fit a hierarchy of probabilistic gates and expert models by maximum likelihood using EM. Here two threshold signs are estimated first on distinct fields. A hard gate uses a product of up to four threshold signs on other columns. The resulting tree estimates four separate smoothed leaf logits. Even where the two signs agree, the fitted logits in the two subtrees can differ. The exact zero–one reduction therefore motivates the search without establishing optimality for the final log loss.
+
+**A conditional change in the regression can identify a useful split.** [Zeileis, Hothorn and Hornik (2008)](https://doi.org/10.1198/106186008X319331) fit a node model, test parameter stability along candidate partitioning variables and recursively split where parameters change. The relevant comparison fits a logistic model with the two expert signs and tests whether their coefficients vary with the remaining fields. In 221, $AR\mathbf 1_D=(A-B)R/2$ explicitly measures relative success. The search compares multivariate predicates for this contrast. Its validation check centers the prediction within each direction of disagreement.
+
+**Tree methods already target interactions with weak marginal signals.** [Hornung and Boulesteix (2022)](https://doi.org/10.1016/j.csda.2022.107460) include a qualitative split that groups opposite corners of a two-variable threshold grid. Up to orientation this is exactly the two-sign parity partition. [Blum et al. (2025)](https://doi.org/10.1016/j.csda.2025.108237) study pure interactions missed by greedy regression forests and compare methods including interaction forests and random first splits followed by two optimized child splits. This yields a pertinent four-cell alternative. Their regression results imply no performance bound for our binary experiment.
+
+## What studies 221–223 support
+
+The narrower research question is whether **two detectable marginal effects can expose a hidden multivariate choice between them**. Under the [independence and balance assumptions in 221](theory.md), the response is independent of the entire selector block $Z$. With the correct expert fields and positively aligned but imperfect cuts, $E[AR\mid Z,D]$ is affine in the true selector with positive slope. The population centered ridge criterion then identifies the selector up to orientation if it is available. The implemented shortlist and local cut updates can miss this optimum. The one-sided holdout bound covers one pre-oriented candidate under conditional independence and homogeneous response probabilities within each disagreement stratum. It gives no general significance level for detecting interactions across datasets.
+
+On the designed *silent* law, [221](../../results/221/means.csv) recovered both supports in 128 of 128 trials, with 1.19% mean routing error. In [222](../../results/222/means.csv), the switch entered all 16 fits and received 98.27% mean weight. Expected test log loss averaged 0.50784 versus 0.59437 for the six original paths combined. This large weight also makes the standalone four-leaf tree an essential comparator. On [108 previously examined datasets](../reuse223/plan.md), [223](../../results/223/checks.csv) produced 202 proposals in 216 fits. Of 31 passing the contrast check, none improved on the best path by more than one total validation nat. The [identical averages](../../results/223/means.csv) reflect fallback. They provide no evidence of an incremental benefit on those datasets.
+
+## Controls for a paper
+
+1. **Separate the label from the sample restriction.** The current marginal control changes both. Cross the targets $R$ and $AR$ with all rows versus disagreement rows, matching row counts, candidate columns and search effort. Include an ordinary boosted classifier trained on the same disagreement target to isolate the value of the parity search.
+2. **Compare routing mechanisms.** Give a two-expert logistic mixture and model-based partitioning the same fitted signs. Compare interaction forests and a randomized four-cell search on both the original task and the reduced task. Keep calibration, validation access and CPU budgets comparable and report stand-alone tree, six-path baseline and replacement ensemble separately.
+3. **Test where recovery breaks.** Vary expert imbalance, dependence between blocks, irrelevant dimensionality and departures from parity. Record expert selection, routing error, validation acceptance, final weight, log loss and attribution error separately. Freeze changes before using fresh data. The observed selection counts in 223 already inform any revision of the acceptance rule.
