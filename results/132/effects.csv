@@ -1,0 +1,13 @@
+model,family,metric,competitor,tasks,critical,harm,upper,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+adaptive,internal,fraction90,paired,20,2.29439152997,0.00848518668831,0.0174822230861,5,13,househeat,0.0736607142857,False,False,True,True,True,True
+adaptive,libraries,fraction90,catboost,20,2.81272763443,-0.00993431806908,0.0136117211946,12,8,chicagostay,0.059375,False,False,True,True,True,False
+adaptive,libraries,fraction90,lightgbm,20,2.81272763443,0.0314678030303,0.0549005879575,4,16,stitching,0.109375,False,False,False,False,False,False
+adaptive,libraries,fraction90,xgboost,20,2.81272763443,0.0219010416667,0.0461253217101,6,14,househeat,0.1015625,False,False,False,False,True,False
+adaptive,internal,top3,paired,20,2.29439152997,-0.0046875,0.0198010874055,11,6,househeat,0.135416666667,False,False,True,True,True,True
+adaptive,libraries,top3,catboost,20,2.81272763443,-0.0223958333333,0.02552551412,9,9,dutchgrade,0.114583333333,False,False,False,True,True,False
+adaptive,libraries,top3,lightgbm,20,2.81272763443,0.0192708333333,0.0812519436098,10,8,househeat,0.333333333333,False,False,False,False,False,False
+adaptive,libraries,top3,xgboost,20,2.81272763443,0.0296875,0.0882580357763,6,11,househeat,0.375,False,False,False,False,False,False
+adaptive,internal,mask_win,paired,20,2.29439152997,0.00196533203125,0.00619635051489,8,12,londontest,0.015625,False,True,True,True,True,True
+adaptive,libraries,mask_win,catboost,20,2.81272763443,-0.00256958007813,0.0125742802819,12,8,serialcomma,0.0701904296875,False,False,True,True,True,False
+adaptive,libraries,mask_win,lightgbm,20,2.81272763443,0.00557861328125,0.0234315920485,9,11,perthrain,0.056640625,False,False,False,True,True,False
+adaptive,libraries,mask_win,xgboost,20,2.81272763443,0.00610961914062,0.0228009182413,9,11,serialcomma,0.070068359375,False,False,False,True,True,False

@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## AdaptiveTableBoost and ConcentratedTableBoost
+
+[Working paper](research/adaptive127/manuscript.md) · [Specification](research/adaptive127/method.md) · [Conditional selection proof](research/transfer133/theory.md) · [Primary benchmark](results/131/Benchmark.html) · [Equal repeats](results/142/Tradeoffs.html) · [Reproduction](research/adaptive127/reproduce.md)
+
+[AdaptiveTableBoost](src/boostpaths/adaptive_table.py) transfers sibling contrasts between two blocks of training rows, selecting axis or sparse multivariate tests at each level of its third boosting path. A single predicate reads at most four columns. The eight-column table support allows exact grouped Shapley values for logit changes relative to one reference. The other five paths and the refit procedure are described in the [specification](research/adaptive127/method.md).
+
+On 20 previously unused binary tasks with 58,512 rows, three outer splits per task and six paths per fit, mean log loss was 0.395220 versus 0.399161 for CatBoost, 0.399771 for LightGBM and 0.400311 for XGBoost. All three prespecified adjusted intervals favored AdaptiveTableBoost on shared numeric inputs. The differences from native CatBoost and PairedTableBoost remain uncertain. The contribution of multivariate splits alone was small and inconclusive. The [large-task comparison](research/135.md) favored LightGBM and XGBoost over AdaptiveTableBoost.
+
+The original model passed five of nine automatic explanation criteria. [ConcentratedTableBoost](src/boostpaths/concentrated.py), developed after opening the panel, projects decision tables using field contributions across three refits. With three refits per prediction for all methods, it passed all nine checks in an exploratory analysis. Mean loss was 0.394768, above the unprojected mean of 0.394394 and below all three library averages. Only the comparison with LightGBM had a predictive interval below zero. The primary predictive result and this exploratory explanation result concern different models.
+
+Run `python research/adaptive127/verify.py` for standard-library verification of experiments 127–142.
+
 ## PairedTableBoost and joint predicate search
 
 [Working paper](research/joint115/manuscript.md) · [Specification](research/joint115/method.md) · [Prior work](research/joint115/related.md) · [Benchmark](results/118/Benchmark.html) · [Interactive tree](results/115/PredicateSearch.html) · [Reproduction](research/joint115/reproduce.md)

@@ -2,6 +2,42 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## AdaptiveTableBoost и ConcentratedTableBoost
+
+[Проверка на 20 задачах](results/131/Benchmark.html) · [Точность и устойчивость объяснений](results/142/Tradeoffs.html) · [Алгоритм](research/adaptive127/method.md) · [Рукопись](research/adaptive127/manuscript.md) · [План публикаций](research/adaptive127/publication.md) · [Воспроизведение 127–142](research/adaptive127/reproduce.md)
+
+**AdaptiveTableBoost прошёл все три запланированные проверки преимущества по Log Loss на общей числовой матрице.** В [эксперименте 131](research/131.md) использованы 20 новых для выбора модели задач бинарной классификации, 58 512 строк и три внешних разреза каждой задачи. У каждого метода шесть траекторий. Разность вычисляется по средним внутри задач, затем каждой задаче даётся равный вес.
+
+| Метод | Log Loss ↓ | Средний ранг ↓ | Победы AdaptiveTableBoost | CPU обучения, с |
+|---|---:|---:|---:|---:|
+| AdaptiveTableBoost | **0,395220** | **2,30** | — | 3,25 |
+| PairedTableBoost | 0,395665 | **2,30** | 10/20 | 3,57 |
+| CatBoost | 0,399161 | 3,20 | 14/20 | 4,15 |
+| LightGBM | 0,399771 | 3,65 | 15/20 | **0,43** |
+| XGBoost | 0,400311 | 3,55 | 15/20 | 0,79 |
+
+У всех трёх библиотек [98,33% интервалы разности](results/131/effects.csv) ниже нуля. Сравнения с предыдущим PairedTableBoost и [нативным CatBoost](results/131/native.csv) остаются неопределёнными. Вывод ограничен вручную сформированной [панелью](research/holdout131/sources.md). На [шести крупных таблицах](research/135.md) средняя потеря выше, чем у LightGBM и XGBoost. Прогноз работает медленнее всех основных соперников в 131.
+
+[Третий путь](src/boostpaths/adaptive_split.py) выбирает условие внутри дерева. В каждом родителе он оценивает разность между потомками, затем проверяет её на других строках с повторным центрированием. На каждом уровне конкурируют осевые пороги, наклонные прямые, квадратичные радиусы, произведения и чётности до четвёртого порядка. После многомерного разреза дерево продолжает ветвиться. Условия общие для уровня. Разные условия в каждом узле реализованы в [GeometryBoost](research/110.md). [Расчёт 133](research/transfer133/theory.md) показывает, когда смена центрирования может изменить выбор. [Абляция 136](research/136.md) не установила значимый выигрыш от одного лишь допуска многомерных условий. [137](research/137.md) выравнивает способ взвешивания, [138](research/138.md) проверяет чувствительность.
+
+**Интерпретируемость проверена отдельно.** Обе модели вычисляют точные вклады исходных полей для логита относительно заданной строки. В [первичном анализе](research/132.md) выполнены 5 из 9 условий неухудшения. После него разработан [ConcentratedTableBoost](src/boostpaths/concentrated.py), который ослабляет условия по согласованности вкладов полей. В [исследовательском сравнении 142](research/142.md) с тремя повторами у каждого метода он прошёл 9 из 9 условий и показал меньшую среднюю потерю, чем библиотеки. В этой версии интервал по потере ниже нуля только против LightGBM. Для совместного вывода о двух целях требуется проверка одной фиксированной модели на других данных.
+
+~~~python
+from boostpaths.adaptive_table import AdaptiveTableBoost
+from boostpaths.concentrated import ConcentratedTableBoost
+
+model = AdaptiveTableBoost(random_state=7).fit(X_train, y_train)
+p = model.predict_proba(X_test)[:, 1]
+base, phi = model.explain(X_test[:8], reference=X_train[0])
+
+# Для массива NumPy с индикаторами категорий field_ids задаёт номер
+# исходного поля для каждого столбца. Нумерация подряд с нуля.
+compact = ConcentratedTableBoost(random_state=7).fit(X_train, y_train, groups=field_ids)
+base, grouped = compact.explain(X_test[:8], reference=X_train[0], groups=field_ids)
+~~~
+
+[Исполняемый пример](research/adaptive127/reproduce.md) задаёт внутренние разбиения явно. Поддерживаются бинарные метки и конечные числовые признаки.
+
 ## PairedTableBoost и совместный выбор условий
 
 [Реальные данные](results/118/Benchmark.html) · [Интерактивное дерево](results/115/PredicateSearch.html) · [Модель](src/boostpaths/paired.py) · [Поиск условий](src/boostpaths/joint.py) · [Англоязычная рукопись](research/joint115/manuscript.md) · [Программа публикаций](research/joint115/publication.md) · [Литература](research/joint115/related.md) · [Воспроизведение 115–126](research/joint115/reproduce.md)
