@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 244. Longer boosting paths and signed Shapley rankings
+
+[Try the SGEMM model](results/244/Select.html) · [Compare paths](results/244/Horizon.html) · [Change reference weights](results/244/Radius.html) · [English draft](output/pdf/FixedBaseline.pdf) · [Proofs](research/horizon244/theory.md) · [Study](research/244.md) · [Model](src/boostpaths/horizon_paths/model.py) · [Reproduction](research/horizon244/reproduce.md)
+
+Raising the round limit from 384 to 1,536 reversed the average lead reported in study 243. On the same three tasks, mean test log loss was 0.219961 for LightGBM, 0.220008 for XGBoost, 0.220565 for CatBoost and 0.220875 for CanopyBoost. Local two-field splits still beat their single-field control on all three. Validation selection of the pair penalty gave 0.220682. The list of trials was fixed, while CPU costs differed.
+
+A [rational certificate](src/boostpaths/horizon_paths/ranking.py) gives the smallest change in capped reference weights that breaks strict signed top-k separation at a fixed mean reference logit. On the main tasks 47.4 percent of Canopy's triples and 51.6 percent of LightGBM's survived every allowed transfer of up to ten percent of reference mass.
+
 ## 243. CanopyBoost and sharp bounds for binary splits
 
 [Try the fitted model](results/243/Canopy.html) · [Explore the bound](results/243/Envelope.html) · [English draft](output/pdf/BinarySplits.pdf) · [Proofs](research/canopy243/theory.md) · [Study](research/243.md) · [Model](src/boostpaths/canopy_paths/model.py) · [Reproduction](research/canopy243/reproduce.md)
