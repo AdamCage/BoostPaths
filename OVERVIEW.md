@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 235. When can a tree confirm an interaction?
+
+[Interactive results](results/235/Conditional.html) · [Study](research/235.md) · [Conditional test](research/conditional235/theory.md) · [Attainability bound](research/conditional235/support.md) · [Reproduction](research/conditional235/reproduce.md)
+
+The conditional test removed all 11 admissions in the additive synthetic refits while preserving the 16 primary four-field signals. Across 108 previously evaluated tasks, ConditionalPathBoost improved log loss on five, tied on 98 and lost on five versus the original path. All six adjusted intervals include zero. The technical note derives a sharp feasibility bound and a pruning rule for fixed-cut refinements.
+
 ## 234. Finding four hidden thresholds among 128 fields
 
 [Interactive results](results/234/Collision.html) · [Study](research/234.md) · [Algorithm](src/boostpaths/collision_paths/model.py) · [Derivation](research/collision234/derivation.md) · [Reproduction](research/collision234/reproduce.md)

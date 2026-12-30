@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When can a tree confirm an interaction? · BoostPaths 235</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3e;--muted:#415b69;--line:#c8d7dc;--teal:#086654;--rust:#954225}
+body{margin:0 auto;padding:36px 40px 48px;max-width:1070px;background:#f8f8f4;color:var(--ink);
+font:17px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;font-size:13px;font-weight:650;letter-spacing:1.6px;
+border-bottom:2px solid;color:var(--teal);padding-bottom:12px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+h1{font-size:clamp(38px,5vw,62px);margin:26px 0 15px}
+h2{font-size:31px;margin:32px 0 14px}
+h3{font-size:24px;margin:28px 0 12px}
+p{margin:12px 0 18px;max-width:87ch}
+.intro{font-size:22px;max-width:72ch;color:var(--teal);font-weight:600;line-height:1.35}
+small{display:block;color:var(--muted);font-size:15px}
+.scroll{overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}
+tr{border-bottom:1px solid var(--line);background:white}
+thead tr{background:#e8eeed}
+th,td{text-align:right;padding:10px 14px}
+th:first-child{text-align:left}
+.win,.loss{display:inline-block;min-width:106px;text-align:center;padding:4px 8px}
+.win{background:#d9efe8;color:var(--teal)}.loss{background:#f9e3da;color:var(--rust)}
+strong{color:var(--teal)}td strong{text-decoration:underline;text-underline-offset:3px}
+input[type=radio]{accent-color:var(--teal);margin:0 6px 0 0}
+label{cursor:pointer;white-space:nowrap;margin-right:20px}
+input:checked+label{color:var(--teal);font-weight:650}
+section{display:none}
+#tuned:checked~.tuned,#fixed:checked~.fixed{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.stats b{font-size:clamp(20px,2.1vw,25px)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{padding:20px 0;margin-top:30px;font-size:15px;border-top:2px solid var(--teal);color:var(--muted)}
+@media(max-width:720px){body{padding:23px 16px;font-size:16px}
+.stats{grid-template-columns:1fr;gap:12px}.stats div{display:flex;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:2px 6px}.stats b{font-size:17px}
+.intro{font-size:19px}header{font-size:10px;letter-spacing:1px}
+label{font-size:14px;margin-right:4px}table{font-size:13px}th,td{padding:8px 9px}}
+@media print{section{display:block;break-before:page}body{padding:0;font-size:12px}
+thead{display:table-header-group}input,label{display:none}table{font-size:11px}th,td{padding:4px}}
+
+#full:checked~.full,#inner:checked~.inner,#all:checked~.all,
+#develop:checked~.develop,#transfer:checked~.transfer{display:block}
+label{display:inline-block;padding:6px 0}
+.stats{border-bottom:1px solid var(--line)}
+.counts{padding:10px 0 12px;background:white}
+.count{display:grid;grid-template-columns:235px 1fr 54px;gap:8px;align-items:center;font-size:16px;margin:6px 14px}
+.count div{background:#edf1f1}.count i{display:block;height:16px;background:#627b8a}
+.count b{text-align:right}.empty i,.small i{background:var(--rust)}
+.used i,.admitted i{background:var(--teal)}.used{color:var(--teal);font-weight:bold}
+.interval{position:relative;min-width:195px;height:24px;
+background:linear-gradient(90deg,transparent 49.7%,#7f9097 49.7%,#7f9097 50.3%,transparent 50.3%)}
+.interval i,.interval b{position:absolute;background:var(--teal);top:11px;height:2px}
+.interval b{width:9px;height:9px;top:7px;transform:translateX(-50%);border-radius:100%}
+@media(max-width:720px){.count{grid-template-columns:153px 1fr 30px;margin:5px;font-size:13px}}
+@media print{.counts,tr{break-inside:avoid}.counts,.interval{print-color-adjust:exact}section{break-before:auto}}
+</style>
+<body><header><span>BOOSTPATHS &nbsp; / &nbsp; 235</span><span>INTERACTION TESTS</span></header>
+<main><h1>When can a tree confirm an interaction?</h1>
+<p class="intro">Compared with the original path, the two-test model changed log loss on
+10 of 108 previously evaluated tasks. Five improved and five got worse.
+All six adjusted intervals include zero.</p>
+<p>The search proposes one product of two to four signs for a boosting path. A first test checks
+association with the target. A second asks whether the binary table contains a highest-order
+logit interaction after allowing all lower orders. Both use the same confirmation rows, held apart from the search.</p>
+<h2>Where did the proposals go?</h2>
+<p>Two splits per source give 216 fits. An interaction is first proposed during validation,
+then selected afresh during final fitting. Switch between those two stages.</p>
+<div role="group" aria-label="Fitting stage">
+<input id="full" type="radio" name="stage" checked><label for="full">Final refits</label>
+<input id="inner" type="radio" name="stage"><label for="inner">Validation stage</label>
+<section class="full">
+    <h3>Final refits</h3>
+    <div class="stats"><div><small>Passed association</small><b>179 / 216</b></div>
+    <div><small>Feasible at observed margins</small><b>53 / 179</b></div>
+    <div><small>Passed both tests</small><b>13 / 179</b></div></div>
+    <p>Each of the 179 candidates passing the first test appears in exactly one category.</p>
+    <div class="counts"><div class="count empty"><span>Missing cells</span><div><i style="width:56.425%"></i></div><b>101</b></div><div class="count fixed"><span>Only one possible table</span><div><i style="width:5.587%"></i></div><b>10</b></div><div class="count coarse"><span>Threshold unreachable</span><div><i style="width:8.380%"></i></div><b>15</b></div><div class="count weak"><span>Observed effect too weak</span><div><i style="width:22.346%"></i></div><b>40</b></div><div class="count used"><span>Used in a tree</span><div><i style="width:7.263%"></i></div><b>13</b></div></div><div class="scroll"><table><thead><tr><th scope=col>Order</th><th scope=col>Proposed</th><th scope=col>First pass</th><th scope=col>Missing cells</th><th scope=col>Feasible</th><th scope=col>Both pass</th></tr></thead><tbody><tr><th scope=row>2</th><td>127</td><td>107</td><td>38</td><td>49</td><td>12</td></tr><tr><th scope=row>3</th><td>41</td><td>37</td><td>28</td><td>4</td><td>1</td></tr><tr><th scope=row>4</th><td>48</td><td>35</td><td>35</td><td>0</td><td>0</td></tr></tbody></table></div>
+    </section><section class="inner">
+    <h3>Validation stage</h3>
+    <div class="stats"><div><small>Passed association</small><b>179 / 216</b></div>
+    <div><small>Feasible at observed margins</small><b>54 / 179</b></div>
+    <div><small>Passed both tests</small><b>9 / 179</b></div></div>
+    <p>Each of the 179 candidates passing the first test appears in exactly one category.</p>
+    <div class="counts"><div class="count empty"><span>Missing cells</span><div><i style="width:51.397%"></i></div><b>92</b></div><div class="count fixed"><span>Only one possible table</span><div><i style="width:3.911%"></i></div><b>7</b></div><div class="count coarse"><span>Threshold unreachable</span><div><i style="width:14.525%"></i></div><b>26</b></div><div class="count weak"><span>Observed effect too weak</span><div><i style="width:25.140%"></i></div><b>45</b></div><div class="count used"><span>Used in a tree</span><div><i style="width:5.028%"></i></div><b>9</b></div></div><div class="scroll"><table><thead><tr><th scope=col>Order</th><th scope=col>Proposed</th><th scope=col>First pass</th><th scope=col>Missing cells</th><th scope=col>Feasible</th><th scope=col>Both pass</th></tr></thead><tbody><tr><th scope=row>2</th><td>124</td><td>112</td><td>33</td><td>50</td><td>9</td></tr><tr><th scope=row>3</th><td>45</td><td>37</td><td>29</td><td>4</td><td>0</td></tr><tr><th scope=row>4</th><td>47</td><td>30</td><td>30</td><td>0</td><td>0</td></tr></tbody></table></div>
+    </section></div>
+<p>In every final four-field proposal that passed the first test, at least one of the
+16 cells was empty. Even perfect parity cannot pass the conditional test on that design.</p>
+<details><summary>What makes a decision feasible?</summary>
+<p>The analysis of support was added after the protocol was fixed. It did not affect training.
+Even with all cells present, holding lower-order counts fixed can leave only one possible table.
+Sometimes several tables remain but none can pass both tests. We checked the most favorable
+endpoint using integer counts.</p>
+<p>At a one-sided threshold of 0.005 the smallest possible confirmation sizes are 13, 16 and
+24 rows for two, three and four fields, respectively. These lower bounds assume the best
+cell counts and labels. They say nothing about typical power.</p></details>
+<h2>Do predictions improve?</h2>
+<p>Paired log loss differences across 108 sources. Negative values favor the two-test model.
+The dot marks the mean and the segment spans the two-sided interval with Bonferroni correction
+for six comparisons. The vertical line is zero.</p>
+<div class="scroll"><table><thead><tr><th scope=col>Two tests minus</th><th scope=col>Mean</th><th scope=col>← lower  ·  0  ·  higher →</th><th scope=col>Adjusted interval</th><th scope=col>W / T / L</th></tr></thead><tbody><tr><th scope=row>Original path</th><td>+0.000023</td><td><div class="interval"><i style="left:49.4533%;width:1.3001%"></i><b style="left:50.1033%"></b></div></td><td>[−0.000120, +0.000166]</td><td>5 / 98 / 5</td></tr><tr><th scope=row>Association only</th><td>−0.000097</td><td><div class="interval"><i style="left:47.6425%;width:3.8367%"></i><b style="left:49.5608%"></b></div></td><td>[−0.000519, +0.000325]</td><td>46 / 13 / 49</td></tr><tr><th scope=row>Unpooled split</th><td>−0.000056</td><td><div class="interval"><i style="left:48.3584%;width:2.7765%"></i><b style="left:49.7467%"></b></div></td><td>[−0.000361, +0.000250]</td><td>55 / 10 / 43</td></tr><tr><th scope=row>CatBoost</th><td>−0.001939</td><td><div class="interval"><i style="left:24.0207%;width:34.3287%"></i><b style="left:41.1850%"></b></div></td><td>[−0.005715, +0.001837]</td><td>46 / 0 / 62</td></tr><tr><th scope=row>LightGBM</th><td>−0.004710</td><td><div class="interval"><i style="left:3.7396%;width:49.7012%"></i><b style="left:28.5902%"></b></div></td><td>[−0.010177, +0.000757]</td><td>65 / 0 / 43</td></tr><tr><th scope=row>XGBoost</th><td>−0.004894</td><td><div class="interval"><i style="left:2.7992%;width:49.9128%"></i><b style="left:27.7555%"></b></div></td><td>[−0.010384, +0.000597]</td><td>60 / 0 / 48</td></tr></tbody></table></div>
+<p>W / T / L counts wins, ties and losses. The mean is lower than CatBoost’s,
+but CatBoost wins on 62 tasks. Both measurements use the same test splits.</p>
+<details><summary>All changes from the original path</summary><div class="scroll"><table><thead><tr><th scope=col>Source</th><th scope=col>Original path</th><th scope=col>Two tests</th><th scope=col>Difference</th></tr></thead><tbody><tr><th scope=row>reef</th><td>0.512676</td><td>0.510618</td><td>−0.002057</td></tr><tr><th scope=row>mtluse</th><td>0.330638</td><td>0.329825</td><td>−0.000813</td></tr><tr><th scope=row>sportgate</th><td>0.251644</td><td>0.250835</td><td>−0.000809</td></tr><tr><th scope=row>front</th><td>0.334528</td><td>0.334398</td><td>−0.000131</td></tr><tr><th scope=row>minterms</th><td>0.472897</td><td>0.472863</td><td>−0.000034</td></tr><tr><th scope=row>lakecatch</th><td>0.472973</td><td>0.472982</td><td>+0.000009</td></tr><tr><th scope=row>tatebuy</th><td>0.638771</td><td>0.638786</td><td>+0.000015</td></tr><tr><th scope=row>rackroof</th><td>0.332675</td><td>0.332714</td><td>+0.000039</td></tr><tr><th scope=row>riversize</th><td>0.576549</td><td>0.577699</td><td>+0.001149</td></tr><tr><th scope=row>vandusk</th><td>0.264659</td><td>0.269745</td><td>+0.005087</td></tr></tbody></table></div></details>
+<h2>Prediction and interpretation</h2>
+<div role="group" aria-label="Source panel">
+<input id="all" type="radio" name="panel" checked><label for="all">All</label>
+<input id="develop" type="radio" name="panel"><label for="develop">Development</label>
+<input id="transfer" type="radio" name="panel"><label for="transfer">Transfer</label>
+<section class="all"><h3>All 108 tasks</h3><div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Loss ↓</th><th scope=col>AUC ↑</th><th scope=col>Brier ↓</th><th scope=col>Share ↓</th><th scope=col>Top 3 ↑</th><th scope=col>Masking ↑</th></tr></thead><tbody><tr><th scope=row>Two tests</th><td>0.434937</td><td>0.7623</td><td><strong>0.1431</strong></td><td>0.5631</td><td>0.8941</td><td>0.6716</td></tr><tr><th scope=row>Original path</th><td><strong>0.434914</strong></td><td>0.7624</td><td>0.1431</td><td>0.5631</td><td><strong>0.8942</strong></td><td>0.6715</td></tr><tr><th scope=row>Association only</th><td>0.435033</td><td>0.7621</td><td>0.1432</td><td>0.5640</td><td>0.8887</td><td><strong>0.6729</strong></td></tr><tr><th scope=row>Unpooled split</th><td>0.434992</td><td>0.7622</td><td>0.1431</td><td><strong>0.5620</strong></td><td>0.8915</td><td>0.6716</td></tr><tr><th scope=row>CatBoost</th><td>0.436876</td><td><strong>0.7628</strong></td><td>0.1434</td><td>0.6003</td><td>0.8677</td><td>0.6478</td></tr><tr><th scope=row>LightGBM</th><td>0.439647</td><td>0.7576</td><td>0.1442</td><td>0.5658</td><td>0.8811</td><td>0.6610</td></tr><tr><th scope=row>XGBoost</th><td>0.439830</td><td>0.7552</td><td>0.1444</td><td>0.5774</td><td>0.8769</td><td>0.6589</td></tr></tbody></table></div></section><section class="develop"><h3>Development panel</h3><div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Loss ↓</th><th scope=col>AUC ↑</th><th scope=col>Brier ↓</th><th scope=col>Share ↓</th><th scope=col>Top 3 ↑</th><th scope=col>Masking ↑</th></tr></thead><tbody><tr><th scope=row>Two tests</th><td>0.432056</td><td>0.7682</td><td><strong>0.1426</strong></td><td>0.5696</td><td>0.9009</td><td>0.6608</td></tr><tr><th scope=row>Original path</th><td><strong>0.432027</strong></td><td><strong>0.7682</strong></td><td>0.1426</td><td>0.5696</td><td><strong>0.9010</strong></td><td>0.6607</td></tr><tr><th scope=row>Association only</th><td>0.432199</td><td>0.7679</td><td>0.1426</td><td>0.5696</td><td>0.8971</td><td><strong>0.6615</strong></td></tr><tr><th scope=row>Unpooled split</th><td>0.432231</td><td>0.7680</td><td>0.1427</td><td><strong>0.5681</strong></td><td>0.8983</td><td>0.6603</td></tr><tr><th scope=row>CatBoost</th><td>0.434291</td><td>0.7645</td><td>0.1432</td><td>0.6066</td><td>0.8734</td><td>0.6369</td></tr><tr><th scope=row>LightGBM</th><td>0.437452</td><td>0.7624</td><td>0.1439</td><td>0.5691</td><td>0.8923</td><td>0.6520</td></tr><tr><th scope=row>XGBoost</th><td>0.437855</td><td>0.7600</td><td>0.1443</td><td>0.5837</td><td>0.8819</td><td>0.6483</td></tr></tbody></table></div></section><section class="transfer"><h3>Historical transfer panel</h3><div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Loss ↓</th><th scope=col>AUC ↑</th><th scope=col>Brier ↓</th><th scope=col>Share ↓</th><th scope=col>Top 3 ↑</th><th scope=col>Masking ↑</th></tr></thead><tbody><tr><th scope=row>Two tests</th><td>0.444499</td><td>0.7431</td><td>0.1448</td><td>0.5417</td><td><strong>0.8717</strong></td><td>0.7075</td></tr><tr><th scope=row>Original path</th><td>0.444499</td><td>0.7430</td><td>0.1448</td><td><strong>0.5416</strong></td><td><strong>0.8717</strong></td><td>0.7075</td></tr><tr><th scope=row>Association only</th><td>0.444443</td><td>0.7427</td><td>0.1449</td><td>0.5452</td><td>0.8608</td><td><strong>0.7107</strong></td></tr><tr><th scope=row>Unpooled split</th><td><strong>0.444160</strong></td><td>0.7430</td><td>0.1448</td><td>0.5417</td><td>0.8688</td><td>0.7092</td></tr><tr><th scope=row>CatBoost</th><td>0.445459</td><td><strong>0.7572</strong></td><td><strong>0.1444</strong></td><td>0.5795</td><td>0.8488</td><td>0.6838</td></tr><tr><th scope=row>LightGBM</th><td>0.446933</td><td>0.7419</td><td>0.1451</td><td>0.5548</td><td>0.8438</td><td>0.6907</td></tr><tr><th scope=row>XGBoost</th><td>0.446388</td><td>0.7394</td><td>0.1447</td><td>0.5566</td><td>0.8604</td><td>0.6941</td></tr></tbody></table></div></section></div>
+<p>Share measures the fraction of groups accounting for 90% of absolute attribution mass.
+Top 3 measures overlap across fits. Masking compares the effects of replacing highly ranked
+groups with replacing random groups. These are descriptive diagnostics of model behavior.</p>
+<h2>What did the second test fix?</h2>
+<p>Each entry counts accepted proposals out of 16 on previously generated data from study 234.
+All admissions on the additive law disappear while centered products survive.
+The test cannot retrieve a signal missed by the search.</p>
+<div class="scroll"><table><thead><tr><th scope=col>Law</th><th scope=col>Inner · first</th><th scope=col>Inner · both</th><th scope=col>Full · first</th><th scope=col>Full · both</th></tr></thead><tbody><tr><th scope=row>Four signs + modifier</th><td>16</td><td>16</td><td>16</td><td>16</td></tr><tr><th scope=row>Two signs + modifier</th><td>16</td><td>16</td><td>16</td><td>16</td></tr><tr><th scope=row>Shifted cuts</th><td>0</td><td>0</td><td>2</td><td>2</td></tr><tr><th scope=row>Additive</th><td>7</td><td>0</td><td>11</td><td>0</td></tr><tr><th scope=row>Noise</th><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<footer>BoostPaths 235 · Four path variants fitted on identical splits · Library results from
+study 232 · Six paths of up to 768 rounds · Previously examined sources · No fresh external validation
+or comparison on equal processor time.</footer></main></body></html>
