@@ -1,0 +1,15 @@
+{
+  "research/226.md": "aa711a38f095109a65255093eba4864a3531ee960c3c41a03cf7c9c4b5443512",
+  "research/step226/check.py": "a0b8bd4cd64b3fde1fc62393b0155cda1539141087af5410a72eaead2f475efa",
+  "research/step226/plan.md": "99ed55ede51698674094dab452951ff8c4080f421684ac646de38426e94b015e",
+  "research/step226/run.py": "9609302998db92f8f26fdf1b24efb419dc224b876eeef7fccc3e1f1d3fad0c0b",
+  "research/step226/tables.py": "2f7e26ed98f9b67bc3c3d5ad59065201ddf323c3a4eb120f3031d3b9535ed018",
+  "results/225/manifest.json": "a71a483850450fd3b6f524dc093ce8e7a440092630f13c6547a069ce617fde73",
+  "results/226/choices.csv": "15f3cfad4a2a08fddd562f628e999cb45feaeb2d3b70c38a15d6550200847de5",
+  "results/226/means.csv": "e153a763526e42c0ea137632a5b6c22fc0268fd1445b30c92971c8294abcd884",
+  "results/226/points.csv": "235d6c3b1ded8045e708ba467812574074ce487e07203d32ca85c36e598da3bb",
+  "results/226/protocol.json": "be3ac4ba6c4e07a1f13d3dde5dd2e8b5b9850161738863c8f79c8687d3045088",
+  "results/226/runs.jsonl": "00529befeba3f5a2598559ba550cb0be0653624028d0da1fd6fec5c23d4f49d3",
+  "src/boostpaths/step_switch/candidates.py": "72dd455de263d5772854e6577ddb448cc07b01e6b7fdcbbe8bdb2d945aa05696",
+  "tests/test_switch226.py": "a3b7274890784bc3fb32a57fa337c92d077a8145a9929df49e5e98083e13e188"
+}
