@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 238. When does a second look at leaf values help?
+
+[Interactive example and results](results/238/Refit.html) · [Study](research/238.md) · [Model](src/boostpaths/refit_paths/model.py) · [Derivation](research/refit238/theory.md) · [Reproduction](research/refit238/reproduce.md)
+
+RefitPathBoost optimizes each leaf around the hierarchical estimate and checks the actual scaled update. On seven large tasks where the old model often reached the search limit, it beat the 237 control seven times and closed 74.6% of the mean log loss gap to CatBoost. Across all 108 tasks mean loss increased by 0.000674. All eleven adjusted intervals covered zero.
+
 ## 237. Different features on each side of a split
 
 [Interactive example and results](results/237/Context.html) · [Study](research/237.md) · [Model](src/boostpaths/context_paths/model.py) · [Derivation](research/context237/theory.md) · [Reproduction](research/context237/reproduce.md)

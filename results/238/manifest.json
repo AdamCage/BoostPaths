@@ -1,0 +1,23 @@
+{
+  "research/238.md": "fddd1cd11f8332885bb98c9c2a807d7e14c48659a7d29d14e9c97fb106ce0c90",
+  "research/refit238/check.py": "162a4a178b2bb65a797ddf99692210c004bfac4146ae8777b55b423040f7558d",
+  "research/refit238/plan.md": "34531eaf57c01e56f3da3cd4b144ff57638290d854067446f823f3b08152926f",
+  "research/refit238/report.py": "0c6a540e57227b9880c00cda1167bbc9cc168b25e8f12c1d646802e275f10350",
+  "research/refit238/reproduce.md": "83deb588b2b2783b7070539f05b1464a50e7a63f48a6294cafdfddbeba37f715",
+  "research/refit238/run.py": "5bd000814a893291b009747652952383e9c76347e78cddf1df0c1eca12ce6c9b",
+  "research/refit238/theory.md": "ec099552fd99c13d1de375daf7aa44b7dd2a244d9ed553d327816ac802b1a68a",
+  "research/refit238/verify.py": "4b05c2b283e9578ef825d1d258fc4b3ae851b86ef5c6f9c3f925690c69e9fc35",
+  "results/237/manifest.json": "816ce50898585b0cf7990425c694dafbfa3d543b0b61730a1c6c6c1ae2c681c3",
+  "results/238/Refit.html": "f195c228caf9955f53477240313322d140f2c0ce9e0bed0dadbc7522660ae32c",
+  "results/238/choices.csv": "9076d295af202bd1f6cc547f4fbc0f22eec32a34f87675217d57566e114b7d97",
+  "results/238/effects.csv": "c51eef3495f92bdfb76bd1b9dc8806d14756d88a4031c97b060bf3098f84d697",
+  "results/238/means.csv": "55f21eff28621e703a7bd54b320377e51a69842564550ceb06b07f02f9ad99bb",
+  "results/238/protocol.json": "260ec049a45a559b7fb0d1f1a97f40a3858d9757cce54281b5a308099a4fb6a2",
+  "results/238/runs.jsonl": "bb9e0057f9129080b29f0d46e1aa3d40e910cd78638c2889b6beca5ab7a7ca26",
+  "results/238/tasks.csv": "4b440a399711e9e663cd7dcc374f66bcaae580a5cf1f445457141527d9b97e4e",
+  "src/boostpaths/refit_paths/__init__.py": "2b46c844951aeb027a121bb7032e965ff0aae979dc9fa0f306f4041061c1e0e2",
+  "src/boostpaths/refit_paths/kernel.py": "1f0cb1b65b933a56f3f9203dd0e83b487c027d4ab05a4153ca26f2771fd31189",
+  "src/boostpaths/refit_paths/model.py": "1b5076b6c89321e7a09a79f38c410fade218a251c5dc0a0bb26c3160501b2c13",
+  "tests/test_refit_kernel238.py": "282791ad4f2586f6d60e608735bc661b0528762b30cda00a3c2f38fe42f47548",
+  "tests/test_refit_model238.py": "2079c5e037bbfe10ccfaf2789241ef2531aa91e39d242b571742e49795a9b887"
+}
