@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 232. What does a four-child split contribute?
+
+[Results](research/232.md) · [Interactive report](results/232/Contrast.html) · [SubspacePathBoost](src/boostpaths/contrast_paths/model.py) · [Derivation](research/contrast232/theory.md) · [Reproduction and example](research/contrast232/reproduce.md)
+
+Five variants allow independent subtrees below the same four-way test. The pure interaction had the lowest mean log loss (0.434914) on 108 previously inspected tasks. All four adjusted intervals include zero. Even with zero local update, the four-child transition retained 68.8% of the mean improvement over binary splits alone. This descriptive comparison leaves the specific benefit of the pure update unresolved.
+
 ## 231. Local split orders and pure pairwise interactions
 
 [Research draft](output/pdf/LatticeStep.pdf) · [Results](research/231.md) · [LatticePathBoost](src/boostpaths/lattice_paths/model.py) · [Derivation](research/lattice231/derivation.md) · [Reproduction and example](research/lattice231/reproduce.md)

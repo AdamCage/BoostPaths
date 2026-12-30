@@ -1,0 +1,23 @@
+{
+  "research/232.md": "565a53d2ef7f98b18777698f84488fe1ab68816b7cadf1ae095d78a8046b4e2f",
+  "research/contrast232/check.py": "b9b2e6d25c0a1cb0262bce697ce39e5f66f447ac0b4fa1806fe0f98a2892568e",
+  "research/contrast232/plan.md": "9add5511c4a06aa103695ccaa3fd4aefc5a6d8e97de83cd505c4144374eb4a5c",
+  "research/contrast232/report.py": "b62a26e2353d9f3a4211f095e377693a1be424a6cfe5704cf4098c9112740ee3",
+  "research/contrast232/reproduce.md": "d9248179189863087e25b8812759f9512cab58e4a1ca25214eceeafcb1b80bd9",
+  "research/contrast232/run.py": "0071f8eb017a1e1d0964e94a9b5333254dfe0a2c0e45a2f1e3d7b215d6463635",
+  "research/contrast232/theory.md": "d59f91272116fb179c06239c26542c4d5fac2d84cc2ef5e924352c23de1c9ed3",
+  "research/contrast232/verify.py": "3d8faf1ae0bbdce50296a6ea44bc8f27177b0ee7e0cdf98fcf8a2bef4eb91153",
+  "results/231/manifest.json": "fd2ec46e29be3e7e92e81fe59f8b0a6545831975a8fba1915a94317362fc1b53",
+  "results/232/Contrast.html": "a6cb55056fa301602797dc26156d2662e34ada89f6d438d34f2f46f1953051c7",
+  "results/232/choices.csv": "aac8f33e3af95120a11a3d16523ceaacc08bb5ca5664e5d5e21517a59aa7477c",
+  "results/232/effects.csv": "af6c6c13995f498e16899fb4a7fae8ebe02098fb1f421fbb06d43ea633483055",
+  "results/232/means.csv": "b82ecc452b3f6ff6f9389ffb81aeeb01a50a2b45362fd2b5594e611f64ab4146",
+  "results/232/protocol.json": "be107113cfe1ee64145e52ea6ad714c4fd1d671069f58ae7c47366998e91e77d",
+  "results/232/runs.jsonl": "0b17d510820263fad016463dc2c8ccf8fc539f7074e474bb95fe0e95ea235680",
+  "results/232/tasks.csv": "e92591b6833167394b7e5f0a89f1ec456a40fa4dd5d7933925659ef49a254ad9",
+  "src/boostpaths/contrast_paths/__init__.py": "3f789b0534a43ebeb10ee3f44fd411091d8226f71977bb76e5b48c11a0ebca45",
+  "src/boostpaths/contrast_paths/integral.py": "ec5e4eddc3947ad2d836113b50c34240b955d027af5454eb3cf99e703af8d5f4",
+  "src/boostpaths/contrast_paths/model.py": "fb8704af7bf1fa9e69a856ac8d1ff3e3a959565be11ca59ea82d5a9ac54eb7dc",
+  "tests/test_contrast_integral232.py": "0a7347ab773f10589c610e61cb52c3a90d229c86c8b5a363e218883d2e116c6e",
+  "tests/test_contrast_model232.py": "9c1c04531f98c92fc9d017e3001bdc668c11f7a83dc22469a207860d2f22ddb2"
+}
