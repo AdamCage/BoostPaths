@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 248. PooledBoost and local exceptions to a shared cut
+
+[Explore the results](results/248/Review.html) · [Interactive example](results/248/Geometry.html) · [Paper](output/pdf/PooledBoost.pdf) · [Derivation](research/pooled248/theory.md) · [Related work](research/pooled248/related.md) · [Estimator](src/boostpaths/pooled_paths/model.py) · [Replication](research/pooled248/reproduce.md)
+
+Each parent may stop, accept a common threshold with a partially pooled Newton jump or pay for a local rule including a two-column interaction. The local alternative bounds the influence of a parent on shared cut selection. The paper derives this bound and the regularization path for a fixed level.
+
+On 18 additional binary tasks the first configuration averaged **0.396739** log loss. CatBoost, LightGBM and XGBoost averaged 0.406399, 0.406131 and 0.408315. The respective win counts were **9, 15 and 16**. The primary criterion failed against CatBoost. Disabling pairs reduced the mean to 0.395577. Signed top-three stability was higher on average, while LightGBM and XGBoost required fewer fields to explain 90% of attribution mass.
+
+Run `python -BS research/pooled248/verify.py` to check the records, summaries, reports and offline pages without raw data.
+
 ## 247. GuardBoost and the cost of changing an explanation
 
 [Explore the results](results/247/Review.html) · [Try a mixture](results/247/Triangle.html) · [English manuscript](output/pdf/GuardBoost.pdf) · [Derivations](research/guarded247/theory.md) · [Related work](research/guarded247/related.md) · [Full report](research/247.md) · [Model](src/boostpaths/guarded_paths/model.py) · [Reproduction](research/guarded247/reproduce.md)
