@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 242. Entropy-constrained logit ensembles from finite tuples
+
+[Compare 108 tasks](results/242/Compare.html) · [Interactive example](results/242/Tuples.html) · [English draft](output/pdf/TupleWeights.pdf) · [Proofs](research/paired242/theory.md) · [Study](research/242.md) · [Model](src/boostpaths/paired_paths/model.py) · [Reproduction](research/paired242/reproduce.md)
+
+TuplePathBoost scores four-tuples of trajectories and collapses the solution to six logit weights. Across 108 development tasks, overlap of the top three features rose from 89.03% to 90.19%. An entropy-matched control reached 90.16%. Mean log loss changed from 0.434665 to 0.434813, with no established gain. The manuscript derives the leading change in the weights as tuple length grows and the transition to uniform weighting.
+
 ## 241. How much interaction does a moving split force?
 
 [Interactive example](results/241/Thresholds.html) · [English draft](output/pdf/MovingThresholds.pdf) · [Proofs](research/hinge241/theory.md) · [Study](research/241.md) · [Model](src/boostpaths/hinge_paths/model.py) · [Reproduction](research/hinge241/reproduce.md)
