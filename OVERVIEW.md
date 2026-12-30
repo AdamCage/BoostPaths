@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 236. Which thresholds can be tested?
+
+[Interactive results](results/236/Feasible.html) · [Study](research/236.md) · [Model](src/boostpaths/feasible_paths/model.py) · [Derivation](research/feasible236/theory.md) · [Reproduction](research/feasible236/reproduce.md)
+
+On fresh synthetic samples, three starting grids recovered 14 of 16 four-field products after a common positive shift and 10 of 16 after a negative shift. The previous search recovered none. With separate shifts both methods recovered five. Across 108 known real tasks the number of final admissions rose from 13 to 76. Mean log loss changed by −0.000000467 and all seven adjusted intervals included zero.
+
 ## 235. When can a tree confirm an interaction?
 
 [Interactive results](results/235/Conditional.html) · [Study](research/235.md) · [Conditional test](research/conditional235/theory.md) · [Attainability bound](research/conditional235/support.md) · [Reproduction](research/conditional235/reproduce.md)
