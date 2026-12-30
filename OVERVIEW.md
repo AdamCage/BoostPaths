@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Two proposals per tree level
+
+[Interactive example](results/171/Fork.html) · [Research manuscript](research/fork165/manuscript.md) · [Prior work](research/fork165/related.md) · [Code](src/boostpaths/fork_table.py) · [Reproduction](research/fork165/reproduce.md)
+
+ForkTableBoost assigns a pair of competing split proposals to the parents at a level. Each parent can also remain idle. The union of columns per table is bounded by five by default. Exact grouped Shapley values for the single-reference logit game require at most 32 coalitions per table and reference. [Study 171](research/171.md) gives a sharp loss separation for a single two-level table on a five-field distribution. It allows a learned first level and parent-specific maps even under the one-proposal restriction.
+
+The [primary evaluation](research/169.md) on 14 additional observational sources tested predictive superiority and three explanation margins against each of CatBoost, LightGBM and XGBoost. All three predictive intervals included zero. Only the three masking diagnostics passed. At 768 rounds, [LightGBM led the comparison](research/172.md). Subsequent development on those tasks produced [LadderForkBoost](src/boostpaths/ladder_fork.py). Mean log loss was 0.295154 versus 0.296291 for LightGBM, 0.300145 for XGBoost and 0.300968 for CatBoost with [ten fixed leaf updates](research/174.md). Ladder won 6 of 14 paired comparisons against each method. Removing ukfrost reversed the mean advantage over LightGBM and XGBoost. See [the paired estimates](results/173/paired.csv), [training perturbations](research/175.md) and [transfer to 34 small sources](research/176.md).
+
+Run `python -BS research/fork165/verify.py` from the repository root to verify the archived journals and reported tables for 165–176 with the Python standard library.
+
 ## Multivariate splits and external validation
 
 [Interactive example](results/157/Branches.html) · [Joint evaluation on 34 tasks](results/143/Benchmark.html) · [Large external panel](research/161.md) · [Replication 143–156](research/confirm143/reproduce.md) · [Code example and replication 157–164](research/duo157/reproduce.md)

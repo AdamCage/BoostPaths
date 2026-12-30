@@ -1,0 +1,13 @@
+panel,metric,model,rival,delta,low,high,passed,wins,losses
+all,logloss,consensus,surface,0.000156146176851,-0.000100749084363,0.000413041438065,False,2,5
+all,logloss,amplitude,surface,0.00028255090525,-0.000114517892962,0.000679619703461,False,1,6
+all,logloss,both,surface,0.000471055983907,-2.86593101922e-05,0.000970771278006,False,0,7
+all,fraction90,consensus,surface,-0.00857071995465,,0.00254943841393,True,5,0
+all,fraction90,amplitude,surface,-0.0203691893424,,0.00190560762697,True,6,0
+all,fraction90,both,surface,-0.0233081774376,,0.00321304193748,True,6,0
+all,top3,consensus,surface,0.00595238095238,,0.0221084154907,True,1,3
+all,top3,amplitude,surface,-0.0014880952381,,0.0113315896891,True,1,1
+all,top3,both,surface,0.00446428571429,,0.0206203202526,True,0,1
+all,mask_win,consensus,surface,-3.48772321429e-05,,0.00566318112934,True,3,3
+all,mask_win,amplitude,surface,-0.00852748325893,,0.00434721767915,True,5,2
+all,mask_win,both,surface,-0.0102364676339,,0.00563566820918,True,5,2

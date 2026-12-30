@@ -1,0 +1,17 @@
+panel,metric,model,rival,delta,low,high,passed,wins,losses
+small,logloss,ladder,concentrated,0.00168348056839,-0.00051538278787,0.00388234392464,False,15,19
+small,logloss,ladder,catboost,0.00187637487852,-0.00180074270395,0.00555349246098,False,14,20
+small,logloss,ladder,lightgbm,-0.00632318671411,-0.0130512781791,0.000404904750883,False,22,12
+small,logloss,ladder,xgboost,-0.00564831977073,-0.0122487106135,0.000952071072095,False,19,15
+small,fraction90,ladder,concentrated,0.044299609534,,0.0660860227835,False,3,31
+small,fraction90,ladder,catboost,-0.00360489949185,,0.0141516364953,True,18,14
+small,fraction90,ladder,lightgbm,0.0231992289437,,0.0390500854315,False,6,28
+small,fraction90,ladder,xgboost,0.0157517387297,,0.0335175521469,False,7,27
+small,top3,ladder,concentrated,0.0304330065359,,0.0548385101851,False,11,22
+small,top3,ladder,catboost,0.0259395424837,,0.0476326283167,False,6,26
+small,top3,ladder,lightgbm,0.0341094771242,,0.055699184948,False,7,27
+small,top3,ladder,xgboost,0.0343137254902,,0.0563077913159,False,5,27
+small,mask_win,ladder,concentrated,0.0156692804075,,0.0276269427071,True,9,25
+small,mask_win,ladder,catboost,-0.00287343941483,,0.00731285169012,True,18,16
+small,mask_win,ladder,lightgbm,-0.000129250919118,,0.0104093767015,True,16,18
+small,mask_win,ladder,xgboost,-0.00313313802083,,0.00749087781135,True,19,15
