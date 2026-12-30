@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 241. How much interaction does a moving split force?
+
+[Interactive example](results/241/Thresholds.html) · [English draft](output/pdf/MovingThresholds.pdf) · [Proofs](research/hinge241/theory.md) · [Study](research/241.md) · [Model](src/boostpaths/hinge_paths/model.py) · [Reproduction](research/hinge241/reproduce.md)
+
+HingePathBoost lets a threshold move across the two sides of an earlier test. For independent inputs we obtain sharp bounds on the interaction share of one table and on the sensitivity of Shapley attributions. All 6,328 eligible fitted pairs met the variance bounds. The comparison on 108 tasks did not establish a predictive benefit. On Jannis the wider, slower control with shared cutpoints outperformed the conditional rule.
+
 ## 240. Neighboring leaves and the accuracy of explanations
 
 [Smoothing and XOR](results/240/Cube.html) · [Reference calculator](results/240/References.html) · [English research draft](output/pdf/ReferencePairs.pdf) · [Study](research/240.md) · [Model](src/boostpaths/cube_paths/model.py) · [Reproduction](research/cube240/reproduce.md)
