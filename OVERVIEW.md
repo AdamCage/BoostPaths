@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 230. An additive start on 108 real tasks
+
+[Results](research/230.md) · [Interactive comparison](results/230/Start.html) · [MainEffectBoost](src/boostpaths/main_effects/model.py) · [Optimization](research/start230/optimization.md) · [Reproduction and example](research/start230/reproduce.md)
+
+One of six paths starts with a sum of smoothed main effects. On 108 previously inspected tasks MainEffectBoost had the lowest mean log loss of the six variants at 0.435798. It won 69 tasks against ScalePathBoost and 44 against CatBoost. All five adjusted intervals for loss differences include zero. Exact grouped contributions reconstruct the logit relative to a reference row. Capturing 90% of absolute attribution mass required more fields than for ScalePathBoost.
+
 ## 229. Screening for hidden switches under a dominant additive effect
 
 [Results](research/229.md) · [Interactive report](results/229/Residual.html) · [Estimator](src/boostpaths/peel_paths/model.py) · [Theory](research/peel229/theory.md) · [Reproduction](research/peel229/reproduce.md)
