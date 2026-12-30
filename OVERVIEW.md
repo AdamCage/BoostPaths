@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Allowing a hidden switch to compete in every boosting round
+
+[English research draft](output/pdf/HiddenSwitch.pdf) · [Model](src/boostpaths/step_switch/model.py) · [Runnable example](research/mixed228/demo.py) · [Reproduction](research/mixed228/reproduce.md)
+
+CompetingRouteBoost estimates the candidate signs on training data. On the second of six trajectories it then compares an ordinary step, a two-sign table, a switching tree and a projected Newton direction at each round. The [single-step gain](research/226.md) did not persist for the [full ensemble](research/227.md) on 108 previously used datasets. Mean log loss was 0.436233 versus 0.436062 for ScalePathBoost. All three paired intervals against the libraries spanned zero.
+
+In [study 228](research/228.md) the conditional rule explained only part of the signal. With eight additional predictors, expected loss was 0.4959 versus 0.5514 for direct replacement and 0.5715 for the original ensemble. All twelve primary risk and attribution contrasts passed on 16 fresh draws. One strong additive effect displaced an expert in the second law, as predicted by the [population calculation](research/mixed228/population.md). Run `python -m research.mixed228.demo` with the locked environment to reproduce the first result.
+
 ## A root split with no marginal label signal
 
 [Interactive example](results/221/Switch.html) · [Model](src/boostpaths/switch_paths/model.py) · [Theory](research/switch221/theory.md) · [Related work](research/switch221/related.md) · [Reproduction](research/switch221/reproduce.md)
