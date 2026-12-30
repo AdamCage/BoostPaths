@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 233. Three published test sets under a CPU budget
+
+[Interactive results](results/233/Official.html) · [Study](research/233.md) · [Data sources](research/official233/sources.md) · [Why a pure interaction can change a main effect](research/official233/identity.md) · [Reproduction](research/official233/reproduce.md)
+
+SubspacePathBoost lost all nine log-loss comparisons with CatBoost, LightGBM and XGBoost on the published test partitions of Dota 2, Scania APS and modeldata cells. Its mean loss was 0.360067 against 0.354057 for LightGBM. All 18 library searches met the CPU floor. Restricting the comparisons to six preset configurations preserved all nine signs. The candidate had the lowest mean cost on Scania under the specified loss matrix. Its attributions were more concentrated on average but less stable across fits.
+
 ## 232. What does a four-child split contribute?
 
 [Results](research/232.md) · [Interactive report](results/232/Contrast.html) · [SubspacePathBoost](src/boostpaths/contrast_paths/model.py) · [Derivation](research/contrast232/theory.md) · [Reproduction and example](research/contrast232/reproduce.md)

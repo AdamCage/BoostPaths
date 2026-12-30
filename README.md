@@ -2,6 +2,12 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 233. Проверка на трёх опубликованных тестах
+
+[Исследование](research/233.md) · [Интерактивное приложение](results/233/Official.html) · [Источники](research/official233/sources.md) · [Разложение шага](research/official233/identity.md) · [Запуск и примеры](research/official233/reproduce.md)
+
+На тестовых частях Dota 2, Scania APS и modeldata cells вариант pure проиграл по log loss все девять сравнений с CatBoost, LightGBM и XGBoost. Средние потери составили 0,360067 у SubspacePathBoost и 0,354057 у лидера LightGBM. Библиотеки достигли требуемого бюджета CPU в 18 случаях из 18. При исходных шести настройках знаки девяти разностей сохранились. На Scania у кандидата наименьшая средняя стоимость ошибок при заданном пороге. На трёх задачах его объяснения в среднем компактнее, а тройка ведущих полей менее стабильна.
+
 ## 232. Что даёт одновременная проверка двух условий
 
 [Исследование](research/232.md) · [Интерактивный отчёт](results/232/Contrast.html) · [SubspacePathBoost](src/boostpaths/contrast_paths/model.py) · [Математика](research/contrast232/theory.md) · [Запуск и пример](research/contrast232/reproduce.md)
