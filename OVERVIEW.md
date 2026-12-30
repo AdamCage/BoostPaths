@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 239. Can leaf refinement transfer to three new tasks?
+
+[Interactive results](results/239/Shift.html) · [English research draft](output/pdf/AnchoredLeaves.pdf) · [Study](research/239.md) · [Single-crossing result](research/shift239/rate.md) · [Reproduction](research/shift239/reproduce.md)
+
+RefitPathBoost improved log loss over its original version on all three new tasks and 14 of 17 held-out blocks. Equal task weights give a mean loss of 0.410831 versus 0.421226 for XGBoost, 0.430734 for CatBoost and 0.436909 for LightGBM. The refined variant won four of nine library comparisons. Its lead in the mean depends on CanadaFiresD. Every library beat it on every Jannis fold. Exact contributions reconstructed logits to within 2.2 × 10⁻¹⁴.
+
 ## 238. When does a second look at leaf values help?
 
 [Interactive example and results](results/238/Refit.html) · [Study](research/238.md) · [Model](src/boostpaths/refit_paths/model.py) · [Derivation](research/refit238/theory.md) · [Reproduction](research/refit238/reproduce.md)
