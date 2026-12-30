@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## When should a boosting step depart from a tree?
+
+[ContrastBoost](src/boostpaths/contrast.py) compares a histogram tree with linear, recurrent, spectral and sign-product updates. [PathContrastBoost](src/boostpaths/pathcontrast.py) preserves a separate tree path and weights both paths using validation curves. Both classifiers provide additive logit explanations. The complete model uses a combination of reference Shapley and secant rules.
+
+On 84 previously studied sources, PathContrastBoost averaged lower log loss than three two-configuration library controls. The uncertainty intervals depend on the comparison protocol. On 25 additional sources the primary comparison yielded 0.485718 for PathContrastBoost, 0.487593 for CatBoost, 0.485356 for LightGBM and 0.486704 for XGBoost. All three paired intervals included zero. The clearest evidence concerns controlled high-order interactions and rotated boundaries.
+
+[Research draft](research/step075/manuscript.md) · [Interactive comparisons](results/074/BoostPaths-071-074.html) · [New-source protocol](research/external074/plan.md) · [Per-task results](results/074/tasks.csv) · [Reproduction](research/time073/reproduce.md)
+
 ## When should boosting revisit a feature pair?
 
 [Studies 062–070](https://github.com/AdamCage/BoostPaths/releases/tag/v0.43.0) examine how to decide whether to revisit feature pairs using held-out predictions. In [study 070](research/070.md), [PursuitPairBoost](src/boostpaths/pursuitpair.py) revisits selected pairs with oblique and product thresholds. On 98 previously studied datasets with 64 or 128 training labels, it reduced mean log loss by 0.92% relative to Gate and 1.02% relative to CatWide, a calibrated CPU CatBoost procedure. The training CPU cap was one second for up to 64 features and three seconds otherwise.

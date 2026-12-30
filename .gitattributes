@@ -7,3 +7,14 @@
 data/public/transfer/data_banknote_authentication.txt -text
 results/**/*.json -text
 native/*.patch text eol=lf whitespace=-blank-at-eol
+
+# Preserve the exact bytes hashed before fitting in results/074/protocol.json.
+research/external074/plan.md -text whitespace=cr-at-eol
+research/external074/run.py -text whitespace=cr-at-eol
+research/hybrid071/analyze.py -text whitespace=cr-at-eol
+research/hybrid071/run.py -text whitespace=cr-at-eol
+research/sparse072/run.py -text whitespace=cr-at-eol
+research/time073/budget.py -text whitespace=cr-at-eol
+src/boostpaths/contrast.py -text whitespace=cr-at-eol
+src/boostpaths/contrast_kernel.py -text whitespace=cr-at-eol
+src/boostpaths/pathcontrast.py -text whitespace=cr-at-eol

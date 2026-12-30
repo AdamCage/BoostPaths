@@ -1,0 +1,50 @@
+{
+  "files": {
+    "research/external074/panel.py": "343c710ccd645baab8f9afe4f5ef6f91fa8210b4280cd9420e2dc835df02336f",
+    "research/external074/plan.md": "e4b75118ddeaeaf2d5be21a5dfdda328961e1220bad11a812ddd2dc3b80488a0",
+    "research/external074/run.py": "90c8c8f4e3bbe29798ebfc1ae6426941e1ce82b3c6d31a521fa1f2a26f8eb90c",
+    "research/hybrid071/analyze.py": "51809377126c709c41afdac13798c8914dfab6d58580e91a540ba940c7cb2d63",
+    "research/hybrid071/baselines.py": "6e63bcd0d6d4bcae8d996db319a21e555b4754a369fc2822e1aa42a66d5a998a",
+    "research/hybrid071/data.py": "3a333f142064a46ab7ef9d59f92c4a3dd31d0f96ec38c3e67a7af2bd56a444ca",
+    "research/hybrid071/run.py": "4140c79490b5bf91e805abe99ea2436ff2d1cc93b9c8c75edb24222d221780b6",
+    "research/sparse072/controls.py": "01ae220571daf16c5900a59fd403e849df9e7e9399f80291be3d1433f50dfe67",
+    "research/sparse072/run.py": "7479785e6596e87ed00a3c2d23ecd733df8b76e4ee163f7e4d72e4fc4bb7dc6d",
+    "research/time073/budget.py": "efe0733c30ad53f7c0f6974fa2faae53ad979d40866d58be829fa0a897eb5a23",
+    "src/boostpaths/contrast.py": "aa911e5e53453cfe9829d473ae6e073d5eadddee9f66d7968023f0203ecac0bf",
+    "src/boostpaths/contrast_kernel.py": "0bf93db6d2923f5ad9215c31cf608da0885723bb472c9e582370705e74685448",
+    "src/boostpaths/direction_kernel.py": "51afa7b8ff436a31969628657da360f4818f2153435889ce90268c13fbad46e7",
+    "src/boostpaths/pathcontrast.py": "0b34013fc78c02c2774fe7678fd9760d7df4aec28ef619b40a600f6f53adde2a"
+  },
+  "seeds": [
+    74011,
+    74012,
+    74013
+  ],
+  "tasks": [
+    "affairs",
+    "ausvisits",
+    "nmes",
+    "medicaid",
+    "spainfood",
+    "ukbudget",
+    "ces11",
+    "chile88",
+    "chds",
+    "bdims",
+    "satgpa",
+    "yrbss",
+    "lahomes",
+    "sopa",
+    "gss10",
+    "sapa",
+    "essgb",
+    "anes84",
+    "ecoapple",
+    "union94",
+    "sleep75",
+    "nass",
+    "flchain",
+    "charter",
+    "rwm84"
+  ]
+}
