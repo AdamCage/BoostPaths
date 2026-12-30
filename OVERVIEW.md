@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 231. Local split orders and pure pairwise interactions
+
+[Research draft](output/pdf/LatticeStep.pdf) · [Results](research/231.md) · [LatticePathBoost](src/boostpaths/lattice_paths/model.py) · [Derivation](research/lattice231/derivation.md) · [Reproduction and example](research/lattice231/reproduce.md)
+
+At each node, a tree may inspect one bit or two and continue in a different order in each branch. Integrating over these trees takes 729 states for six selected threshold bits. The fitted step stores just 64 leaf values.
+
+On 108 previously inspected tasks the prespecified model obtained mean log loss 0.434937. It won 75 tasks against ScalePathBoost and 68 against MainEffectBoost. The upper bounds for both mean differences were negative after adjustment for eight comparisons. The model won 47 tasks against CatBoost. Adjusted intervals against all three libraries included zero. Nine bounds on explanation diagnostics were below the 0.03 margin.
+
 ## 230. An additive start on 108 real tasks
 
 [Results](research/230.md) · [Interactive comparison](results/230/Start.html) · [MainEffectBoost](src/boostpaths/main_effects/model.py) · [Optimization](research/start230/optimization.md) · [Reproduction and example](research/start230/reproduce.md)

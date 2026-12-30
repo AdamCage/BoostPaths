@@ -3,6 +3,7 @@
 output/pdf/AlignedRouteBoost.pdf binary
 output/pdf/SharedEffects.pdf binary
 output/pdf/HiddenSwitch.pdf binary
+output/pdf/LatticeStep.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text
