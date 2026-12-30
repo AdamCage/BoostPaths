@@ -1,0 +1,2 @@
+tasks,active,retained,cpu_speedup,median_speedup,geometric_speedup,faster,racing_cpu,racing_seconds,racing_predict_cpu,racing_predict,paired_cpu,paired_seconds,paired_predict_cpu,paired_predict
+6,3,1.16666666667,4.01327433628,3.89197523986,4.15503007782,6,81.21875,81.9462478003,1.625,1.6049673002,325.953125,328.3682207,8.03125,8.05193630001

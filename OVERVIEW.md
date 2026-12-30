@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## PairedTableBoost and joint predicate search
+
+[Working paper](research/joint115/manuscript.md) · [Specification](research/joint115/method.md) · [Prior work](research/joint115/related.md) · [Benchmark](results/118/Benchmark.html) · [Interactive tree](results/115/PredicateSearch.html) · [Reproduction](research/joint115/reproduce.md)
+
+[PairedPredicateBoost](src/boostpaths/joint.py) chooses two sparse predicates jointly in a four-cell Newton table. Each predicate can read four columns. On 12 signs with no marginal signal, the first pair captured the eight relevant fields in 16 of 16 experiments versus three with coordinate maximization. At width 100 a weak marginal effect let a conditional scan recover both true groups in 16 of 16 runs. With no marginal signal the candidate set failed in every run at that width. The [proposal bound](research/coverage125/theory.md) and [nomination bound](research/certify120/theory.md) study different designs.
+
+[PairedTableBoost](src/boostpaths/paired.py) inserts this search into the third of six validation-weighted paths. On 24 previously unused binary tasks with three outer splits each, mean log loss was 0.422377 versus 0.422823 for CompactBoostSix, 0.424038 for CatBoost, 0.424057 for LightGBM and 0.424371 for XGBoost. Every adjusted interval included zero. Mean fit CPU was 6.45 seconds versus 0.56 for LightGBM. A retrospective axis-only variant of the third path reached 0.422181. The empirical advantage of multivariate tests remains uncertain.
+
+Exact grouped logit Shapley values are available through `.explain()`. Four of nine noninferiority checks against library explanations passed. Averaging four fits per method improved our top-three overlap from 87.30% to 93.20%. In this separate, single-outer-split analysis, LightGBM had the lowest mean loss and our model passed five of nine checks. The [large-table variant](src/boostpaths/racing.py) reduced total training CPU by a factor of 4.01 on six development tables. Its optional local correction retains sensitive training information.
+
+Run `python research/joint115/verify.py` for standard-library checks of the archive and paired statistics for experiments 115–126.
+
 ## GeometryBoost and GeometryBoostSix
 
 [Interactive tree](results/110/GeometryBoost.html) · [Single path](src/boostpaths/geometry.py) · [Six paths](src/boostpaths/geometry_six.py) · [Working paper](research/geometry110/manuscript.md) · [Specification](research/geometry110/method.md) · [Prior work](research/geometry110/related.md) · [Examples and replication](research/geometry110/reproduce.md)

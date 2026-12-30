@@ -1,0 +1,13 @@
+family,metric,competitor,tasks,critical,harm,upper,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+internal,fraction90,compact_six,21,2.285497258,0.00190972222222,0.0118233691716,10,11,quakeprep,0.046875,False,False,True,True,True,True
+libraries,fraction90,catboost,21,2.79779509091,0.000929469009826,0.0209260944474,9,9,scotcvd,0.05,False,False,False,True,True,False
+libraries,fraction90,lightgbm,21,2.79779509091,0.034481292517,0.0672586699985,5,16,quakeprep,0.1328125,False,False,False,False,False,False
+libraries,fraction90,xgboost,21,2.79779509091,0.0219039351852,0.0472966626222,6,14,quakeprep,0.122395833333,False,False,False,False,True,False
+internal,top3,compact_six,21,2.285497258,-0.0540674603175,-0.0264978367139,19,0,recipecook,-0,True,True,True,True,True,True
+libraries,top3,catboost,21,2.79779509091,-0.0451388888889,-0.00420245940634,17,4,volcano,0.09375,True,True,True,True,True,False
+libraries,top3,lightgbm,21,2.79779509091,-0.0218253968254,0.0149786593361,13,6,quakeprep,0.0833333333333,False,False,True,True,True,False
+libraries,top3,xgboost,21,2.79779509091,-0.0138888888889,0.00853592317091,11,8,repurchase,0.0625,False,True,True,True,True,False
+internal,mask_win,compact_six,21,2.285497258,0.00220889136905,0.0106625928891,11,10,agency,0.048583984375,False,False,True,True,True,True
+libraries,mask_win,catboost,21,2.79779509091,-0.0087890625,0.0101282762804,11,9,coopgame,0.0458984375,False,False,True,True,True,False
+libraries,mask_win,lightgbm,21,2.79779509091,0.0154506138393,0.0369087837599,6,15,firearea,0.0804443359375,False,False,False,False,True,False
+libraries,mask_win,xgboost,21,2.79779509091,0.00337146577381,0.0232848969989,11,10,guprenat,0.0638427734375,False,False,False,True,True,False

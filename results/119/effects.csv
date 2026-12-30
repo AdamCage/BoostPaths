@@ -1,0 +1,13 @@
+model,family,metric,competitor,tasks,critical,harm,upper,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+joint,internal,fraction90,compact_six,21,2.285497258,-0.0098970143613,-0.000648709915286,14,6,ipflift,0.034375,True,True,True,True,True,True
+joint,libraries,fraction90,catboost,21,2.79779509091,-0.0108772675737,0.010809201956,10,8,scotcvd,0.040625,False,False,True,True,True,False
+joint,libraries,fraction90,lightgbm,21,2.79779509091,0.0226745559335,0.0507636885097,8,13,scotcvd,0.121875,False,False,False,False,False,False
+joint,libraries,fraction90,xgboost,21,2.79779509091,0.0100971986017,0.0290486041897,9,9,scotcvd,0.0625,False,False,False,True,True,False
+joint,internal,top3,compact_six,21,2.285497258,0.00496031746032,0.0280551184995,8,7,agency,0.09375,False,False,False,True,True,True
+joint,libraries,top3,catboost,21,2.79779509091,0.0138888888889,0.0634508613865,7,11,repurchase,0.1875,False,False,False,False,False,False
+joint,libraries,top3,lightgbm,21,2.79779509091,0.0372023809524,0.085156679137,4,15,repurchase,0.197916666667,False,False,False,False,False,False
+joint,libraries,top3,xgboost,21,2.79779509091,0.0451388888889,0.0897171514471,4,17,repurchase,0.229166666667,False,False,False,False,False,False
+joint,internal,mask_win,compact_six,21,2.285497258,0.000871930803571,0.00731678044258,12,9,agency,0.0379638671875,False,True,True,True,True,True
+joint,libraries,mask_win,catboost,21,2.79779509091,-0.0101260230655,0.0100485541831,9,11,coopgame,0.036376953125,False,False,True,True,True,False
+joint,libraries,mask_win,lightgbm,21,2.79779509091,0.0141136532738,0.035587541045,6,15,guprenat,0.071533203125,False,False,False,False,True,False
+joint,libraries,mask_win,xgboost,21,2.79779509091,0.00203450520833,0.024052461174,9,12,guprenat,0.056396484375,False,False,False,True,True,False

@@ -1,0 +1,10 @@
+model,competitor,metric,tasks,harm,upper,critical,better,worse,worst,worst_harm,pass_0pp,pass_1pp,pass_2pp,pass_3pp,pass_5pp,family_pass
+averaged,catboost,fraction90,21,-0.00138180272109,0.0177443716078,2.79779509091,9,10,scotcvd,0.071875,False,False,True,True,True,False
+averaged,lightgbm,fraction90,21,0.0208510487528,0.0439165403509,2.79779509091,6,13,scotcvd,0.103125,False,False,False,False,True,False
+averaged,xgboost,fraction90,21,0.0152813208617,0.0368839469366,2.79779509091,7,14,scotcvd,0.065625,False,False,False,False,True,False
+averaged,catboost,top3,21,-0.00248015873016,0.0265177876001,2.79779509091,11,9,guprenat,0.09375,False,False,False,True,True,False
+averaged,lightgbm,top3,21,0.0128968253968,0.0400210328611,2.79779509091,10,10,cheese,0.09375,False,False,False,False,True,False
+averaged,xgboost,top3,21,0.00793650793651,0.0312084718184,2.79779509091,8,9,repurchase,0.09375,False,False,False,False,True,False
+averaged,catboost,mask_win,21,-0.00435384114583,0.0144836331898,2.79779509091,10,11,coopgame,0.052734375,False,False,True,True,True,False
+averaged,lightgbm,mask_win,21,0.00495256696429,0.0232557517567,2.79779509091,11,10,firearea,0.0638427734375,False,False,False,True,True,False
+averaged,xgboost,mask_win,21,0.000313895089286,0.0216339407554,2.79779509091,10,11,agency,0.0560302734375,False,False,False,True,True,False
