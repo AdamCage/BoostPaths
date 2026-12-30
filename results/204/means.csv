@@ -1,0 +1,2 @@
+auc,brier,buffers,cap,direct_bytes,error,extra,groups,logloss,modified,n_test,n_train,seed,snapshot_bytes,trees,width,fit_s,capture_ms,batch_ms,batch_fast_ms,batch_speedup,explain_ms,explain_fast_ms,explain_speedup,single_ms,single_fast_ms,single_speedup
+0.741315831085,0.18106975613,2350626.5,160,3842779,1.88737914186e-15,6,16.5,0.542163712574,3.5,2953.5,5120,201011,2352003,584.5,24,2.5859375,29.5267,22.25665,10.37735,2.10738545266,6.17595,3.151925,1.92464682837,1.0276625,0.072725,15.0255129072

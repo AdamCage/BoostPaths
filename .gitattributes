@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+output/pdf/AlignedRouteBoost.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text

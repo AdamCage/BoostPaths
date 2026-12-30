@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Finding shifted interactions in boosted decision tables
+
+[English paper](output/pdf/AlignedRouteBoost.pdf) · [Population recovery](research/grow206/theory.md) · [Error bound](research/seal201/gain.md) · [Prior work](research/seal201/related.md) · [External evaluation](results/203/External.html) · [Ablations](results/207/Growth.html) · [Reproduction](research/seal201/reproduce.md)
+
+[GrowingRouteBoost](src/boostpaths/grown_routes/model.py) screens starting subsets of up to four inputs. It optimizes one threshold at a time and appends the most useful additional factor. In an independent pure parity model with exact population moments and constant curvature, this rule recovers the unknown support and its thresholds. The finite implementation combines growth and anchored proposals in the `hybrid` configuration. In [207](research/207.md) it passed all eight primary comparisons of expected log loss and attribution error on random shifted interactions. At extreme cuts, however, all three libraries scored better on prediction. On [83 familiar tasks](research/208.md), growth did not improve mean loss over the previous classifier.
+
+The [prospective study](research/203.md) evaluated the previous classifier AlignedRouteBoost separately on 25 new collections. With a minimum CPU allocation to each library it scored 0.445323 versus 0.446289 for CatBoost, 0.449250 for LightGBM and 0.446592 for XGBoost. Every adjusted paired interval crossed zero. All nine explanation bounds met the diagnostic tolerance. CatBoost led on rank, ROC AUC and Brier. These results leave an overall advantage unresolved.
+
+Run `python -m research.branch207.demo` in the locked environment to replay a real model fit on a synthetic sample, check compiled predictions and print the numeric rules along a four-way branch. Verify the journals offline with `python -BS research/seal201/verify.py`.
+
 ## Screening interactions and aligning split thresholds
 
 [Research draft](research/ratio188/manuscript.md) · [Model](src/boostpaths/aligned_routes.py) · [Threshold experiments](results/199/Thresholds.html) · [24-source evaluation](results/194/Wide.html) · [83-task transfer](research/200.md) · [Reproduction](research/ratio188/reproduce.md)
