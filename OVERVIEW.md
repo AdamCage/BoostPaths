@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Averaging prunings in a curvature-centered basis
+
+[Research draft](research/subtree177/manuscript.md) · [Related work](research/subtree177/related.md) · [External evaluation](results/182/Field.html) · [Model](src/boostpaths/mixed_subtree.py) · [Reproduction](research/subtree177/reproduce.md)
+
+MixedSubtreeBoost integrates sibling contrasts over rooted prunings of multiway decision tables. Each routing structure can continue below multivariate conditions. Two passes yield an ordinary table with exact reference-based grouped Shapley values. Run `python -m research.subtree177.demo` to trace a real prediction through an XOR example.
+
+The locked classifier scored 0.444249 log loss on 25 new sources, behind CatBoost (0.441390), LightGBM (0.444205) and XGBoost (0.442677). Six of nine explanation diagnostics met the thresholds. On 34 known sources with three outer splits it matched CatBoost closely and improved on the two other controls. A post hoc half-power variant led the pooled mean on 59 sources, but removing one source reverses its average advantage over CatBoost. No general superiority claim follows. Multivariate predicates improved loss on 43 of 59 tasks relative to axis-only search. The axis-only control had more stable and compact explanations.
+
+Offline audit with Python 3.13 and no training dependencies is available through `python -BS research/subtree177/verify.py`.
+
 ## Two proposals per tree level
 
 [Interactive example](results/171/Fork.html) · [Research manuscript](research/fork165/manuscript.md) · [Prior work](research/fork165/related.md) · [Code](src/boostpaths/fork_table.py) · [Reproduction](research/fork165/reproduce.md)
