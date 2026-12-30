@@ -2,6 +2,22 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## Что модель делает после многомерного разреза
+
+[Рукопись о переносе эффектов](output/pdf/SharedEffects.pdf) · [Интерактивное сравнение 83 задач](results/212/Scale.html) · [Код и воспроизведение 210–220](research/context210/reproduce.md) · [Границы научных выводов](research/context210/publication.md)
+
+В [219](research/219.md) четыре признака вместе определяют, какое из двух следующих полей важно. В условиях с выраженным сигналом режима [ScalePathBoost](src/boostpaths/scale_paths/ensemble.py) снизил ожидаемый log loss с 0,6420 у одномерного контроля до **0,5536**. У CatBoost получено 0,5995, LightGBM 0,6216 и XGBoost 0,6333. Выполнены все восемь проверок по риску и точности восстановления вкладов. Лучший дополнительный вариант — GrowingRouteBoost с поиском hybrid, 0,5316. Когда режим сам по себе не сдвигает среднее, нужную четвёрку найти почти не удаётся.
+
+В [220](research/220.md) сохранение самого четырёхмерного разреза при удалении продолжений повысило потерю на 0,0213 у ScalePathBoost и 0,0271 у GrowingRouteBoost. Вывод касается уже обученных таблиц и этого искусственного закона. [Теория](research/share215/theory.md) объясняет, когда общий эффект в нескольких ветвях оценивать выгоднее. [ProjectedRouteBoost](src/boostpaths/projected_paths/ensemble.py) позволяет передавать такие эффекты при разных локальных порогах. На реальных данных эта модификация не подтвердила преимущество.
+
+| Log loss ↓ | ScalePathBoost | AlignedRouteBoost | CatBoost | LightGBM | XGBoost |
+|---|---:|---:|---:|---:|---:|
+| [83 задачи разработки](research/212.md) | **0,433192** | 0,433700 | 0,434291 | 0,437452 | 0,437855 |
+| [25 других известных задач](research/218.md) | 0,445590 | **0,445323** | 0,445459 | 0,446933 | 0,446388 |
+| [1 096 409 строк, 144 шага](research/213.md) | 0,585304 | 0,585889 | 0,584603 | 0,584115 | **0,583414** |
+
+У всех по шесть настроек. Сравнение измеряет бинарную классификацию числовых таблиц. На объединении 108 задач средняя потеря ScalePathBoost ниже всех трёх библиотек, но CatBoost выигрывает 64 задачи из 108. **Общее превосходство не доказано.** Для первого запуска в [численном окружении](research/context210/reproduce.md) используйте `python -m research.context210.demo`. Для проверки архивов без обучения — `python -BS research/context210/verify.py`.
+
 ## Как найти взаимодействие, если пороги неизвестны
 
 [Рукопись на английском](output/pdf/AlignedRouteBoost.pdf) · [Внешнее испытание](results/203/External.html) · [Поиск и абляции](results/207/Growth.html) · [Запуск и карта 201–209](research/seal201/reproduce.md) · [Научные выводы](research/seal201/publication.md)
@@ -575,6 +591,8 @@ PairBoost совместно выбирает два порога и может 
 
 ## Карта проекта
 
+Продолжение экспериментального журнала собрано в картах [096–114](research/geometry110/reproduce.md), [115–126](research/joint115/reproduce.md), [127–142](research/adaptive127/reproduce.md), [143–156](research/confirm143/reproduce.md), [157–164](research/duo157/reproduce.md), [165–176](research/fork165/reproduce.md), [177–187](research/subtree177/reproduce.md), [188–200](research/ratio188/reproduce.md), [201–209](research/seal201/reproduce.md) и [210–220](research/context210/reproduce.md).
+
 | Эксперимент | Протокол | Численные результаты |
 |---|---|---|
 | 001. Устойчивость после переобучения | [Синтетические задачи](research/protocols/001.md) | [Сводка](results/001/summary.json), [по повторам](results/001/metrics.csv), [пересчёт EpistemeOS](results/001/episteme-receipt.json) |
@@ -653,6 +671,12 @@ PairBoost совместно выбирает два порога и может 
 В проект включены формулы [синтетических миров](research/worlds.md), [диагностических признаков](research/features.md), описание [четырёх открытых таблиц UCI](research/cohorts.md) и [трёх алгоритмов](research/engines.md). Все опыты с расширением лимита проведены на синтетических данных.
 
 ## Проверка готовых результатов
+
+Для [165–176](research/fork165/reproduce.md) выполните `python -BS research/fork165/verify.py`. Для [157–164](research/duo157/reproduce.md) используйте `python -BS research/duo157/verify.py`, для [143–156](research/confirm143/reproduce.md) — `python -BS research/confirm143/verify.py`. Все три проверки работают без сети в стандартной библиотеке Python 3.13.
+
+Проверка серий 127–142 запускается командой `python research/adaptive127/verify.py`. Достаточно стандартной библиотеки Python 3.13. [Руководство](research/adaptive127/reproduce.md) содержит полный порядок повторения обучения.
+
+Проверка серий 115–126 без сети и повторного обучения запускается командой `python research/joint115/verify.py`. [Руководство](research/joint115/reproduce.md) содержит проверку предыдущих архивов, полное переобучение и примеры с контрольными суммами.
 
 Для 029–035 см. [отчёты и релизы](research/random-findings.md#отчёты-и-релизы), для 021–028 — [проверку седьмого цикла](research/leafwise-findings.md#проверка-и-границы). Команды для каждого опыта есть в его отчёте. Первые четыре опыта проверяются ниже.
 

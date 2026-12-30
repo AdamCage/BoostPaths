@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Sharing effects and continuing below a multivariate split
+
+[English research draft](output/pdf/SharedEffects.pdf) · [Finite-sample theory](research/share215/theory.md) · [Related methods](research/context210/pooling.md) · [Interactive comparison](results/212/Scale.html) · [Reproduction](research/context210/reproduce.md)
+
+[ScalePathBoost](src/boostpaths/scale_paths/ensemble.py) integrates three shrinkage levels for Hessian-centered sibling effects before averaging over nested prunings. The experimental [ProjectedRouteBoost](src/boostpaths/projected_paths/ensemble.py) projects a common code effect onto parent-specific partitions and averages over recurring shared and local levels. Both preserve exact fixed-reference Shapley values for the logit. Both accept finite numeric matrices for binary classification.
+
+In [study 219](research/219.md) a four-field regime determines which of two additional variables matters. ScalePathBoost improved expected log loss and attribution error relative to its axis-only ablation and the three library controls in all eight primary comparisons. GrowingRouteBoost with hybrid search was even stronger on this law. In [study 220](research/220.md), replacing descendants by training branch means raised risk on all 16 repetitions for both estimators. Performance depended on the regime having a detectable effect of its own.
+
+On [83 development tasks](research/212.md), ScalePathBoost achieved 0.433192 mean log loss against 0.433700 for its predecessor. On [25 other previously examined tasks](research/218.md) the change reversed. In a descriptive pool of 108 tasks with six fixed configurations per library, its mean was lower than all three libraries but CatBoost won 64 of the 108 head-to-head comparisons. On [one million training rows](research/213.md), XGBoost led at both budgets. Broad superiority remains unproven. Run `python -BS research/context210/verify.py` for the offline audit.
+
 ## Finding shifted interactions in boosted decision tables
 
 [English paper](output/pdf/AlignedRouteBoost.pdf) · [Population recovery](research/grow206/theory.md) · [Error bound](research/seal201/gain.md) · [Prior work](research/seal201/related.md) · [External evaluation](results/203/External.html) · [Ablations](results/207/Growth.html) · [Reproduction](research/seal201/reproduce.md)
