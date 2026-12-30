@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 245. The cost of replacing a threshold with a two-field gate
+
+[Try both models](results/245/Explain.html) · [Compare methods](results/245/Angles.html) · [English manuscript](output/pdf/GateAngles.pdf) · [Proofs](research/angle245/theory.md) · [Study](research/245.md) · [Model](src/boostpaths/angle_paths/model.py) · [Reproduction](research/angle245/reproduce.md)
+
+AngleBoost regularizes jumps between children and prices each joint split by its geometry relative to the leading threshold. On Year, SGEMM and Cook its mean test log loss was 0.219700, compared with 0.219961 for LightGBM, 0.220008 for XGBoost and 0.220565 for CatBoost. The primary method beat each library on at least two of these three tasks. CPU budgets differed. Its mean loss on two new tasks exceeded those of LightGBM and XGBoost. On the development panel 43.8% of its signed leading triples survived a 10% reference mass transfer at fixed mean logit, compared with 51.6% for LightGBM.
+
+Flat, the constant-price control, attained the lowest development mean of 0.219321. At the same fixed configuration it beat angular pricing on all three tasks. The manuscript gives a false-selection construction and a [conditional test](src/boostpaths/angle_paths/conditional.py) for additional structure after a binary anchor wins a root search. The test is a separate diagnostic.
+
 ## 244. Longer boosting paths and signed Shapley rankings
 
 [Try the SGEMM model](results/244/Select.html) · [Compare paths](results/244/Horizon.html) · [Change reference weights](results/244/Radius.html) · [English draft](output/pdf/FixedBaseline.pdf) · [Proofs](research/horizon244/theory.md) · [Study](research/244.md) · [Model](src/boostpaths/horizon_paths/model.py) · [Reproduction](research/horizon244/reproduce.md)

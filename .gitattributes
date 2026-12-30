@@ -5,6 +5,7 @@ output/pdf/SharedEffects.pdf binary
 output/pdf/HiddenSwitch.pdf binary
 output/pdf/LatticeStep.pdf binary
 output/pdf/FixedBaseline.pdf binary
+output/pdf/GateAngles.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text
@@ -23,3 +24,7 @@ research/time073/budget.py -text whitespace=cr-at-eol
 src/boostpaths/contrast.py -text whitespace=cr-at-eol
 src/boostpaths/contrast_kernel.py -text whitespace=cr-at-eol
 src/boostpaths/pathcontrast.py -text whitespace=cr-at-eol
+
+# These two study 245 inputs were registered with a final empty line.
+research/angle245/data.py whitespace=-blank-at-eof
+research/angle245/sources.md whitespace=-blank-at-eof
