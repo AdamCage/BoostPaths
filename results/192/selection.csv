@@ -1,0 +1,7 @@
+panel,model,gap,harm,value,selected
+field,balanced,0.0028397884368,0,0.0028397884368,False
+field,shared,0.00258691915391,0,0.00258691915391,False
+small,balanced,-0.00404372152633,0,-0.00404372152633,False
+small,shared,-0.00423017187092,0,-0.00423017187092,False
+mean,balanced,,,-0.000601966544769,False
+mean,shared,,,-0.000821626358509,True

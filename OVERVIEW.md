@@ -4,6 +4,16 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## Screening interactions and aligning split thresholds
+
+[Research draft](research/ratio188/manuscript.md) · [Model](src/boostpaths/aligned_routes.py) · [Threshold experiments](results/199/Thresholds.html) · [24-source evaluation](results/194/Wide.html) · [83-task transfer](research/200.md) · [Reproduction](research/ratio188/reproduce.md)
+
+AlignedRouteBoost screens quantized gradient parities, refines individual thresholds by profiled Newton scores, and lets the resulting predicates compete with ordinary splits. Each level shares one transformation, while parents can assign codes to children differently. Exact reference-based group contributions, per-tree paths and [numeric branch regions](src/boostpaths/route_rules.py) are available. Run `python -m research.align198.demo` for one complete example.
+
+Across 83 previously studied binary tasks the method averaged 0.433700 log loss against 0.434291 for CatBoost, 0.437452 for LightGBM and 0.437855 for XGBoost. All three paired intervals contain zero. Excluding the 34-task small panel reverses each difference. All nine pooled explanation bounds met the diagnostic tolerance. The earlier prospective test of the predecessor on 24 of those tasks failed the predictive criterion. The updated method remains unconfirmed on fresh applied sources.
+
+On a specific synthetic interaction with independently displaced thresholds, all eight adjusted comparisons of predictive risk and attribution error favored refinement in study 199. The reference game has analytic Shapley values. Verify studies 188–200 offline with `python -BS research/ratio188/verify.py`.
+
 ## Averaging prunings in a curvature-centered basis
 
 [Research draft](research/subtree177/manuscript.md) · [Related work](research/subtree177/related.md) · [External evaluation](results/182/Field.html) · [Model](src/boostpaths/mixed_subtree.py) · [Reproduction](research/subtree177/reproduce.md)
