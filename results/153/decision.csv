@@ -1,0 +1,4 @@
+tasks,complete,predictive,explanation,max_error,oracle_checks,oracle_error,joint,scenario
+34,True,2,9,2.6645352591003757e-14,394,7.993605777301127e-15,False,original
+34,True,2,9,2.6645352591003757e-14,394,7.993605777301127e-15,False,decimal
+18,True,0,9,2.6645352591003757e-14,202,4.884981308350689e-15,False,restricted

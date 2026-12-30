@@ -4,6 +4,10 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## External evaluation and compressed explanations
+
+[34 new sources](research/143.md) · [Interactive report](results/143/Benchmark.html) · [Certificates](research/149.md) · [Reproduction](research/confirm143/reproduce.md)
+
 ## AdaptiveTableBoost and ConcentratedTableBoost
 
 [Working paper](research/adaptive127/manuscript.md) · [Specification](research/adaptive127/method.md) · [Conditional selection proof](research/transfer133/theory.md) · [Primary benchmark](results/131/Benchmark.html) · [Equal repeats](results/142/Tradeoffs.html) · [Reproduction](research/adaptive127/reproduce.md)

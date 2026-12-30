@@ -1,0 +1,19 @@
+{
+  "arithmetic": "integer",
+  "dimensions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "files": {
+    "research/norm150/plan.md": "ba3479410814a41f312ae8229ff14c9249bc22b272e69b4ef71c7108ff86cb1c",
+    "research/norm150/run.py": "1e0a12dbc446986a0af9a0128abcf83205fe517b8ad5247cb7a6b9fb99205573",
+    "tests/test_norm150.py": "3f77fdb4310361994228177825fcd85c9c6dfb910db9589dd004fd45466467d7"
+  },
+  "target": "unrestricted Shapley infinity to two, squared"
+}

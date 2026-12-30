@@ -2,6 +2,10 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## Проверка ConcentratedTableBoost и сжатие объяснений
+
+[34 новых источника](research/143.md) · [Интерактивный отчёт](results/143/Benchmark.html) · [Сертификаты](research/149.md) · [Воспроизведение 143–156](research/confirm143/reproduce.md)
+
 ## AdaptiveTableBoost и ConcentratedTableBoost
 
 [Проверка на 20 задачах](results/131/Benchmark.html) · [Точность и устойчивость объяснений](results/142/Tradeoffs.html) · [Алгоритм](research/adaptive127/method.md) · [Рукопись](research/adaptive127/manuscript.md) · [План публикаций](research/adaptive127/publication.md) · [Воспроизведение 127–142](research/adaptive127/reproduce.md)

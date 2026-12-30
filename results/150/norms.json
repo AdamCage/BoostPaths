@@ -1,0 +1,121 @@
+{
+  "games_csv_sha256": "c599b8fcffdcd2f84e8fdb8dbc4e307dc1755d28d26bb2b98a0648003235dc46",
+  "records": [
+    {
+      "d": 1,
+      "families": 1,
+      "maximizers": 1,
+      "scale": 1,
+      "scaled_phi": [
+        2
+      ],
+      "squared": "4",
+      "witness": "0x0"
+    },
+    {
+      "d": 2,
+      "families": 1,
+      "maximizers": 1,
+      "scale": 2,
+      "scaled_phi": [
+        0,
+        4
+      ],
+      "squared": "4",
+      "witness": "0x4"
+    },
+    {
+      "d": 3,
+      "families": 2,
+      "maximizers": 2,
+      "scale": 6,
+      "scaled_phi": [
+        -4,
+        8,
+        8
+      ],
+      "squared": "4",
+      "witness": "0x54"
+    },
+    {
+      "d": 4,
+      "families": 4,
+      "maximizers": 4,
+      "scale": 24,
+      "scaled_phi": [
+        -24,
+        24,
+        24,
+        24
+      ],
+      "squared": "4",
+      "witness": "0x5554"
+    },
+    {
+      "d": 5,
+      "families": 12,
+      "maximizers": 2,
+      "scale": 120,
+      "scaled_phi": [
+        -72,
+        -72,
+        128,
+        128,
+        128
+      ],
+      "squared": "62/15",
+      "witness": "0x77717110"
+    },
+    {
+      "d": 6,
+      "families": 56,
+      "maximizers": 2,
+      "scale": 720,
+      "scaled_phi": [
+        -672,
+        -384,
+        624,
+        624,
+        624,
+        624
+      ],
+      "squared": "104/25",
+      "witness": "0x7775755175515110"
+    },
+    {
+      "d": 7,
+      "families": 576,
+      "maximizers": 2,
+      "scale": 5040,
+      "scaled_phi": [
+        -2784,
+        -2784,
+        -2784,
+        4608,
+        4608,
+        4608,
+        4608
+      ],
+      "squared": "2236/525",
+      "witness": "0x7f7f7f177f1717017f17170117010100"
+    },
+    {
+      "d": 8,
+      "families": 16640,
+      "maximizers": 2,
+      "scale": 40320,
+      "scaled_phi": [
+        -25920,
+        -25920,
+        -25920,
+        31680,
+        31680,
+        31680,
+        31680,
+        31680
+      ],
+      "squared": "212/49",
+      "witness": "0x7f7f7f177f1717177f171717171717017f171717171717011717170117010100"
+    }
+  ]
+}
