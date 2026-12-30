@@ -4,6 +4,12 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 234. Finding four hidden thresholds among 128 fields
+
+[Interactive results](results/234/Collision.html) · [Study](research/234.md) · [Algorithm](src/boostpaths/collision_paths/model.py) · [Derivation](research/collision234/derivation.md) · [Reproduction](research/collision234/reproduce.md)
+
+CollisionPathBoost recovered the four fields in all 16 final refits of the primary synthetic task. Expected log loss was 0.513279 versus 0.693549 for CatBoost. The L1 error of contributions in a shared six-player game fell by 47.3%. All eight adjusted comparisons with the original path and the three libraries passed. The libraries achieved lower loss on the shifted and additive tasks. This study tests a specific mechanism on generated data.
+
 ## 233. Three published test sets under a CPU budget
 
 [Interactive results](results/233/Official.html) · [Study](research/233.md) · [Data sources](research/official233/sources.md) · [Why a pure interaction can change a main effect](research/official233/identity.md) · [Reproduction](research/official233/reproduce.md)

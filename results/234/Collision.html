@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding four hidden thresholds · BoostPaths 234</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3e;--muted:#415b69;--line:#c8d7dc;--teal:#086654;--rust:#954225}
+body{margin:0 auto;padding:36px 40px 48px;max-width:1070px;background:#f8f8f4;color:var(--ink);
+font:17px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;font-size:13px;font-weight:650;letter-spacing:1.6px;
+border-bottom:2px solid;color:var(--teal);padding-bottom:12px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+h1{font-size:clamp(38px,5vw,62px);margin:26px 0 15px}
+h2{font-size:31px;margin:32px 0 14px}
+h3{font-size:24px;margin:28px 0 12px}
+p{margin:12px 0 18px;max-width:87ch}
+.intro{font-size:22px;max-width:72ch;color:var(--teal);font-weight:600;line-height:1.35}
+small{display:block;color:var(--muted);font-size:15px}
+.scroll{overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}
+tr{border-bottom:1px solid var(--line);background:white}
+thead tr{background:#e8eeed}
+th,td{text-align:right;padding:10px 14px}
+th:first-child{text-align:left}
+.win,.loss{display:inline-block;min-width:106px;text-align:center;padding:4px 8px}
+.win{background:#d9efe8;color:var(--teal)}.loss{background:#f9e3da;color:var(--rust)}
+strong{color:var(--teal)}td strong{text-decoration:underline;text-underline-offset:3px}
+input[type=radio]{accent-color:var(--teal);margin:0 6px 0 0}
+label{cursor:pointer;white-space:nowrap;margin-right:20px}
+input:checked+label{color:var(--teal);font-weight:650}
+section{display:none}
+#tuned:checked~.tuned,#fixed:checked~.fixed{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0;border-top:1px solid var(--line)}
+.stats b{font-size:clamp(20px,2.1vw,25px)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{padding:20px 0;margin-top:30px;font-size:15px;border-top:2px solid var(--teal);color:var(--muted)}
+@media(max-width:720px){body{padding:23px 16px;font-size:16px}
+.stats{grid-template-columns:1fr;gap:12px}.stats div{display:flex;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:2px 6px}.stats b{font-size:17px}
+.intro{font-size:19px}header{font-size:10px;letter-spacing:1px}
+label{font-size:14px;margin-right:4px}table{font-size:13px}th,td{padding:8px 9px}}
+@media print{section{display:block;break-before:page}body{padding:0;font-size:12px}
+thead{display:table-header-group}input,label{display:none}table{font-size:11px}th,td{padding:4px}}
+
+code{display:inline-block;background:#e4eeea;padding:5px 11px;color:var(--teal)}
+.laws label{display:inline-block;padding:8px 0}
+.bars{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.bar{display:grid;grid-template-columns:175px 1fr 92px;align-items:center;font-size:16px;margin:6px 12px}
+.bar>div{background:#edf1f1}.bar i{display:block;height:14px;background:#627b8a}
+.bar span:last-child{text-align:right}.bar:first-child{color:var(--teal);font-weight:bold}
+.bar:first-child i{background:var(--teal)}
+@media(max-width:720px){.bar{grid-template-columns:118px 1fr 66px;margin:6px;font-size:13px}}
+@media print{.laws section{display:block}.bars,tr{break-inside:avoid}.bar i{print-color-adjust:exact}}
+#five:checked~.five,#pair:checked~.pair,#shift:checked~.shift,#additive:checked~.additive,#null:checked~.null{display:block}</style>
+<body><header><span>BOOSTPATHS &nbsp; / &nbsp; 234</span><span>CONTROLLED STUDY</span></header>
+<main><h1>Finding four hidden thresholds</h1>
+<p class="intro">The proposed split recovered the four fields in 16 of 16 final refits.
+It cleared 8 of 8 requirements for lower predictive risk and more accurate explanations
+against the original path and three libraries.</p>
+<p>The first task hides a product of four signs among 128 independent Gaussian fields.
+A fifth field changes its strength. Each of the four signs is useless by itself.
+Can a tree find them and keep splitting?</p>
+<h2>How much risk remains?</h2>
+<p>Expected log loss above the true model on the primary task. Shorter bars are better.</p>
+<div class="bars"><div class="bar"><span>Folded split</span><div><i style="width:23.932%"></i></div><span>0.05694</span></div><div class="bar"><span>Unpooled split</span><div><i style="width:19.667%"></i></div><span>0.04679</span></div><div class="bar"><span>Invited axes</span><div><i style="width:99.254%"></i></div><span>0.23613</span></div><div class="bar"><span>24-field search</span><div><i style="width:99.686%"></i></div><span>0.23716</span></div><div class="bar"><span>Original path</span><div><i style="width:99.686%"></i></div><span>0.23716</span></div><div class="bar"><span>CatBoost</span><div><i style="width:99.706%"></i></div><span>0.23721</span></div><div class="bar"><span>LightGBM</span><div><i style="width:99.870%"></i></div><span>0.23760</span></div><div class="bar"><span>XGBoost</span><div><i style="width:100.000%"></i></div><span>0.23791</span></div></div>
+<p>A search matches short binary signatures and refines the thresholds. A separate sample
+of training rows checks one candidate. If the test passes, the product competes with the best
+single threshold at each eligible level on one of six paths.</p>
+<p><strong>Folded</strong> pools patterns of the same parity for the next levels.
+<strong>Unpooled</strong> keeps each pattern separate. <strong>Invited axes</strong> makes the same features
+available individually. The smaller search examines only 24 fields.</p>
+<h2>Explore the five laws</h2>
+<div class="laws" role="group" aria-label="Synthetic law"><input type="radio" name="law" id="five" checked><label for="five">Four signs + modifier</label><input type="radio" name="law" id="pair" ><label for="pair">Two signs + modifier</label><input type="radio" name="law" id="shift" ><label for="shift">Shifted cuts</label><input type="radio" name="law" id="additive" ><label for="additive">Additive</label><input type="radio" name="law" id="null" ><label for="null">No signal</label><section class="five">
+    <h2>Four signs + modifier</h2><p><code>abcd (1.5 + 1.25 e)</code> Primary experiment. Any subset of three fields is uninformative.</p>
+    <div class="stats"><div><small>Bayes risk</small><b>0.45634</b></div>
+    <div><small>Folded split below the root</small><b>55 of 396</b></div>
+    <div><small>Further splits after a win</small><b>373 of 396</b></div></div>
+    <div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Risk ↓</th><th scope=col>Excess</th><th scope=col>L1 ↓</th><th scope=col>Noise</th><th scope=col>L1 · 128</th><th scope=col>CPU s</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>0.51328</td><td>0.05694</td><td>1.05991</td><td>0.01551</td><td>1.09762</td><td>1.973</td></tr><tr><th scope=row>Unpooled split</th><td><strong>0.50313</strong></td><td>0.04679</td><td><strong>0.98696</strong></td><td>0.01180</td><td>1.01231</td><td>1.954</td></tr><tr><th scope=row>Invited axes</th><td>0.69248</td><td>0.23613</td><td>2.00410</td><td>0.03132</td><td>2.19262</td><td>1.810</td></tr><tr><th scope=row>24-field search</th><td>0.69350</td><td>0.23716</td><td>2.00912</td><td>0.03293</td><td>2.21761</td><td>1.678</td></tr><tr><th scope=row>Original path</th><td>0.69350</td><td>0.23716</td><td>2.00912</td><td>0.03293</td><td>2.21761</td><td>1.662</td></tr><tr><th scope=row>CatBoost</th><td>0.69355</td><td>0.23721</td><td>2.01052</td><td>0.03505</td><td>—</td><td>26.646</td></tr><tr><th scope=row>LightGBM</th><td>0.69394</td><td>0.23760</td><td>2.03151</td><td>0.05608</td><td>—</td><td>3.670</td></tr><tr><th scope=row>XGBoost</th><td>0.69425</td><td>0.23791</td><td>2.03316</td><td>0.05828</td><td>—</td><td>8.411</td></tr></tbody></table></div>
+    <p>Mean over 16 seeds. Risk uses known probabilities. Excess is the gap to Bayes risk.
+    L1 measures the absolute error of logit contributions in the common six-player game.
+    Noise is the absolute contribution of the block of 123 nuisance fields.
+    The separate L1 for 128 players is available for BoostPaths only. CPU time covers fitting.</p>
+    <h3>What happened during the final refits?</h3><div class="scroll"><table><thead><tr><th scope=col>Path</th><th scope=col>Passed</th><th scope=col>Recovered</th><th scope=col>Wins</th><th scope=col>At root</th><th scope=col>Continued</th><th scope=col>Covered</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>16</td><td>16</td><td>396</td><td>341</td><td>373</td><td>396</td></tr><tr><th scope=row>Unpooled split</th><td>16</td><td>16</td><td>686</td><td>647</td><td>673</td><td>686</td></tr><tr><th scope=row>Invited axes</th><td>16</td><td>16</td><td>0</td><td>0</td><td>0</td><td>6</td></tr><tr><th scope=row>24-field search</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+    <p>Passed and recovered count refits out of 16. Recovery requires the exact set of fields in the
+    leading product and an independent confirmation. Wins count rounds in which the joint test
+    beat the best axis. Continued counts wins with at least one later test.
+    Covered counts rounds using all confirmed fields, including as separate axes.</p>
+    <h3>Paired differences</h3><div class="scroll"><table><thead><tr><th scope=col>Folded minus</th><th scope=col>Risk</th><th scope=col>Interval</th><th scope=col>W / L</th><th scope=col>L1</th><th scope=col>Interval</th><th scope=col>W / L</th></tr></thead><tbody><tr><th scope=row>Unpooled split</th><td><span class="">+0.01015</span></td><td>[-0.00271, +0.02301]</td><td>3 / 13</td><td><span class="">+0.07294</span></td><td>[-0.05978, +0.20567]</td><td>3 / 13</td></tr><tr><th scope=row>Invited axes</th><td><span class="win">-0.17920</span></td><td>[-0.19263, -0.16577]</td><td>16 / 0</td><td><span class="win">-0.94419</span></td><td>[-1.12862, -0.75975]</td><td>16 / 0</td></tr><tr><th scope=row>24-field search</th><td><span class="win">-0.18022</span></td><td>[-0.19402, -0.16643]</td><td>16 / 0</td><td><span class="win">-0.94921</span></td><td>[-1.13667, -0.76175]</td><td>16 / 0</td></tr><tr><th scope=row>Original path</th><td><span class="win">-0.18022</span></td><td>[-0.19402, -0.16643]</td><td>16 / 0</td><td><span class="win">-0.94921</span></td><td>[-1.13667, -0.76175]</td><td>16 / 0</td></tr><tr><th scope=row>CatBoost</th><td><span class="win">-0.18027</span></td><td>[-0.19405, -0.16648]</td><td>16 / 0</td><td><span class="win">-0.95061</span></td><td>[-1.14044, -0.76078]</td><td>16 / 0</td></tr><tr><th scope=row>LightGBM</th><td><span class="win">-0.18066</span></td><td>[-0.19463, -0.16669]</td><td>16 / 0</td><td><span class="win">-0.97161</span></td><td>[-1.16017, -0.78305]</td><td>16 / 0</td></tr><tr><th scope=row>XGBoost</th><td><span class="win">-0.18097</span></td><td>[-0.19484, -0.16710]</td><td>16 / 0</td><td><span class="win">-0.97325</span></td><td>[-1.16208, -0.78442]</td><td>16 / 0</td></tr></tbody></table></div>
+    <p>Negative values favour the folded split. Intervals use Student’s t with Bonferroni correction
+    for 14 contrasts per law. W / L counts wins and losses out of 16, omitting ties.
+    Only the first law was designated for the main test.</p></section><section class="pair">
+    <h2>Two signs + modifier</h2><p><code>ab (1.5 + 1.25 c)</code> An easier search with a two-field product.</p>
+    <div class="stats"><div><small>Bayes risk</small><b>0.45662</b></div>
+    <div><small>Folded split below the root</small><b>115 of 520</b></div>
+    <div><small>Further splits after a win</small><b>509 of 520</b></div></div>
+    <div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Risk ↓</th><th scope=col>Excess</th><th scope=col>L1 ↓</th><th scope=col>Noise</th><th scope=col>L1 · 128</th><th scope=col>CPU s</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td><strong>0.48552</strong></td><td>0.02889</td><td><strong>0.83227</strong></td><td>0.01328</td><td>0.87305</td><td>2.210</td></tr><tr><th scope=row>Unpooled split</th><td>0.49001</td><td>0.03339</td><td>0.88679</td><td>0.01293</td><td>0.92096</td><td>2.215</td></tr><tr><th scope=row>Invited axes</th><td>0.54501</td><td>0.08839</td><td>1.36607</td><td>0.01055</td><td>1.39316</td><td>2.188</td></tr><tr><th scope=row>24-field search</th><td>0.63377</td><td>0.17715</td><td>1.90457</td><td>0.03270</td><td>2.05711</td><td>2.046</td></tr><tr><th scope=row>Original path</th><td>0.64405</td><td>0.18743</td><td>1.95073</td><td>0.03501</td><td>2.10864</td><td>2.008</td></tr><tr><th scope=row>CatBoost</th><td>0.59112</td><td>0.13449</td><td>1.89717</td><td>0.25319</td><td>—</td><td>45.121</td></tr><tr><th scope=row>LightGBM</th><td>0.66284</td><td>0.20622</td><td>2.24111</td><td>0.25956</td><td>—</td><td>5.460</td></tr><tr><th scope=row>XGBoost</th><td>0.67025</td><td>0.21362</td><td>2.23911</td><td>0.24034</td><td>—</td><td>11.645</td></tr></tbody></table></div>
+    <p>Mean over 16 seeds. Risk uses known probabilities. Excess is the gap to Bayes risk.
+    L1 measures the absolute error of logit contributions in the common six-player game.
+    Noise is the absolute contribution of the block of 123 nuisance fields.
+    The separate L1 for 128 players is available for BoostPaths only. CPU time covers fitting.</p>
+    <h3>What happened during the final refits?</h3><div class="scroll"><table><thead><tr><th scope=col>Path</th><th scope=col>Passed</th><th scope=col>Recovered</th><th scope=col>Wins</th><th scope=col>At root</th><th scope=col>Continued</th><th scope=col>Covered</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>16</td><td>16</td><td>520</td><td>405</td><td>509</td><td>523</td></tr><tr><th scope=row>Unpooled split</th><td>16</td><td>16</td><td>475</td><td>390</td><td>467</td><td>477</td></tr><tr><th scope=row>Invited axes</th><td>16</td><td>16</td><td>0</td><td>0</td><td>0</td><td>210</td></tr><tr><th scope=row>24-field search</th><td>1</td><td>1</td><td>22</td><td>17</td><td>22</td><td>22</td></tr></tbody></table></div>
+    <p>Passed and recovered count refits out of 16. Recovery requires the exact set of fields in the
+    leading product and an independent confirmation. Wins count rounds in which the joint test
+    beat the best axis. Continued counts wins with at least one later test.
+    Covered counts rounds using all confirmed fields, including as separate axes.</p>
+    <h3>Paired differences</h3><div class="scroll"><table><thead><tr><th scope=col>Folded minus</th><th scope=col>Risk</th><th scope=col>Interval</th><th scope=col>W / L</th><th scope=col>L1</th><th scope=col>Interval</th><th scope=col>W / L</th></tr></thead><tbody><tr><th scope=row>Unpooled split</th><td><span class="win">-0.00449</span></td><td>[-0.00769, -0.00130]</td><td>14 / 2</td><td><span class="win">-0.05452</span></td><td>[-0.10268, -0.00635]</td><td>13 / 3</td></tr><tr><th scope=row>Invited axes</th><td><span class="win">-0.05950</span></td><td>[-0.07855, -0.04045]</td><td>16 / 0</td><td><span class="win">-0.53380</span></td><td>[-0.70496, -0.36265]</td><td>16 / 0</td></tr><tr><th scope=row>24-field search</th><td><span class="win">-0.14825</span></td><td>[-0.19482, -0.10168]</td><td>15 / 0</td><td><span class="win">-1.07229</span></td><td>[-1.40220, -0.74238]</td><td>15 / 0</td></tr><tr><th scope=row>Original path</th><td><span class="win">-0.15853</span></td><td>[-0.19028, -0.12679]</td><td>16 / 0</td><td><span class="win">-1.11846</span></td><td>[-1.35435, -0.88257]</td><td>16 / 0</td></tr><tr><th scope=row>CatBoost</th><td><span class="win">-0.10560</span></td><td>[-0.14451, -0.06670]</td><td>16 / 0</td><td><span class="win">-1.06490</span></td><td>[-1.29717, -0.83262]</td><td>16 / 0</td></tr><tr><th scope=row>LightGBM</th><td><span class="win">-0.17732</span></td><td>[-0.21076, -0.14388]</td><td>16 / 0</td><td><span class="win">-1.40884</span></td><td>[-1.64428, -1.17341]</td><td>16 / 0</td></tr><tr><th scope=row>XGBoost</th><td><span class="win">-0.18473</span></td><td>[-0.22279, -0.14667]</td><td>16 / 0</td><td><span class="win">-1.40684</span></td><td>[-1.61609, -1.19759]</td><td>16 / 0</td></tr></tbody></table></div>
+    <p>Negative values favour the folded split. Intervals use Student’s t with Bonferroni correction
+    for 14 contrasts per law. W / L counts wins and losses out of 16, omitting ties.
+    Only the first law was designated for the main test.</p></section><section class="shift">
+    <h2>Shifted cuts</h2><p><code>1.5 abcd</code> All four thresholds move from 0 to 0.45. There is no fifth term.</p>
+    <div class="stats"><div><small>Bayes risk</small><b>0.47505</b></div>
+    <div><small>Folded split below the root</small><b>4 of 35</b></div>
+    <div><small>Further splits after a win</small><b>33 of 35</b></div></div>
+    <div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Risk ↓</th><th scope=col>Excess</th><th scope=col>L1 ↓</th><th scope=col>Noise</th><th scope=col>L1 · 128</th><th scope=col>CPU s</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>0.67571</td><td>0.20065</td><td><strong>1.49004</strong></td><td>0.03564</td><td>1.66924</td><td>1.894</td></tr><tr><th scope=row>Unpooled split</th><td>0.67605</td><td>0.20100</td><td>1.49442</td><td>0.03509</td><td>1.67276</td><td>1.878</td></tr><tr><th scope=row>Invited axes</th><td>0.68420</td><td>0.20915</td><td>1.53392</td><td>0.03517</td><td>1.71440</td><td>1.797</td></tr><tr><th scope=row>24-field search</th><td>0.68792</td><td>0.21287</td><td>1.54585</td><td>0.03563</td><td>1.72824</td><td>1.757</td></tr><tr><th scope=row>Original path</th><td>0.68792</td><td>0.21287</td><td>1.54585</td><td>0.03563</td><td>1.72824</td><td>1.755</td></tr><tr><th scope=row>CatBoost</th><td>0.66824</td><td>0.19319</td><td>1.60206</td><td>0.16070</td><td>—</td><td>34.484</td></tr><tr><th scope=row>LightGBM</th><td>0.65493</td><td>0.17987</td><td>1.66474</td><td>0.26565</td><td>—</td><td>5.028</td></tr><tr><th scope=row>XGBoost</th><td><strong>0.65235</strong></td><td>0.17730</td><td>1.65624</td><td>0.27354</td><td>—</td><td>12.211</td></tr></tbody></table></div>
+    <p>Mean over 16 seeds. Risk uses known probabilities. Excess is the gap to Bayes risk.
+    L1 measures the absolute error of logit contributions in the common six-player game.
+    Noise is the absolute contribution of the block of 123 nuisance fields.
+    The separate L1 for 128 players is available for BoostPaths only. CPU time covers fitting.</p>
+    <h3>What happened during the final refits?</h3><div class="scroll"><table><thead><tr><th scope=col>Path</th><th scope=col>Passed</th><th scope=col>Recovered</th><th scope=col>Wins</th><th scope=col>At root</th><th scope=col>Continued</th><th scope=col>Covered</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>2</td><td>1</td><td>35</td><td>31</td><td>33</td><td>35</td></tr><tr><th scope=row>Unpooled split</th><td>2</td><td>1</td><td>66</td><td>65</td><td>66</td><td>66</td></tr><tr><th scope=row>Invited axes</th><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>8</td></tr><tr><th scope=row>24-field search</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+    <p>Passed and recovered count refits out of 16. Recovery requires the exact set of fields in the
+    leading product and an independent confirmation. Wins count rounds in which the joint test
+    beat the best axis. Continued counts wins with at least one later test.
+    Covered counts rounds using all confirmed fields, including as separate axes.</p>
+    <h3>Paired differences</h3><div class="scroll"><table><thead><tr><th scope=col>Folded minus</th><th scope=col>Risk</th><th scope=col>Interval</th><th scope=col>W / L</th><th scope=col>L1</th><th scope=col>Interval</th><th scope=col>W / L</th></tr></thead><tbody><tr><th scope=row>Unpooled split</th><td><span class="">-0.00035</span></td><td>[-0.00392, +0.00323]</td><td>1 / 1</td><td><span class="">-0.00438</span></td><td>[-0.02819, +0.01943]</td><td>1 / 1</td></tr><tr><th scope=row>Invited axes</th><td><span class="">-0.00849</span></td><td>[-0.03318, +0.01619]</td><td>2 / 0</td><td><span class="">-0.04387</span></td><td>[-0.17937, +0.09162]</td><td>2 / 0</td></tr><tr><th scope=row>24-field search</th><td><span class="">-0.01222</span></td><td>[-0.04906, +0.02463]</td><td>2 / 0</td><td><span class="">-0.05581</span></td><td>[-0.23134, +0.11972]</td><td>2 / 0</td></tr><tr><th scope=row>Original path</th><td><span class="">-0.01222</span></td><td>[-0.04906, +0.02463]</td><td>2 / 0</td><td><span class="">-0.05581</span></td><td>[-0.23134, +0.11972]</td><td>2 / 0</td></tr><tr><th scope=row>CatBoost</th><td><span class="">+0.00746</span></td><td>[-0.03130, +0.04623]</td><td>5 / 11</td><td><span class="">-0.11201</span></td><td>[-0.27534, +0.05132]</td><td>13 / 3</td></tr><tr><th scope=row>LightGBM</th><td><span class="">+0.02078</span></td><td>[-0.02563, +0.06719]</td><td>4 / 12</td><td><span class="">-0.17470</span></td><td>[-0.39629, +0.04689]</td><td>14 / 2</td></tr><tr><th scope=row>XGBoost</th><td><span class="">+0.02336</span></td><td>[-0.02513, +0.07184]</td><td>4 / 12</td><td><span class="">-0.16620</span></td><td>[-0.44005, +0.10765]</td><td>11 / 5</td></tr></tbody></table></div>
+    <p>Negative values favour the folded split. Intervals use Student’s t with Bonferroni correction
+    for 14 contrasts per law. W / L counts wins and losses out of 16, omitting ties.
+    Only the first law was designated for the main test.</p></section><section class="additive">
+    <h2>Additive</h2><p><code>0.75 (a + b + c + d)</code> No interaction in the true logit. A product can still predict the response.</p>
+    <div class="stats"><div><small>Bayes risk</small><b>0.52068</b></div>
+    <div><small>Folded split below the root</small><b>65 of 116</b></div>
+    <div><small>Further splits after a win</small><b>113 of 116</b></div></div>
+    <div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Risk ↓</th><th scope=col>Excess</th><th scope=col>L1 ↓</th><th scope=col>Noise</th><th scope=col>L1 · 128</th><th scope=col>CPU s</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>0.54201</td><td>0.02133</td><td>1.18471</td><td>0.02566</td><td>1.33026</td><td>2.871</td></tr><tr><th scope=row>Unpooled split</th><td>0.54150</td><td>0.02083</td><td>1.16934</td><td>0.02017</td><td>1.29218</td><td>2.927</td></tr><tr><th scope=row>Invited axes</th><td>0.54168</td><td>0.02101</td><td>1.17462</td><td>0.02114</td><td>1.29867</td><td>2.920</td></tr><tr><th scope=row>24-field search</th><td>0.54201</td><td>0.02133</td><td>1.18593</td><td>0.02564</td><td>1.32628</td><td>2.816</td></tr><tr><th scope=row>Original path</th><td>0.54197</td><td>0.02129</td><td>1.18336</td><td>0.02247</td><td>1.31566</td><td>2.839</td></tr><tr><th scope=row>CatBoost</th><td>0.53461</td><td>0.01394</td><td>0.89776</td><td>0.08239</td><td>—</td><td>45.163</td></tr><tr><th scope=row>LightGBM</th><td><strong>0.53207</strong></td><td>0.01140</td><td>0.86238</td><td>0.10354</td><td>—</td><td>5.966</td></tr><tr><th scope=row>XGBoost</th><td>0.53269</td><td>0.01202</td><td><strong>0.85365</strong></td><td>0.12710</td><td>—</td><td>19.008</td></tr></tbody></table></div>
+    <p>Mean over 16 seeds. Risk uses known probabilities. Excess is the gap to Bayes risk.
+    L1 measures the absolute error of logit contributions in the common six-player game.
+    Noise is the absolute contribution of the block of 123 nuisance fields.
+    The separate L1 for 128 players is available for BoostPaths only. CPU time covers fitting.</p>
+    <h3>What happened during the final refits?</h3><div class="scroll"><table><thead><tr><th scope=col>Path</th><th scope=col>Passed</th><th scope=col>Recovered</th><th scope=col>Wins</th><th scope=col>At root</th><th scope=col>Continued</th><th scope=col>Covered</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>11</td><td>—</td><td>116</td><td>51</td><td>113</td><td>122</td></tr><tr><th scope=row>Unpooled split</th><td>11</td><td>—</td><td>197</td><td>88</td><td>192</td><td>201</td></tr><tr><th scope=row>Invited axes</th><td>11</td><td>—</td><td>0</td><td>0</td><td>0</td><td>68</td></tr><tr><th scope=row>24-field search</th><td>6</td><td>—</td><td>66</td><td>25</td><td>66</td><td>67</td></tr></tbody></table></div>
+    <p>Passed and recovered count refits out of 16. Recovery requires the exact set of fields in the
+    leading product and an independent confirmation. Wins count rounds in which the joint test
+    beat the best axis. Continued counts wins with at least one later test.
+    Covered counts rounds using all confirmed fields, including as separate axes.</p>
+    <h3>Paired differences</h3><div class="scroll"><table><thead><tr><th scope=col>Folded minus</th><th scope=col>Risk</th><th scope=col>Interval</th><th scope=col>W / L</th><th scope=col>L1</th><th scope=col>Interval</th><th scope=col>W / L</th></tr></thead><tbody><tr><th scope=row>Unpooled split</th><td><span class="loss">+0.00050</span></td><td>[+0.00014, +0.00086]</td><td>0 / 14</td><td><span class="loss">+0.01538</span></td><td>[+0.00288, +0.02787]</td><td>1 / 13</td></tr><tr><th scope=row>Invited axes</th><td><span class="">+0.00032</span></td><td>[-0.00018, +0.00082]</td><td>3 / 11</td><td><span class="">+0.01009</span></td><td>[-0.00848, +0.02867]</td><td>5 / 9</td></tr><tr><th scope=row>24-field search</th><td><span class="">-0.00000</span></td><td>[-0.00046, +0.00046]</td><td>11 / 4</td><td><span class="">-0.00122</span></td><td>[-0.01866, +0.01623]</td><td>8 / 7</td></tr><tr><th scope=row>Original path</th><td><span class="">+0.00004</span></td><td>[-0.00046, +0.00054]</td><td>7 / 7</td><td><span class="">+0.00135</span></td><td>[-0.01571, +0.01842]</td><td>7 / 7</td></tr><tr><th scope=row>CatBoost</th><td><span class="loss">+0.00739</span></td><td>[+0.00544, +0.00935]</td><td>0 / 16</td><td><span class="loss">+0.28695</span></td><td>[+0.21497, +0.35894]</td><td>0 / 16</td></tr><tr><th scope=row>LightGBM</th><td><span class="loss">+0.00993</span></td><td>[+0.00797, +0.01189]</td><td>0 / 16</td><td><span class="loss">+0.32233</span></td><td>[+0.25156, +0.39310]</td><td>0 / 16</td></tr><tr><th scope=row>XGBoost</th><td><span class="loss">+0.00931</span></td><td>[+0.00752, +0.01110]</td><td>0 / 16</td><td><span class="loss">+0.33107</span></td><td>[+0.24431, +0.41782]</td><td>0 / 16</td></tr></tbody></table></div>
+    <p>Negative values favour the folded split. Intervals use Student’s t with Bonferroni correction
+    for 14 contrasts per law. W / L counts wins and losses out of 16, omitting ties.
+    Only the first law was designated for the main test.</p></section><section class="null">
+    <h2>No signal</h2><p><code>0</code> Training labels are independent fair coin flips.</p>
+    <div class="stats"><div><small>Bayes risk</small><b>0.69315</b></div>
+    <div><small>Folded split below the root</small><b>0 of 0</b></div>
+    <div><small>Further splits after a win</small><b>0 of 0</b></div></div>
+    <div class="scroll"><table><thead><tr><th scope=col>Method</th><th scope=col>Risk ↓</th><th scope=col>Excess</th><th scope=col>L1 ↓</th><th scope=col>Noise</th><th scope=col>L1 · 128</th><th scope=col>CPU s</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td><strong>0.69342</strong></td><td>0.00027</td><td><strong>0.04098</strong></td><td>0.03125</td><td>0.29432</td><td>1.680</td></tr><tr><th scope=row>Unpooled split</th><td><strong>0.69342</strong></td><td>0.00027</td><td><strong>0.04098</strong></td><td>0.03125</td><td>0.29432</td><td>1.690</td></tr><tr><th scope=row>Invited axes</th><td><strong>0.69342</strong></td><td>0.00027</td><td><strong>0.04098</strong></td><td>0.03125</td><td>0.29432</td><td>1.672</td></tr><tr><th scope=row>24-field search</th><td><strong>0.69342</strong></td><td>0.00027</td><td><strong>0.04098</strong></td><td>0.03125</td><td>0.29432</td><td>1.573</td></tr><tr><th scope=row>Original path</th><td><strong>0.69342</strong></td><td>0.00027</td><td><strong>0.04098</strong></td><td>0.03125</td><td>0.29432</td><td>1.604</td></tr><tr><th scope=row>CatBoost</th><td>0.69349</td><td>0.00034</td><td>0.04220</td><td>0.03323</td><td>—</td><td>27.964</td></tr><tr><th scope=row>LightGBM</th><td>0.69380</td><td>0.00065</td><td>0.06488</td><td>0.05772</td><td>—</td><td>3.523</td></tr><tr><th scope=row>XGBoost</th><td>0.69372</td><td>0.00057</td><td>0.05897</td><td>0.05153</td><td>—</td><td>8.060</td></tr></tbody></table></div>
+    <p>Mean over 16 seeds. Risk uses known probabilities. Excess is the gap to Bayes risk.
+    L1 measures the absolute error of logit contributions in the common six-player game.
+    Noise is the absolute contribution of the block of 123 nuisance fields.
+    The separate L1 for 128 players is available for BoostPaths only. CPU time covers fitting.</p>
+    <h3>What happened during the final refits?</h3><div class="scroll"><table><thead><tr><th scope=col>Path</th><th scope=col>Passed</th><th scope=col>Recovered</th><th scope=col>Wins</th><th scope=col>At root</th><th scope=col>Continued</th><th scope=col>Covered</th></tr></thead><tbody><tr><th scope=row>Folded split</th><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=row>Unpooled split</th><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=row>Invited axes</th><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=row>24-field search</th><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+    <p>Passed and recovered count refits out of 16. Recovery requires the exact set of fields in the
+    leading product and an independent confirmation. Wins count rounds in which the joint test
+    beat the best axis. Continued counts wins with at least one later test.
+    Covered counts rounds using all confirmed fields, including as separate axes.</p>
+    <h3>Paired differences</h3><div class="scroll"><table><thead><tr><th scope=col>Folded minus</th><th scope=col>Risk</th><th scope=col>Interval</th><th scope=col>W / L</th><th scope=col>L1</th><th scope=col>Interval</th><th scope=col>W / L</th></tr></thead><tbody><tr><th scope=row>Unpooled split</th><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td></tr><tr><th scope=row>Invited axes</th><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td></tr><tr><th scope=row>24-field search</th><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td></tr><tr><th scope=row>Original path</th><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td><td><span class="">+0.00000</span></td><td>[+0.00000, +0.00000]</td><td>0 / 0</td></tr><tr><th scope=row>CatBoost</th><td><span class="">-0.00007</span></td><td>[-0.00022, +0.00008]</td><td>10 / 6</td><td><span class="">-0.00122</span></td><td>[-0.01554, +0.01309]</td><td>7 / 9</td></tr><tr><th scope=row>LightGBM</th><td><span class="">-0.00038</span></td><td>[-0.00085, +0.00008]</td><td>14 / 2</td><td><span class="win">-0.02390</span></td><td>[-0.04474, -0.00305]</td><td>13 / 3</td></tr><tr><th scope=row>XGBoost</th><td><span class="win">-0.00030</span></td><td>[-0.00058, -0.00003]</td><td>15 / 1</td><td><span class="win">-0.01799</span></td><td>[-0.03490, -0.00109]</td><td>12 / 4</td></tr></tbody></table></div>
+    <p>Negative values favour the folded split. Intervals use Student’s t with Bonferroni correction
+    for 14 contrasts per law. W / L counts wins and losses out of 16, omitting ties.
+    Only the first law was designated for the main test.</p></section></div>
+<h2>How explanations were checked</h2>
+<p>For every model, five named fields and a joint block of 123 other fields form six players.
+We evaluate all 64 coalitions for 32 test examples and four training references, then average the
+contributions across references. The oracle logit has a closed-form solution. The largest
+absolute gap between exact enumeration and the fast grouped method was 4.00e-15.</p>
+<p>Grouping can hide cancellation. Knowing the true signal fields makes the comparison
+possible here. It does not show that a person will understand the model or that a hidden
+interaction can be identified in observational data.</p>
+<footer>640 fits · 4,096 training rows, including 819 validation rows · 2,048 test rows ·
+Six paths per method, up to 64 rounds each. CPU budgets differ. There are no real-world tasks
+in this study. All tables include failed searches.</footer></main></body></html>
