@@ -11,6 +11,7 @@ output/pdf/GuardBoost.pdf binary
 output/pdf/PooledBoost.pdf binary
 output/pdf/SharedBoost.pdf binary
 output/pdf/TemplateBoost.pdf binary
+output/pdf/CornerVote.pdf binary
 *.gz binary
 *.npz binary
 *.csv -text

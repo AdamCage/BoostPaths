@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 251. CornerVote and the stability of validation winners
+
+[31-source comparison](results/251/Review.html) · [Weight transfer demonstration](results/251/Transfer.html) · [Russian report](research/251.md) · [English manuscript](output/pdf/CornerVote.pdf) · [Proofs](research/corner251/theory.md) · [Estimator](src/boostpaths/corner_paths/ensemble.py) · [Replication](research/corner251/reproduce.md)
+
+CornerBoost tests a shared corner against an axis while growing each tree. At one configuration it wins 16, 17 and 21 sources against CatBoost, LightGBM and XGBoost. Both descriptive attribution criteria pass, but the sign tests fail. Under a common CPU ceiling CornerVote trails LightGBM and XGBoost in mean log loss.
+
+Integrating the winner improves on hard selection for CornerBoost on 25 of 31 sources, with mean change -0.000323 and p = 0.00878 after Holm adjustment within twelve comparisons. Uniform logit averaging and a stratified bootstrap both have lower mean loss on this list. The manuscript shows that nearly complete disagreement in winner probabilities is possible even with matched first and second moments of row weights. Three candidates are necessary and sufficient for this limit.
+
 ## 250. TemplateBoost and the cost of changing a Boolean split
 
 [Comparison on 25 sources](results/250/Review.html) · [Interactive example](results/250/Geometry.html) · [Manuscript PDF](output/pdf/TemplateBoost.pdf) · [Proof and results](research/common250/theory.md) · [Related work](research/common250/related.md) · [Model](src/boostpaths/common_paths/model.py) · [Reproduction](research/common250/reproduce.md)
