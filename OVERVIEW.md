@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 259. SieveBoost selects categorical corrections across groups
+
+[Technical report](output/pdf/SieveBoost.pdf) · [Estimator](src/boostpaths/sieve_paths) · [Conditional guarantee](research/relay259/theory.md) · [Related work](research/relay259/related.md) · [Results](results/259/summary.csv) · [Reproduction and API](research/relay259/reproduce.md)
+
+SieveBoost optimizes a simultaneous lower bound on log-loss reduction across grouped observations. For fixed scoring inputs, one bound also covers deleting any subset of selected corrections while keeping the remaining weights fixed. The guarantee ends before refitting tables and growing trees.
+
+On 23 development tasks with 331,189 test rows the lowest mean log loss was 0.348233 for SieveBoost. It won 8 tasks against CatBoost, 16 against LightGBM and 19 against XGBoost. Only the XGBoost comparison passed the predictive criterion. CatBoost led on average without Whisky. The joint prediction and explanation criterion failed. Repeated training reproduced all 552 evaluation records.
+
+~~~powershell
+python -BS research/relay259/verify.py
+~~~
+
 ## 258. External validation of LoomBoost on five CARTE tasks
 
 [Report](output/pdf/LoomTransfer.pdf) · [Protocol](research/carte258/plan.md) · [Source audit](research/carte258/audit.md) · [Exact field attributions](research/carte258/native_shap.py) · [Reproduction](research/carte258/reproduce.md)

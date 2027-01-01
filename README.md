@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 259. SieveBoost. Отбор поправок по группам перед бустингом
+
+[Результаты](research/259.md) · [PDF](output/pdf/SieveBoost.pdf) · [Модель](src/boostpaths/sieve_paths) · [Теорема](research/relay259/theory.md) · [Связь с литературой](research/relay259/related.md) · [Симуляция](research/relay259/simulation.md) · [Воспроизведение и API](research/relay259/reproduce.md)
+
+На 23 задачах разработки и 331 189 тестовых строках у SieveBoost самая низкая средняя Log Loss среди восьми методов, 0,348233. Победы над CatBoost, LightGBM и XGBoost на 8, 16 и 19 задачах соответственно. Критерий качества после поправки Холма выполнен только против XGBoost. Без Whisky у CatBoost ниже средняя потеря. Общий критерий качества и интерпретируемости не выполнен.
+
+Алгоритм одновременно отбирает поправки начального логита по категориям с учётом зависимых повторов. Для фиксированных входов получена условная граница выигрыша при удалении любых поправок с сохранением остальных весов. На самой модели против варианта без штрафа 13 побед, 6 ничьих и 4 поражения. Повторное обучение воспроизвело все 552 записи оценки.
+
+~~~powershell
+python -BS research/relay259/verify.py
+~~~
+
 ## 258. Внешняя проверка LoomBoost на CARTE
 
 [Результаты](research/258.md) · [PDF](output/pdf/LoomTransfer.pdf) · [Данные](research/carte258/sources.md) · [Аудит](research/carte258/audit.md) · [Вклады Шепли](research/carte258/native_shap.py) · [Воспроизведение](research/carte258/reproduce.md)
