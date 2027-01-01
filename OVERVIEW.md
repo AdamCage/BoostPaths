@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 265. ProfileBoost and the joint choice of splits and table effects
+
+[Technical report](output/pdf/ProfileBoost.pdf) · [Model](src/boostpaths/profile_paths) · [Proofs](research/profile265/theory.md) · [Prior work](research/profile265/related.md) · [Results](results/265/summary.csv) · [Reproduction and API](research/profile265/reproduce.md)
+
+ProfileBoost refits a coefficient on a learned table score for every candidate threshold. The fixed-tree bound quantifies the cost of freezing earlier jumps. Profiling changed 9.75% of decisions relative to a gradient-only adjustment at the same state and beat that strategy on 17 of 23 development tasks. Updating the coefficient after each tree beat ProfileBoost on 16 tasks.
+
+Mean log loss was 0.348055 versus 0.346541 for WeaveBoost, 0.346716 for CatBoost, 0.351717 for LightGBM and 0.357448 for XGBoost. Both criteria failed. Refitting reproduced all 345 score and attribution records.
+
+~~~powershell
+python -BS research/profile265/verify.py
+~~~
+
 ## 264. CohortBoost for repeated observations
 
 [Technical report](output/pdf/CohortBoost.pdf) · [Model](src/boostpaths/cohort_paths) · [Theory](research/cohort264/theory.md) · [Prior work](research/cohort264/related.md) · [Results](results/264/summary.csv) · [Reproduction and API](research/cohort264/reproduce.md)

@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 265. Совместное обучение таблиц и разрезов в ProfileBoost
+
+[Результаты](research/265.md) · [PDF](output/pdf/ProfileBoost.pdf) · [Модель](src/boostpaths/profile_paths) · [Доказательства](research/profile265/theory.md) · [Протокол](research/profile265/plan.md) · [Воспроизведение и API](research/profile265/reproduce.md)
+
+ProfileBoost переоценивает коэффициент табличного прогноза при сравнении каждого порога. Получена оценка потери от фиксации уже построенных ветвей относительно совместной переоценки на том же дереве. Полная формула изменила 9,75 % решений относительно поправки только к градиенту и обошла этот вариант на 17 из 23 знакомых задач. Переоценка коэффициента после дерева оказалась лучше на 16 задачах.
+
+Средняя Log Loss составила 0,348055 против 0,346541 у WeaveBoost, 0,346716 у CatBoost, 0,351717 у LightGBM и 0,357448 у XGBoost. Оба критерия протокола не выполнены. Повторный запуск воспроизвёл 345 оценок и проверок объяснений.
+
+~~~powershell
+python -BS research/profile265/verify.py
+~~~
+
 ## 264. CohortBoost и повторные измерения
 
 [Результаты](research/264.md) · [PDF](output/pdf/CohortBoost.pdf) · [Модель](src/boostpaths/cohort_paths) · [Теория](research/cohort264/theory.md) · [Протокол](research/cohort264/plan.md) · [Воспроизведение и API](research/cohort264/reproduce.md)
