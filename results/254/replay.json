@@ -1,0 +1,18 @@
+{
+  "cases": 188,
+  "records": 3254,
+  "changed_timings": {
+    "one_ns": 3213,
+    "batch_ns": 3254
+  },
+  "catboost_size_differences": [
+    {
+      "key": "prodtriple-25409",
+      "method": "catboost-FE",
+      "regime": "fixed",
+      "original": 40908,
+      "repeat": 40916
+    }
+  ],
+  "other_differences": 0
+}

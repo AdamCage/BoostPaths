@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 254. ExpressionBoost and node-local arithmetic
+
+[Interactive results](results/254/Review.html) · [Report](research/254.md) · [PDF](output/pdf/ExpressionBoost.pdf) · [Estimator](src/boostpaths/expression_paths/model.py) · [Math](research/expression254/math.md) · [Replication](research/expression254/reproduce.md)
+
+Every parent can choose an axis or build a ratio, nonlinear pair, triple or four-field expression from original numerical inputs. Under a common CPU budget on six previously studied sources, local-4 reached mean log loss 0.293996 against 0.297718 for local axes and 0.296800 for a frozen training-only dictionary. Both pilot continuation criteria passed. Removing one radar split reverses the comparison with the frozen dictionary.
+
+The pair-only variant reached 0.293989. XGBoost using the same dictionary reached 0.288707. The evidence warrants an independent test and leaves the incremental value of higher orders unresolved.
+
+```powershell
+python -BS research/expression254/verify.py
+```
+
 ## 252. CycleBoost and the robustness of pair splits
 
 [18-task comparison](results/252/Review.html) · [Interactive exchange game](results/252/Cycles.html) · [Manuscript](research/gate252/theory.md) · [PDF](output/pdf/CycleBoost.pdf) · [Estimator](src/boostpaths/cycle_paths/model.py) · [Reproduction](research/gate252/reproduce.md)

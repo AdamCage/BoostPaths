@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 254. ExpressionBoost и поиск формул внутри узла
+
+[Результаты и пути объектов](results/254/Review.html) · [Отчёт](research/254.md) · [PDF](output/pdf/ExpressionBoost.pdf) · [Модель](src/boostpaths/expression_paths/model.py) · [Примеры разрезов](results/254/figures.md) · [Как повторить](research/expression254/reproduce.md)
+
+Дерево предлагает отношения, нелинейные пары и композиции до четырёх исходных полей на строках каждого узла. На шести знакомых источниках при общем лимите CPU средняя Log Loss равна 0,293996 у local-4, 0,297718 у локальных осей и 0,296800 у дерева с замороженным словарём. Пройдены оба критерия продолжения пилота. Исключение одного разбиения радара меняет знак преимущества перед словарём.
+
+Двухместный вариант получил 0,293989. Лучший результат на этой панели у XGBoost с тем же словарём, 0,288707. Устойчивое преимущество старших порядков и независимое подтверждение на новых источниках остаются открытыми вопросами.
+
+```powershell
+python -BS research/expression254/verify.py
+```
+
 ## 252. CycleBoost и устойчивость парных разбиений
 
 [Сравнение на 18 задачах](results/252/Review.html) · [Как работают обмены меток](results/252/Cycles.html) · [Отчёт](research/252.md) · [Рукопись PDF](output/pdf/CycleBoost.pdf) · [Доказательства](research/gate252/theory.md) · [Модель](src/boostpaths/cycle_paths/model.py) · [Как повторить](research/gate252/reproduce.md)
@@ -786,6 +798,8 @@ PairBoost совместно выбирает два порога и может 
 ![Доля найденных нестабильных объектов](results/001/retrieval.png)
 
 ## Карта проекта
+
+Последнее исследование [254](research/254.md) продолжает ньютоновскую схему [252](research/252.md) с локальными арифметическими разрезами. [Реестр](research/expression254/sources.md) · [Протокол](research/expression254/plan.md) · [Сводки](results/254/summary.csv) · [Проверка](research/expression254/reproduce.md).
 
 Продолжение экспериментального журнала собрано в картах [096–114](research/geometry110/reproduce.md), [115–126](research/joint115/reproduce.md), [127–142](research/adaptive127/reproduce.md), [143–156](research/confirm143/reproduce.md), [157–164](research/duo157/reproduce.md), [165–176](research/fork165/reproduce.md), [177–187](research/subtree177/reproduce.md), [188–200](research/ratio188/reproduce.md), [201–209](research/seal201/reproduce.md) и [210–220](research/context210/reproduce.md).
 
