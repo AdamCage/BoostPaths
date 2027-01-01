@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 260. CrestBoost learns where to stop in a fixed ensemble
+
+[Technical report](output/pdf/CrestBoost.pdf) · [Estimator](src/boostpaths/crest_paths) · [Proofs](research/crest260/theory.md) · [Scale analysis](research/crest260/scale.md) · [Prior work](research/crest260/related.md) · [Results](results/260/summary.csv) · [Reproduction and API](research/crest260/reproduce.md)
+
+CrestBoost learns a mixture of early exits based on the rank and number of fields along a tree path. Compiling it into the original trees preserves exact raw-field Shapley values. On 23 development tasks, CrestBoost beat calibrated CatBoost, LightGBM and XGBoost on 8, 16 and 19 tasks by log loss. CatBoost led on average at 0.346716 versus 0.349157 for CrestBoost. The joint criterion for predictions and explanations failed.
+
+On identical trees, adding an explanation penalty worsened log loss on 22 tasks. The net increase in stable signed lists was four out of 2,208 queries using exact attributions. A global scale change accounted for 73% of the decrease in the quadratic tail penalty. Independent refitting reproduced all 690 new scores.
+
+~~~powershell
+python -BS research/crest260/verify.py
+~~~
+
 ## 259. SieveBoost selects categorical corrections across groups
 
 [Technical report](output/pdf/SieveBoost.pdf) · [Estimator](src/boostpaths/sieve_paths) · [Conditional guarantee](research/relay259/theory.md) · [Related work](research/relay259/related.md) · [Results](results/259/summary.csv) · [Reproduction and API](research/relay259/reproduce.md)
