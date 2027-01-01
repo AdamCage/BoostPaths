@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 263. WeaveBoost on nine new sources
+
+[Technical report](output/pdf/ExternalTransfer.pdf) · [Scoring units](research/external263/estimands.md) · [Prior work](research/external263/related.md) · [Results](results/263/summary.csv) · [Reproduction](research/external263/reproduce.md)
+
+The fixed WeaveBoost procedure won 2, 5 and 6 of nine tasks against calibrated CatBoost, LightGBM and XGBoost. Mean log loss was 0.494619 versus 0.484663, 0.507903 and 0.508685 respectively. CatBoost won all six comparisons on held-out groups. Both WeaveBoost wins against CatBoost came from the same city and quarter. The joint criterion for predictions and explanations failed.
+
+WeaveBoost needed 34.05% of fields for 90% of attribution mass, versus 47.18% for CatBoost and 33.02% for XGBoost. Refitting reproduced all 210 scores and 84 attribution audits.
+
+~~~powershell
+python -BS research/external263/verify.py
+~~~
+
 ## 262. WeaveBoost lets branches wait and share a jump
 
 [Technical report](output/pdf/WeaveBoost.pdf) · [Estimator](src/boostpaths/weave_paths) · [Proofs](research/weave262/theory.md) · [Prior work](research/weave262/related.md) · [Results](results/262/summary.csv) · [Reproduction and API](research/weave262/reproduce.md)

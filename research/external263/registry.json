@@ -1,0 +1,284 @@
+{
+  "circor": {
+    "duplicate_profiles_across_groups": 18,
+    "duplicate_profiles_extra": 108,
+    "events": 456,
+    "files": [
+      {
+        "local": "raw-circor.csv",
+        "sha256": "ed10e63a2079639d475f72473d0ca1cee49fa82ea7c23fff9c6c6e8b0621d205",
+        "size": 116962,
+        "url": "https://physionet.org/files/circor-heart-sound/1.0.3/training_data.csv"
+      }
+    ],
+    "group_size": [
+      1,
+      2
+    ],
+    "groups": 872,
+    "groups_disagree": 13,
+    "groups_event": 405,
+    "joint_components": 764,
+    "joint_largest": 70,
+    "missing": 295,
+    "n": 942,
+    "p": 5,
+    "profiles_with_disagreement": 12
+  },
+  "gas": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 0,
+    "events": 2565,
+    "files": [
+      {
+        "local": "gas.zip",
+        "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+        "size": 9989262,
+        "url": "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip"
+      }
+    ],
+    "group_size": [
+      161,
+      3613
+    ],
+    "groups": 10,
+    "groups_disagree": 10,
+    "groups_event": 10,
+    "groups_in_multiple_roles": 0,
+    "missing": 0,
+    "n": 13910,
+    "p": 128,
+    "profiles_in_multiple_roles": 0,
+    "profiles_with_disagreement": 0,
+    "split": {
+      "0": [
+        5933,
+        1225
+      ],
+      "1": [
+        3907,
+        679
+      ],
+      "2": [
+        4070,
+        661
+      ]
+    }
+  },
+  "icu": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 0,
+    "events": 554,
+    "files": [
+      {
+        "local": "raw-icu_a.zip",
+        "sha256": "1433638192fda622e8bb11a4559b8af2dbb1c69f0e1c3b5b606cc12aabd0a4c5",
+        "size": 7938449,
+        "url": "https://physionet.org/files/challenge-2012/1.0.0/set-a.zip"
+      },
+      {
+        "local": "raw-icu_label.txt",
+        "sha256": "2613ea60ccda29f87571a7d6b09ad130858a8ccd66325bd073365925026883c2",
+        "size": 79219,
+        "url": "https://physionet.org/files/challenge-2012/1.0.0/Outcomes-a.txt"
+      }
+    ],
+    "group_size": [
+      1,
+      1
+    ],
+    "groups": 4000,
+    "groups_disagree": 0,
+    "groups_event": 554,
+    "missing": 16107,
+    "n": 4000,
+    "p": 26,
+    "profiles_with_disagreement": 0
+  },
+  "mice": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 0,
+    "events": 510,
+    "files": [
+      {
+        "local": "mice.csv",
+        "sha256": "86dc3961c391df56c98d86757f779ae04e19229f12d9835ca084d01de22a10e5",
+        "size": 1013790,
+        "url": "https://archive.ics.uci.edu/static/public/342/data.csv"
+      }
+    ],
+    "group_size": [
+      15,
+      15
+    ],
+    "groups": 72,
+    "groups_disagree": 0,
+    "groups_event": 34,
+    "missing": 1396,
+    "n": 1080,
+    "p": 77,
+    "profiles_with_disagreement": 0
+  },
+  "musk": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 17,
+    "events": 1017,
+    "files": [
+      {
+        "local": "musk.csv",
+        "sha256": "029e743e24b4e58f35338021def28e12da9b0aeb866bbf86751b7b0d58f5232e",
+        "size": 4590837,
+        "url": "https://archive.ics.uci.edu/static/public/75/data.csv"
+      }
+    ],
+    "group_size": [
+      1,
+      1044
+    ],
+    "groups": 102,
+    "groups_disagree": 0,
+    "groups_event": 39,
+    "missing": 0,
+    "n": 6598,
+    "p": 166,
+    "profiles_with_disagreement": 0
+  },
+  "parkinson": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 1,
+    "events": 564,
+    "files": [
+      {
+        "local": "parkinson.zip",
+        "sha256": "f161da296e4d6adbf8cc2f5d78c9b9c924f7dcd290b6f4c27424841df644e991",
+        "size": 2140135,
+        "url": "https://archive.ics.uci.edu/static/public/470/parkinson+s+disease+classification.zip"
+      }
+    ],
+    "group_size": [
+      3,
+      3
+    ],
+    "groups": 252,
+    "groups_disagree": 0,
+    "groups_event": 188,
+    "missing": 0,
+    "n": 756,
+    "p": 752,
+    "profiles_with_disagreement": 0
+  },
+  "shelter": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 1971,
+    "events": 40805,
+    "files": [
+      {
+        "local": "shelter.csv",
+        "sha256": "2b05adaff4c88c70fed6dec4e609e071cab2e3f4c7f7562f4931e83fb9b905f2",
+        "size": 14120684,
+        "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/21c83b32-d5a8-4106-a54f-010dbe49f6f2/resource/6687de07-9c50-4c2a-838e-48ee125001c0/download/daily-shelter-overnight-service-occupancy-capacity-2024.csv"
+      }
+    ],
+    "group_size": [
+      128,
+      149
+    ],
+    "groups": 366,
+    "groups_disagree": 366,
+    "groups_event": 366,
+    "groups_in_multiple_roles": 0,
+    "missing": 371,
+    "n": 48794,
+    "p": 8,
+    "profiles_in_multiple_roles": 0,
+    "profiles_with_disagreement": 375,
+    "split": {
+      "1": [
+        12276,
+        9932
+      ],
+      "2": [
+        12096,
+        10380
+      ],
+      "3": [
+        11991,
+        10539
+      ],
+      "4": [
+        12431,
+        9954
+      ]
+    }
+  },
+  "trans": {
+    "duplicate_profiles_across_groups": 16,
+    "duplicate_profiles_extra": 20,
+    "events": 194,
+    "files": [
+      {
+        "local": "trans.csv",
+        "sha256": "19649d2bfee3bc0c99eb04f3ae2d6206a298f815f789f14c8a89466f3c8483dc",
+        "size": 358938,
+        "url": "https://zenodo.org/records/7086487/files/Translocation%20-%20HD%20-%20Data.csv?download=1"
+      }
+    ],
+    "group_size": [
+      1,
+      5
+    ],
+    "groups": 267,
+    "groups_disagree": 14,
+    "groups_event": 178,
+    "joint_components": 242,
+    "joint_largest": 5,
+    "missing": 9,
+    "n": 304,
+    "p": 7,
+    "profiles_with_disagreement": 6
+  },
+  "ttc": {
+    "duplicate_profiles_across_groups": 0,
+    "duplicate_profiles_extra": 0,
+    "events": 9382,
+    "files": [
+      {
+        "local": "ttc-subway-delay-data-2024.xlsx",
+        "sha256": "cf940f861e3e29050751084f08a2852b5bb48ce9dfb2a20ac1bbff7db0b25112",
+        "size": 1423602,
+        "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/996cfe8d-fb35-40ce-b569-698d51fc683b/resource/2ee1a65c-da06-4ad1-bdfb-b1a57701e46a/download/ttc-subway-delay-2024.xlsx"
+      }
+    ],
+    "group_size": [
+      38,
+      108
+    ],
+    "groups": 366,
+    "groups_disagree": 366,
+    "groups_event": 366,
+    "groups_in_multiple_roles": 0,
+    "missing": 44,
+    "n": 26416,
+    "p": 4,
+    "profiles_in_multiple_roles": 0,
+    "profiles_with_disagreement": 0,
+    "split": {
+      "1": [
+        6566,
+        2442
+      ],
+      "2": [
+        6551,
+        2256
+      ],
+      "3": [
+        6553,
+        2287
+      ],
+      "4": [
+        6746,
+        2397
+      ]
+    }
+  }
+}

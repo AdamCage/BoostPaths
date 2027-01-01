@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 263. Перенос WeaveBoost на девять новых задач
+
+[Результаты](research/263.md) · [PDF](output/pdf/ExternalTransfer.pdf) · [Протокол](research/external263/plan.md) · [Источники](research/external263/data.md) · [Воспроизведение](research/external263/reproduce.md)
+
+На девяти новых источниках с прежними настройками WeaveBoost получил среднюю Log Loss 0,494619 против 0,484663 у CatBoost, 0,507903 у LightGBM и 0,508685 у XGBoost. Счёт по задачам 2, 5 и 6 побед соответственно. Совместный критерий качества и объяснений не выполнен. CatBoost выиграл все шесть задач с переносом на новые группы объектов. На Musk выбор между равными весами молекул и строк меняет победителя.
+
+Доля полей для 90 % массы вкладов у WeaveBoost составила 34,05 %, у CatBoost 47,18 %, у XGBoost 33,02 %. Повторное обучение воспроизвело 210 оценок качества и 84 проверки объяснений.
+
+~~~powershell
+python -BS research/external263/verify.py
+~~~
+
 ## 262. WeaveBoost. Продолжение ветвей и общий скачок
 
 [Результаты](research/262.md) · [PDF](output/pdf/WeaveBoost.pdf) · [Модель](src/boostpaths/weave_paths) · [Доказательства](research/weave262/theory.md) · [Симуляция](research/weave262/simulation.md) · [Воспроизведение и API](research/weave262/reproduce.md)
