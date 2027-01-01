@@ -1,0 +1,778 @@
+[
+  {
+    "before": [
+      4503,
+      1145,
+      2822
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "vanpave",
+    "fields": [
+      "local_area",
+      "street_class",
+      "bike_route",
+      "bus_route",
+      "length_m",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "914758ef846c1d3e7b5390b32915f8906540b0af9e1f06210b497e5110689c44",
+      "train": "6bd74dbc631b6d903e7b78ddb4e24d7c1900141123a8412693769f8654238da0",
+      "truth": "5b6b172ba0c18b9b06156173e83615b27aa2e20ac954c8bfc737bb90fb7015da",
+      "valid": "e1a8930b4dc0848a8246eb299089447041021c75b35eafab5157bc012f7880ca"
+    },
+    "fold": 0,
+    "groups": [
+      418,
+      98,
+      224
+    ],
+    "n": [
+      4503,
+      1145,
+      2822
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "vanpave",
+    "temporal": false,
+    "units": [
+      4503,
+      1145,
+      2822
+    ]
+  },
+  {
+    "before": [
+      4539,
+      1108,
+      2823
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "vanpave",
+    "fields": [
+      "local_area",
+      "street_class",
+      "bike_route",
+      "bus_route",
+      "length_m",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "daf90135fc970a6fe2262fbe2c4cdec9958ccc96bcf2598489878e76f6343177",
+      "train": "fbe008f20ac53091fe99e5e2b6cfb704d58a240fecabcc8a3ae14893a073629e",
+      "truth": "0ccab31fb4cf153abba6e2dc6adb52486d54a890121774817ae8f37d7f740eac",
+      "valid": "a69fba8abcd073f7ebf6e91affc24ecd219c672378f8de09f5807dc4b7b40112"
+    },
+    "fold": 1,
+    "groups": [
+      359,
+      89,
+      292
+    ],
+    "n": [
+      4539,
+      1108,
+      2823
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "vanpave",
+    "temporal": false,
+    "units": [
+      4539,
+      1108,
+      2823
+    ]
+  },
+  {
+    "before": [
+      4513,
+      1132,
+      2825
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "vanpave",
+    "fields": [
+      "local_area",
+      "street_class",
+      "bike_route",
+      "bus_route",
+      "length_m",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "3f3fd3a2971e32d03d8d4f608e14053eff11abee94653a5841970e69210e5300",
+      "train": "36e796247e725f0b5a91641f959f86f06cf5f2fd7c228994b22ece2f5bd90840",
+      "truth": "dfbc3287c8b2a322ae8c4279275fe0e988d33933a7c0421be8272899eaa1d7aa",
+      "valid": "75842b68159df9a6b0d847863e9957ad7e5deadbcb6092f04832642a9e6d5a09"
+    },
+    "fold": 2,
+    "groups": [
+      421,
+      95,
+      224
+    ],
+    "n": [
+      4513,
+      1132,
+      2825
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "vanpave",
+    "temporal": false,
+    "units": [
+      4513,
+      1132,
+      2825
+    ]
+  },
+  {
+    "before": [
+      4668,
+      1122,
+      2942
+    ],
+    "cats": [
+      0,
+      1,
+      2
+    ],
+    "family": "frdnb",
+    "fields": [
+      "type_d_etablissement",
+      "secteur_d_enseignement",
+      "code_region",
+      "inscrits",
+      "presents",
+      "admis",
+      "admis_sans_mention",
+      "nombre_d_admis_mention_ab",
+      "admis_mention_bien",
+      "admis_mention_tres_bien"
+    ],
+    "files": {
+      "query": "f6517e304ca31d9880d6aa8182033683ed694aa5be3fe31ef162285d953f1379",
+      "train": "8d35b8c1f1b7d6abc4c9d0fd45b3f14af0c31433bfd0ca9bb7836f93731643db",
+      "truth": "19d1bd28ff8b7d9161be9acfeecf1261ed2709c9208e220fb93e9fc16006b33a",
+      "valid": "3d156e2881ccc7891a707ca37ec5fb54e25775fc49e15a626e89548086e029b8"
+    },
+    "fold": 0,
+    "groups": [
+      57,
+      13,
+      32
+    ],
+    "n": [
+      4668,
+      1122,
+      2942
+    ],
+    "p": 10,
+    "panel": "H",
+    "task": "frdnb",
+    "temporal": false,
+    "units": [
+      4668,
+      1122,
+      2942
+    ]
+  },
+  {
+    "before": [
+      4672,
+      1148,
+      2912
+    ],
+    "cats": [
+      0,
+      1,
+      2
+    ],
+    "family": "frdnb",
+    "fields": [
+      "type_d_etablissement",
+      "secteur_d_enseignement",
+      "code_region",
+      "inscrits",
+      "presents",
+      "admis",
+      "admis_sans_mention",
+      "nombre_d_admis_mention_ab",
+      "admis_mention_bien",
+      "admis_mention_tres_bien"
+    ],
+    "files": {
+      "query": "87446b1dde8c7db6cf09ca3b2e26006ea2cb0e233250be933e3d8b08b2b64109",
+      "train": "7982d546dc3ea9f37d7f3b920db12ca08f6e2407c192e36892c810e8122ca18f",
+      "truth": "fcffb6e80cfcd11ddc432ed24ed6742ee80d2ee52c22b56571c9efedd6c1d58b",
+      "valid": "84f8462ab6e77543c067946238fff3b987b13b76b6e3dc9a6fed9377ebdedda3"
+    },
+    "fold": 1,
+    "groups": [
+      55,
+      13,
+      34
+    ],
+    "n": [
+      4672,
+      1148,
+      2912
+    ],
+    "p": 10,
+    "panel": "H",
+    "task": "frdnb",
+    "temporal": false,
+    "units": [
+      4672,
+      1148,
+      2912
+    ]
+  },
+  {
+    "before": [
+      4670,
+      1184,
+      2878
+    ],
+    "cats": [
+      0,
+      1,
+      2
+    ],
+    "family": "frdnb",
+    "fields": [
+      "type_d_etablissement",
+      "secteur_d_enseignement",
+      "code_region",
+      "inscrits",
+      "presents",
+      "admis",
+      "admis_sans_mention",
+      "nombre_d_admis_mention_ab",
+      "admis_mention_bien",
+      "admis_mention_tres_bien"
+    ],
+    "files": {
+      "query": "14086143610a1f39c748fd50831306112372ac5f1827ccb52f4ea1db13fc2fdc",
+      "train": "75dc7ea7745c778ff03c250c6d2efc3c10b384817c991c8e5b8c410341c5ff7c",
+      "truth": "30ab8ad43a048a42c1adbca3fa1a7306feedcc5ebf48a2c6758fecdd0320dfb5",
+      "valid": "0c3069ddb1ed88b7ccb3dab3692e725a2732a4a285d735dd3bac055acd5a95e6"
+    },
+    "fold": 2,
+    "groups": [
+      52,
+      14,
+      36
+    ],
+    "n": [
+      4670,
+      1184,
+      2878
+    ],
+    "p": 10,
+    "panel": "H",
+    "task": "frdnb",
+    "temporal": false,
+    "units": [
+      4670,
+      1184,
+      2878
+    ]
+  },
+  {
+    "before": [
+      3027,
+      1004,
+      1011
+    ],
+    "cats": [],
+    "family": "bselpower",
+    "fields": [
+      "year",
+      "month",
+      "day",
+      "weekday"
+    ],
+    "files": {
+      "query": "c8413e6541b16286ceae77e6382751abf4cc5f00d376aeed0d5d0bd9b16b0808",
+      "train": "02025ca8d34a6002d89f2155117fa4540ff2cd280873b63a4ef2a79e8ec5da94",
+      "truth": "465f5ed71a5b0cabb5a36311d0dcd8cc383fdc26c163162383588c0b042993ae",
+      "valid": "c33843ac701427918fd1d19eb5a9c527814ba63517ba396f9facc77ef48da1da"
+    },
+    "fold": 0,
+    "groups": [
+      3027,
+      1004,
+      1011
+    ],
+    "n": [
+      3027,
+      1004,
+      1011
+    ],
+    "p": 4,
+    "panel": "H",
+    "task": "bselpower",
+    "temporal": true,
+    "units": [
+      3027,
+      1004,
+      1011
+    ]
+  },
+  {
+    "before": [
+      6434,
+      1583,
+      3983
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "family": "melbtree",
+    "fields": [
+      "scientific_name",
+      "genus",
+      "family",
+      "precinct",
+      "located_in",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "655190c9e884ff9c4eb732669c4834a0a089f003ae6ce508a9031ac389614e8d",
+      "train": "7ee1a6207c4e03af0a57c4e076e724f70e2287eb0b0ee58a932597edd3ec7fa4",
+      "truth": "c63c35dd459ce6b36b35fc21419ae3d449d57684b45b4512ecca216fcaf1d165",
+      "valid": "82dff5f70e234fb0b09075032f547796e8946df88dde0528cdb8f9003549c7b9"
+    },
+    "fold": 0,
+    "groups": [
+      90,
+      16,
+      48
+    ],
+    "n": [
+      6434,
+      1583,
+      3983
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "melbtree",
+    "temporal": false,
+    "units": [
+      6434,
+      1583,
+      3983
+    ]
+  },
+  {
+    "before": [
+      6368,
+      1596,
+      4036
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "family": "melbtree",
+    "fields": [
+      "scientific_name",
+      "genus",
+      "family",
+      "precinct",
+      "located_in",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "ed3736bf11137954749e57d28835c7300785ccb80f4d2e487ea7d55cf0c8445b",
+      "train": "6628452c03ee2e36a7dc2a78c4b9b67667a373f7532406a0b4d4f966c487483e",
+      "truth": "c5fec833f74c618648219ee66da318dfd4b49be2df6cb52dc793c1a926915750",
+      "valid": "cf74695e0e8f9eebf6f739560cfbf65561918b0d175e1e6b3dbbb64b0122fedf"
+    },
+    "fold": 1,
+    "groups": [
+      82,
+      21,
+      51
+    ],
+    "n": [
+      6368,
+      1596,
+      4036
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "melbtree",
+    "temporal": false,
+    "units": [
+      6368,
+      1596,
+      4036
+    ]
+  },
+  {
+    "before": [
+      6438,
+      1581,
+      3981
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "family": "melbtree",
+    "fields": [
+      "scientific_name",
+      "genus",
+      "family",
+      "precinct",
+      "located_in",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "6965848d5c2591458436aa87a167dfbc718763d560ad836c2a5e8dd7f9f5d69f",
+      "train": "05f1687e9e7941456304a95d531eb8e76dfef80a99e1a08c95a2859b11889aae",
+      "truth": "8207029f41aa3ee6070e6bb3b30d9b1c242b1fec8ddb4417226c3bd45e9f8ba3",
+      "valid": "8471aeee1c619730f10c09a53589c47c56b2295574f70e2e5adf301dd3720a38"
+    },
+    "fold": 2,
+    "groups": [
+      82,
+      17,
+      55
+    ],
+    "n": [
+      6438,
+      1581,
+      3981
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "melbtree",
+    "temporal": false,
+    "units": [
+      6438,
+      1581,
+      3981
+    ]
+  },
+  {
+    "before": [
+      10318,
+      3310,
+      3488
+    ],
+    "cats": [
+      0,
+      5,
+      7
+    ],
+    "family": "capital275",
+    "fields": [
+      "season",
+      "yr",
+      "mnth",
+      "hr",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weathersit",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed"
+    ],
+    "files": {
+      "query": "30aa790f8c9d542ff3c0fa85d407e5772ecaf83d681caa6a95aca08b2b615ee8",
+      "train": "acdaaee3abddcd7cc88f0f2243e950d34a0edc28d835c692d9dd63f4e1246208",
+      "truth": "7ecab0cc3b9a62032a9bc9ef810e4dd9bb3ef024a2b1027879b66263cf1030c2",
+      "valid": "e053a94031afc0fc43bca7e7ad02becc3b6f14c763be8557a3eaa0a948513868"
+    },
+    "fold": 0,
+    "groups": [
+      435,
+      138,
+      147
+    ],
+    "n": [
+      10318,
+      3310,
+      3488
+    ],
+    "p": 12,
+    "panel": "H",
+    "task": "capital275",
+    "temporal": true,
+    "units": [
+      10318,
+      3310,
+      3488
+    ]
+  },
+  {
+    "before": [
+      318,
+      102,
+      107
+    ],
+    "cats": [],
+    "family": "ise247",
+    "fields": [
+      "lag2_sp",
+      "lag2_dax",
+      "lag2_ftse",
+      "lag2_nikkei",
+      "lag2_bovespa",
+      "lag2_eu",
+      "lag2_em"
+    ],
+    "files": {
+      "query": "3bed21c1ac7ef5aaae72fff7b2d0acd093f22c9b0daeaf85f7bbafe9b62001d0",
+      "train": "7de4005be73748ab974493e9ac02ad0ae07bbc1cfbec7ed4d19fd6700aea6927",
+      "truth": "e9f6176a20d3d8ccb43a4a37bbb1a95365da4ba26826d928db9645b4dbc91eeb",
+      "valid": "1b6a7f236c2d34573f66d9da11f65131e9a5a839e16dbdebd0ec0839cc6a64d6"
+    },
+    "fold": 0,
+    "groups": [
+      318,
+      102,
+      107
+    ],
+    "n": [
+      318,
+      102,
+      107
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "ise247",
+    "temporal": true,
+    "units": [
+      318,
+      102,
+      107
+    ]
+  },
+  {
+    "before": [
+      2423,
+      864,
+      947
+    ],
+    "cats": [],
+    "family": "plnwater",
+    "fields": [
+      "pression_dbar",
+      "temperature_degc",
+      "salinite_psu",
+      "oxygene",
+      "oxygene_mg_l",
+      "hour",
+      "month"
+    ],
+    "files": {
+      "query": "da3c4732f84edf172669658ae987c8909a12bcb566a467314b67551735972584",
+      "train": "48e8679b76823d6405d6e5c1f039ffaaecd17b5b5a23d861a4ee0ff506965a9b",
+      "truth": "74d2b88174dc3668459f587512d579d734732c36e700735574dfd98e63e9d432",
+      "valid": "f362424a2ca34e85d6f1e35d4b497d5250bf0649c4547825831995cc265d8729"
+    },
+    "fold": 0,
+    "groups": [
+      358,
+      114,
+      121
+    ],
+    "n": [
+      2423,
+      864,
+      947
+    ],
+    "p": 7,
+    "panel": "H",
+    "task": "plnwater",
+    "temporal": true,
+    "units": [
+      2423,
+      864,
+      947
+    ]
+  },
+  {
+    "before": [
+      638,
+      161,
+      402
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "brurack",
+    "fields": [
+      "type",
+      "operator",
+      "situation",
+      "cover",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "49ad65411be2d4ab1e55a8f47ef13c3cc6153529234f79c0dfbe2b4c112e03bf",
+      "train": "aa4b723881856a7450b6be306e7166ee2a045c33db6c3b340677aa413a0003bb",
+      "truth": "e7e5697d9638e2d00a00e3227f5fe52e24f4ffa2df534f9feedbcf71c751e1bf",
+      "valid": "71858357b116f9262fd21853dae98c2ed9d2e07cdc97380334ff40eca5c73121"
+    },
+    "fold": 0,
+    "groups": [
+      80,
+      23,
+      38
+    ],
+    "n": [
+      638,
+      161,
+      402
+    ],
+    "p": 6,
+    "panel": "H",
+    "task": "brurack",
+    "temporal": false,
+    "units": [
+      638,
+      161,
+      402
+    ]
+  },
+  {
+    "before": [
+      642,
+      161,
+      398
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "brurack",
+    "fields": [
+      "type",
+      "operator",
+      "situation",
+      "cover",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "3c77d1cb544a032ff7cfa1706ec8e89fc23c05b1ac830adf212d27924adf6ef5",
+      "train": "6381216c75b719ab411cf877e4b15b4fe35205e468576854e7305dd312c1ba98",
+      "truth": "868cc4f33d235619220d7975efa56e4b724754c978ec1871f232870c1ecde1df",
+      "valid": "5fb6a51f77499638764308150717730074f8db36246d86a8e8445ec737ef5c25"
+    },
+    "fold": 1,
+    "groups": [
+      68,
+      16,
+      57
+    ],
+    "n": [
+      642,
+      161,
+      398
+    ],
+    "p": 6,
+    "panel": "H",
+    "task": "brurack",
+    "temporal": false,
+    "units": [
+      642,
+      161,
+      398
+    ]
+  },
+  {
+    "before": [
+      642,
+      158,
+      401
+    ],
+    "cats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "family": "brurack",
+    "fields": [
+      "type",
+      "operator",
+      "situation",
+      "cover",
+      "latitude",
+      "longitude"
+    ],
+    "files": {
+      "query": "32c33e6b934dbfc2e1439f9e3cf528601a610a7fbed8f511167b8a07975da6a9",
+      "train": "ca121c35b7530b02917b67262682a7d471270b7e3c3c7ce129a235a9816cebee",
+      "truth": "d5e32080a2bd1c7ae7d18fe7dd0ca637cd056dc2e399643e21d45dc478d45b63",
+      "valid": "5353cf09f30b2b210d83e0459f1dbf2476f18e42f077362da67186d5eb68cffc"
+    },
+    "fold": 2,
+    "groups": [
+      76,
+      19,
+      46
+    ],
+    "n": [
+      642,
+      158,
+      401
+    ],
+    "p": 6,
+    "panel": "H",
+    "task": "brurack",
+    "temporal": false,
+    "units": [
+      642,
+      158,
+      401
+    ]
+  }
+]

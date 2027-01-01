@@ -1,0 +1,3 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,catboost_guard,catboost_no_ctr,53,0,51,19,18,0.440724292713116
+D,catboost_guard,catboost,53,2,51,19,18,0.438644648742797

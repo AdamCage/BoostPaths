@@ -1,0 +1,10 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,field_refit,shrink238,31,0,31,11,11,0.354752743476147
+D,field_refit,axis238,31,0,31,11,11,0.355981802294898
+D,field_refit,triple238,31,0,31,11,11,0.356230194475641
+D,field_refit,off255,31,0,31,11,11,0.368600100048678
+D,field_refit,fee255,31,0,31,11,11,0.369410794990811
+D,field_refit,frozen255,31,0,31,11,11,0.372680884996899
+D,field_refit,fresh255,31,0,31,11,11,0.374196520376623
+D,field_refit,energy255,31,0,31,11,11,0.375692643550289
+D,field_refit,frozen238,31,0,31,11,11,0.380518097682676

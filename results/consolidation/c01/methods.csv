@@ -1,0 +1,804 @@
+method_id,name,scope
+m-002285f7ca7a71,blend,232
+m-0029e008dc04ab,local-4,254
+m-0084355e26059d,old_xgboost,260
+m-00c7fc55879abc,DecisionPairBoost,named
+m-00f0494dc52721,curvature,037
+m-01866d6c77aab3,rank_catboost,258
+m-0203c993dd3baf,Avg16,034
+m-0204e978e6b6ca,next,226
+m-0291d4b10a72d9,plain,056
+m-046c3f17dabbcd,contrast,236
+m-052b2a3b79b713,ExtraTrees,020
+m-05c70ef3220f71,half,184
+m-073a5031d4b7b1,axis-local,254
+m-081b28bb3723a9,zero,034
+m-081d781c9f443f,strand,263
+m-087103bc1b7af2,conservative,041
+m-089a40147310b1,full,190
+m-08d6642870c5ef,2.04 sqrtV,075
+m-08e408c51a5032,jump,248
+m-09016bc8c1103c,marginal,221
+m-091557fa53dfac,TableSnapshot,144
+m-0a223223bc50f3,conditional,236
+m-0a2e30df3184cf,curvature,036
+m-0a418302d73ba5,LightGBM tuned,202
+m-0a7c6c98829a4c,no-SHAP,005
+m-0b0e3a55c651e2,shuffle,030
+m-0b408e0563d23f,CatWide,067
+m-0b484ea9a58d53,unbounded,248
+m-0b774885b72da0,validation,022
+m-0c215b8601ca0e,SequentialPhaseBoost,named
+m-0c33b1d54013ac,double,252
+m-0c383285669754,RandomDepth,062
+m-0c9d9c81839c58,weak,052
+m-0cba8f78149328,RefitPathBoost shrink,named
+m-0cc71f89183cf4,hard,256
+m-0de32749464cd8,history,028
+m-0e3ada61acb1b2,prefix_labels,216
+m-0e77a407dfe577,curvature,010
+m-0f433aa91e139f,lightgbm,named
+m-0f98bc66368fcc,full,232
+m-1085437d18ac73,CatBoost local,named
+m-10d8a819a36470,context,018
+m-111bbadf162d18,zero,028
+m-111f06cdeb32a6,shared,250
+m-114a0a59fbcedf,loss,262
+m-115516b7e09557,RouteEvidenceBoost balanced,named
+m-115712efe754e8,lightgbm_global,246
+m-1159b8e563f383,Trees,088
+m-1185b29ed52b8d,zero,027
+m-11f6d54fce7490,zero,054
+m-12694b11e0331e,D × AR,224
+m-12729cf103ee75,GeometryBoostSix,named
+m-12d3823be101de,row_catboost,264
+m-140b102a1279e0,challenger,020
+m-1418fdfc59a14e,path,052
+m-1451f5ba29d77a,label replay,049
+m-14ee4ed35cc4d9,grow,206
+m-155967c14c52b8,CompactBoost refit,named
+m-160e90c43264f7,gaussian,189
+m-1643aa7fcc3d45,ContrastBoost train,named
+m-16f7920499351e,scaled-fee,254
+m-17262ad68d935a,conservative,046
+m-17ab6fa275e690,rigid,248
+m-17c05a7d4c008b,CompactPath,111
+m-18127f1e619f91,common,251
+m-1835d6b4594df3,local,178
+m-1836a77d235d7a,half,178
+m-1864b5882b6903,shared-pool,254
+m-192c54a61ed8c9,exclude,229
+m-19841e174c945a,targets,258
+m-1a5415b4bce427,half_mix,179
+m-1b03bae7621219,hinge_stack,242
+m-1c17926bb1831a,plain,182
+m-1c529030e22eae,cold,256
+m-1c63db4df312fc,Force,070
+m-1c7b6f0da7c21b,Off,068
+m-1caf90c78a1476,standard,033
+m-1cd1e396cc7bb8,uniform,192
+m-1cf794a56948d4,ClusterTableBoost,named
+m-1ddecdd4bd5bd1,matched,242
+m-1e20ba869e61f3,loose,259
+m-1e37a5c6229a98,CatCV,060
+m-1ee4d4a263de79,permuted,017
+m-1f4d5dba75a2ba,once,238
+m-1f5f70e3f85be3,triple,238
+m-1fa6a5cdd655f0,zero,052
+m-1fedf039f01062,ConcentratedTableBoost,named
+m-20543bd855dabc,Avg64,034
+m-20df996591467d,contrast,226
+m-215842df3eeac7,ConsensusForkBoost,named
+m-216c79d99537d9,raw,234
+m-2170e90dfa2d7c,PulseBoost.explain,named
+m-2189f883a226fe,CatCV,061
+m-21dbdaa0979a1a,axis,242
+m-2236f03048a542,ordered,019
+m-22722423fbef48,PulseBoost screen,named
+m-2298e1fdcee779,selective,249
+m-22bd46435a2a95,amount,017
+m-23c0c6a0261574,leaf,184
+m-23c9dca1c4369a,nested,186
+m-2415a48bc74fe8,RouteEvidenceBoost shared,named
+m-243387c31d9acc,PulsePath,082
+m-24564f4f168ee4,XGBoost,named
+m-24b7b94386ecca,Trees,086
+m-24e0410f42d389,select,244
+m-253ee905a2b0a9,Повторный выбор корня,126
+m-2576bb25391c63,no_projection,086
+m-25e1f93cb82f4b,gaussian,031
+m-25fbb1a0d31557,XGBoost prefixes,named
+m-266c171e88e220,PathContrastBoost sparse,named
+m-269b81b8ba03d6,Gate,068
+m-26ca2faa3c8543,SHAP,016
+m-274661629fd0f5,local,217
+m-27940f7ff162dd,diagonal,261
+m-2808abe4574ac2,library portfolio,054
+m-2861e304b6c435,catboost,named
+m-2873d95d138837,shuffle,029
+m-29257b15c6796a,explain_shapley,081
+m-29581e32b57628,free,241
+m-29fa798b953cdd,compete,226
+m-2a32e12570d5ba,TransferSplitBoost pooled,named
+m-2a9800f4b24011,unordered,045
+m-2b2200906c58fd,0.5 sqrtV,075
+m-2b9200ed32a222,TransferSplitBoost axis,named
+m-2bd0bec24fdda5,standard,026
+m-2bf28c64cd68ad,AutoPairBoost,named
+m-2c2d4980dd2fad,shared,187
+m-2c4023ac2788dd,четвёрка,206
+m-2c87eb82cbba4a,Force,069
+m-2d04862e5397b7,pooled,248
+m-2d5168baf04ae9,TableSnapshot,149
+m-2d63eb911d3b2a,D × R,224
+m-2dbd0300d6887a,PrefixPairBoost,named
+m-2dd82ab2aa285f,AnchoredForkBoost,named
+m-2deb1e22ebb865,full,211
+m-2e16a56ad77aa1,StableDuoBoost entropy,named
+m-2e6c7d8ac7ce55,untethered,249
+m-2f846f77f0197c,standard,030
+m-30085989955e7a,lattice,241
+m-30276732ec6e0c,bare,263
+m-308f2c2d7be207,old_solo,260
+m-30ed433e19c040,PulseBoost six,named
+m-3168be84499036,reversal,009
+m-31908cc5834df5,uniform,056
+m-320354c737733c,profile,265
+m-32497e4e19f9d9,scale,211
+m-3297a5aeaed869,shuffle,031
+m-32e520c7170886,CatBoost tuned,named
+m-33706e7d493b72,PulseBoost no_history,named
+m-33c89a80cecb33,independent,056
+m-33dac1ad459322,axis,244
+m-340d71f281d6cb,TabPFN,063
+m-347867fee74448,RouteEvidenceBoost,named
+m-352bf2fa1a65af,restricted,189
+m-355619410d15a2,free,043
+m-3561e4bca7211d,full,094
+m-35d1f0e3b35370,detached,258
+m-362b7a6a64a2ac,weave_bare,264
+m-3647a59d5029de,event probability,050
+m-365d275683105f,none,226
+m-366b6d1bf70046,PairedTableBoost,named
+m-36cc1522801c79,defer,262
+m-387e7fae21334c,Gate,062
+m-388ec879edccb5,delete,056
+m-3952b484338db1,shuffle,033
+m-3998ba42421877,hinge_matched,242
+m-39c486b2eba050,model,015
+m-39cf3058108c27,Trees,077
+m-39d1d774af8393,joint,248
+m-3a6b5e9d0d73bc,fee,255
+m-3a98c90427b999,half_raw,179
+m-3aa1f501a772b7,free,046
+m-3aab419be3bd7d,global stopping,059
+m-3ac5e5780f657b,CatWide,069
+m-3af39a4a808b9c,jump,245
+m-3b1a3c9f100cf9,pure,238
+m-3b2bc8a82715d4,zero,051
+m-3b323f0661dd15,catboost_global,246
+m-3c485e81457e6f,keep,220
+m-3d17f95e287602,случайные × AR,224
+m-3d2fefaddd7272,PairedTableBoost greedy,named
+m-3d6ea0eb0902cd,held,188
+m-3da17fe4c12510,CatWide,066
+m-3de201a20c1c3c,plain_xgboost,260
+m-3e3372ceeee468,RouteEvidenceBoost scan,named
+m-3ee1122ee9cc62,SwitchRouteBoost,named
+m-3f110d66965501,local-3,254
+m-4078041a12d2a7,canopy,243
+m-40981a8bfc2005,axis,245
+m-4119d93182f001,corner,251
+m-4129662885c7ad,XGBoost local,named
+m-414720028b37be,legacy,251
+m-414e96ad27a5b6,length,012
+m-416b693c8e4bcc,BranchTableBoost shared,named
+m-422f6b2654180d,leaf,180
+m-42887b79080706,shared,057
+m-42b0d0e88a7072,XGBoost tuned,named
+m-4345759f2dd51c,AdaptiveTableBoost paired4,named
+m-434bfa2849f48b,shared,251
+m-43d6c146b0d909,LatticePathBoost pure,named
+m-4405610d743755,faster,238
+m-44b2c392ba3ff9,Fresh,064
+m-45c61e93b8872a,slope,043
+m-45e9bf5339dba8,targets,257
+m-462f3140f6998e,axis,248
+m-463f95ba655d62,Gate,069
+m-4784489782be78,ForkTableBoost rate,named
+m-47a08699cec693,CompiledFork,170
+m-481be093c508a8,AdaptiveTableBoost dirichlet,named
+m-488e0c7bbea38e,CalibratedSymmetricBoost,named
+m-489fc187c26d73,global-FE,254
+m-48bbac2e1a23b0,main,232
+m-48d853cd049f1e,plain,181
+m-490851c27c8626,Gate,063
+m-492be0c94d8ba5,extra,057
+m-49971d94a6dae2,CalibratedForkBoost,named
+m-49ae1384d8f17c,ordered,048
+m-4a3fc3a492ce5b,одиночный старт,206
+m-4a7edd747471dd,one,252
+m-4afaf98ea1c521,encoded,256
+m-4b37e85c844570,LightGBM,named
+m-4b45b76a7b322e,TableSnapshot,151
+m-4c0b61eb227125,extra,212
+m-4c13bade5916ee,fixed_wide,057
+m-4c46d27a0d18bd,PulseBoost line,named
+m-4c830f20ce8d89,local,248
+m-4ca0265103a440,CatBoost cat10,named
+m-4d349edea86ad9,amount,015
+m-4d9e7f5dbaca75,xgboost-FE,254
+m-4e06b2b31e106d,prefix_code,216
+m-4e1fe7adf05ba3,CatBoost,named
+m-4ee98c86605a79,pure,235
+m-4f0566d5a3ef11,weave,262
+m-4f0e9a852c44f8,TailBoost,named
+m-4f79f83d279873,raw,209
+m-4fa7e819127155,FieldRouteBoost pilot,named
+m-501d28188ac6c1,switch,227
+m-50655346d81908,Gate,067
+m-507671ba60f6a8,LightGBM tuned,203
+m-50cc906f82d826,independent,058
+m-50cf9fce400245,StreamedTableBoost,named
+m-50ed1482725649,AdaptiveTableBoost axis_paired,named
+m-5105473fd6994c,delete_half,056
+m-51aea6e9adfa23,standard,024
+m-51c358399c0b6e,wide,241
+m-51dce3c781f816,ordered,047
+m-51fab112244abe,leaves,006
+m-5252ccdd1c5284,LadderForkBoost,named
+m-52881fffad403f,standard,010
+m-52bf999b106fa8,GrowingRouteBoost hybrid,named
+m-5358c79d2ee2bf,Platt,013
+m-5378747927e491,HistGradientBoosting,named
+m-53864b22f0035b,shared,249
+m-53adadd48d9153,no penalty,075
+m-53d20f6c823cba,axis5,160
+m-5446b42eb6e544,adaptive,011
+m-54646b25a0840e,Gate,066
+m-551c92f1077f7d,axis,255
+m-558979939a67ff,prefix_prototype,216
+m-5660027e012f14,Early,062
+m-5665e8e852f7b2,ProjectedRouteBoost,named
+m-56d8251ce5ad15,RankedTableSnapshot,149
+m-56eb7558dd57fd,AdaptiveTableBoost paired16,named
+m-572a769cf85d31,nested,180
+m-57c8d2efac9276,flat,257
+m-585c4ce154db4c,GrowingRouteBoost grow,named
+m-58c1f3a3a9f1bc,Медиана 090,096
+m-591be45a7672e7,GroupTailBoost,named
+m-59327fbe7407ef,hinge_tight,242
+m-593bc89f2849d1,xgboost-native,254
+m-5940679e36f650,crest,262
+m-59dde7faea83ce,event probability,045
+m-5af646a14d6cba,SwitchRouteBoost direct,named
+m-5b0c0a2269d0db,shrink,011
+m-5b202b40663e25,CatBoost cat1,named
+m-5b8c85b315d773,replica,241
+m-5b9f01b35e46e6,GeometryBoost fixed,named
+m-5c1c3f7424a7dd,ProbePairBoost,named
+m-5c2bc6617573ad,single,261
+m-5c46e3680b1771,BranchBoost (вне среза),named
+m-5c599a390e50fb,PulseBoost softbox,named
+m-5c9ffcee3bff76,Gate,065
+m-5cdd004c87380e,pure,237
+m-5d125b8e2ddefa,history,030
+m-5d1deaa9d8d260,PairedTableBoost compact,named
+m-5d28b3ef9f96f5,TabPFN,061
+m-5d645d74d36c2b,standard,014
+m-5d88c8c7e29cf8,free,217
+m-5d97a6694dae60,plain,230
+m-5dc065e5e8129e,standard,039
+m-5e92801596b503,oracle group,089
+m-5e9b7d6ef885b4,loss,261
+m-5eef9fe2aeb1bf,clip,252
+m-5fb72cdedf84c6,offset,257
+m-6013d3372c680f,uncoupled,248
+m-607c56db75443d,axis,238
+m-60913563fcf6d2,RefitPathBoost axis,named
+m-615a69c7d8cbd4,ForkTableBoost,named
+m-6183bb0aa32311,old,251
+m-61eaf72f6c47d7,ordered,049
+m-6249fccd0f4867,BlendPairBoost,named
+m-629c87929cc2c4,GeometryBoost axis,named
+m-62a4aa02433007,shared,056
+m-62e1ea10579611,DuoTableBoost grid,named
+m-63500941e1553f,pure,236
+m-6376dfbce27017,CatWide,065
+m-63f660da520d42,light_focus,098
+m-64179caaaf01ab,ratio-local,254
+m-6497e1a8ebb5c6,gaussian,033
+m-6507be2a4c779f,hinge,242
+m-650ef137c0d4d4,XGBoost fixed,named
+m-654eb283598a49,PairedPredicateBoostSix axis,named
+m-65717daecb1d56,GeometryBoost,named
+m-65f9ab0e8b001e,scale,261
+m-66bde82b3698e3,pair,228
+m-678c5d47a52120,corner,243
+m-6844d62e1e6da8,ProjectedRouteBoost projected,named
+m-69e93edb3c9dfd,permuted,018
+m-69f48aa7458757,SymmetricBoost,named
+m-6a9cd112f208c5,common,252
+m-6bede78e164e1f,pure,234
+m-6c22de6b4aca27,global,237
+m-6c235877d0d90e,both,211
+m-6c9bc191436988,choice,209
+m-6cb61d9e64222a,CatWide,068
+m-6cbacd24ea219d,plain,185
+m-6d26736bdef16b,flat,245
+m-6d2aaae3002863,RacingTableBoost,named
+m-6dc915df36183f,axis,240
+m-6de53b57e3e6eb,curvature,007
+m-6ee2cdb6fd97eb,history,041
+m-6f35468fdc9cef,shuffle,053
+m-6fd3bb2615a021,bare,264
+m-6fedd7db3c069f,raw,235
+m-704dbda5ea5197,residual,245
+m-708d2d1590a88f,moment,033
+m-71882e67e071a8,PairedPredicateBoost blind,named
+m-7194ea0af7ca20,Trees,079
+m-719a1e94363d72,AdaptiveTableBoost mean3,named
+m-7206ad96fe0e3f,free_labels,216
+m-72550826116ba9,LightGBM local,108
+m-7282fb5f179c73,ordered,005
+m-729bde639c5fe0,standard,012
+m-72a2a2d6ebb515,PairedTableBoost axis,named
+m-72c125944f5ea3,cycle,252
+m-735984564aafe8,PulsePath,080
+m-738d24448887d2,AdaptiveTableBoost,named
+m-7402ef7dbbb626,expected,032
+m-740ee592963bd9,scout,249
+m-75261a0851f737,Trees,093
+m-75550f9794512f,ordered,017
+m-759a3d9b011713,Trees,072
+m-75f0fc8bf50f51,free,245
+m-761f5b416d89df,common,249
+m-762dfe3c63ebe6,leaves,003
+m-764b551de34405,SplitAveragedBoost,named
+m-767034f2c68c03,CompiledDuo,166
+m-76a7f05b0fdaea,adaptive_uniform,057
+m-76a8c5e1a6ef01,zero,025
+m-76c62170788008,curvature,022
+m-76faf755dfae59,unordered,048
+m-77e934fb779de8,one pass,091
+m-7872a29acfd9c3,extra,056
+m-794eca7434ab69,order,231
+m-797f42025a1f23,path,051
+m-7a9274ab414a7a,gain,214
+m-7aa13034b533f9,balanced,264
+m-7ae2a8ad5c5299,history,025
+m-7b7387509101d9,calibration,046
+m-7b7f84d28fd601,open,211
+m-7c344281029100,Повторное центрирование,133
+m-7c42b84dde0d86,axis,187
+m-7c46a48fad32de,global,264
+m-7c7a81a2d1e215,ScalePathBoost,named
+m-7ca352edfbd585,shrink,240
+m-7cbde27f8038b9,slow,241
+m-7d28519bc58d96,sieve,259
+m-7d3cb77037523b,FieldRouteBoost compact,named
+m-7d7b0a8772b42a,relay,246
+m-7d89444b822278,history,027
+m-7dbb5589009001,compile_predictor,082
+m-7e40f665d54bda,detached,257
+m-7ec3c439d75daa,CatCV×3,063
+m-7eec25619c63f6,Сглаживание 097,097
+m-7f15d74cc95fce,quadratic shared,058
+m-7f6145b8e491b5,crest,261
+m-7f78b634cf61df,Trees,078
+m-7fc9a2f0070faa,history,026
+m-7ffd2ddb1a0a43,four,242
+m-80010b5a11451c,local,234
+m-803463e97c1f18,gaussian,191
+m-805299480b8bf6,lightgbm-native,254
+m-8084fe1f2ea39a,main,259
+m-8095c22033b301,nested,184
+m-810c59e324940b,angle,245
+m-811ee1c724396f,LocalPairBoost,named
+m-81b2984285f8da,ordered,018
+m-81b46bd0d077b7,distance,006
+m-82c18329069ba7,ScalePathBoost scaled,named
+m-82c67e6194ab87,catboost-FE,254
+m-82e11f1e2f2d23,PairedPredicateBoostSix,named
+m-832177f2ac018f,residual,265
+m-833e8750e34e83,bridge,232
+m-8380c26598dd7b,diagonal,240
+m-83fa36e2378723,ordered,004
+m-8405438dfbf99f,pair,226
+m-841c17c6c45e7b,plain_lightgbm,260
+m-8489633ec88698,AdaptiveSplitBoost axis,named
+m-84a0919a62aeed,CompetingRouteBoost,named
+m-8566d77c19ce58,CatBoost prefixes,named
+m-859b49bcf0e511,common,214
+m-85baaa6c497507,curvature,038
+m-85debdecf8da72,subspace,255
+m-85f4e023f6c44a,duet,241
+m-86ae24d525ddcc,LightGBM fixed,203
+m-8781a72f4a11d8,combined,212
+m-87975ccaf9c430,ordered,020
+m-879b9b1245b38f,compensation,038
+m-87c398b0f8cfed,ordered,015
+m-87c56ff252ef3f,Trees,073
+m-89010a8441567e,adaptive,010
+m-89351761e1fe22,FB,062
+m-894d28307f03b1,TransferSplitBoost fixed,named
+m-8a7afaf249eb05,geometry,254
+m-8aa43fe5dc2040,path,053
+m-8aaca97226f30a,no_refine,086
+m-8ae84a9b0b60a1,AdaptiveTableBoost adaptive,named
+m-8b519a407e43c0,shrink,262
+m-8c016597bd1300,hinge_four,242
+m-8c18137acc39dd,permuted,020
+m-8c5604828e97c3,flat,246
+m-8cbbc6d41f0cf6,zero,050
+m-8ce6ffa002e4ee,axis,254
+m-8d233fa74a0e8b,PulseBoost strict,named
+m-8d7536a31a19ff,PulseBoost fixed,named
+m-8d99006a25ba27,zero,026
+m-8da17adba39cb9,TailBoost без сглаживания,named
+m-8da93f6358b520,TableSnapshot,145
+m-8db9366996ce63,defer,265
+m-8defeb5ce13177,RacingTableBoost base,named
+m-8e25af12d46782,full enumeration,081
+m-8e80a12dab4707,FieldRouteBoost separate,named
+m-8eb83053455d56,BlendPairBoost Off,named
+m-8f6b54297e2d61,common,254
+m-8fa0af0b837b12,scale,094
+m-8facda9e4852c7,ratio,019
+m-8ff8e3e1ba797c,local,180
+m-901390b4eb1194,Предварительный поиск пар,162
+m-901f2f660fcee4,tree,071
+m-907656d9b36d4d,ConditionalPathBoost conditional,named
+m-9110fad27d9039,no_refine,089
+m-9120f7b0b0822d,challenger,019
+m-91391c9fbd1fb6,curvature,023
+m-915e3b5b78512c,path,055
+m-916115e7eeaae6,solo,257
+m-9170a3eaebb4b4,stack,242
+m-918bcbebb92dcb,profile,002
+m-924351e560e267,AdaptiveTableBoost axis_plain,named
+m-92726bd1f59e51,ordered,050
+m-92aec27e8220a1,SubtreeBoost independent,named
+m-92b1fc2a4904a1,Оператор Шепли,150
+m-92d3edd2c8d189,axis,243
+m-9397dfb0d2bbd9,permuted,015
+m-93ff61fc376717,CatBoost fixed,named
+m-940640fcabb73a,Avg64,040
+m-942cdbc8615def,Trees,074
+m-94750979ffaa3e,plain,178
+m-94c56672c87fb9,SearchBoost B,named
+m-94e50b90e92872,cohort,264
+m-9544178066910b,after,265
+m-958e5058724c04,shared,248
+m-95e7a1907a5def,swap,189
+m-9623f225810691,shuffle,052
+m-966965b13b7eec,SubspacePathBoost pure,named
+m-969b715ec26a52,zero,029
+m-96d7d75db10ee8,SubtreeBoost,named
+m-96f6ef0ecf4a85,PursuitPairBoost,named
+m-970e799dc03925,cheap,248
+m-971251280e7a79,curvature,021
+m-98b69bc7f9ff0e,leaves,005
+m-991446710753d3,context,019
+m-9955c3b98c8a90,row_xgboost,264
+m-9987622404e70f,ScalePathBoost joint,named
+m-99d232f9bbd39c,shared,237
+m-99eac051428da0,CatBoost indicators,named
+m-99f4af96418787,cube,240
+m-9a56d0ceb29812,MainEffectBoost ridge,named
+m-9a66ce49bf750b,chain,231
+m-9a7f08a9a48ae5,CatCV×3,062
+m-9a93c1cbd9136d,path,054
+m-9a93e398198245,stumps,055
+m-9b59bad87e8db6,GeometryBoost root,named
+m-9b9631f8a1a698,uniform,189
+m-9c18d6edbbed42,history,042
+m-9c467c98dfa9fb,axis,219
+m-9c8ee1433b0169,plain,227
+m-9ca74f950f2c0c,validation,023
+m-9cfdeb42d5c5a8,switch,226
+m-9d0ac0157af07b,Trees,076
+m-9d24e2288d1e34,ForkTableBoost axis,named
+m-9d304937645c6c,repair,236
+m-9dd8d0f8fa165d,AdaptiveTableBoost adaptive_plain,named
+m-9e3823f6a4ac11,LightGBM prefixes,103
+m-9ec6463e202cca,CompactBoost,named
+m-9f4bbda80868d7,prefix,215
+m-9fe4857d02904d,catboost-native,254
+m-a0075bacd1ebf9,constant,086
+m-a1173e12e13c21,rank_xgboost,258
+m-a13bed8015ffbb,power,211
+m-a14fa22ca329fc,bf,214
+m-a1a287dfd17098,MaxBiasBoost,named
+m-a1e11923b5432d,canopy,244
+m-a2554ad6b9badb,adaptive,057
+m-a27656bc69f2af,veto,209
+m-a3334e33244dc8,loss,260
+m-a39e7d2897c685,offset,256
+m-a3c91f2af4142c,solo,258
+m-a3ea0f55b1f7fc,ExtraTrees,005
+m-a455281fc585f9,single,209
+m-a484497d68de4b,cycle,254
+m-a4c3ca43511fe1,weave,264
+m-a4e54cd89d0b49,history,024
+m-a508ca0f51c96e,PursuitPairBoost Off,named
+m-a510efaa811f00,axis,241
+m-a530e3e0aa446e,ratio,020
+m-a5bd1ee337104e,AlignedRouteBoost coarse,named
+m-a5da090d31dbe8,AdaptiveTableBoost single_plain,named
+m-a5e9104171054e,switch axis,222
+m-a642c959c57e73,LadderForkBoost local,named
+m-a66c156f55e155,xgboost_global,246
+m-a709301e7d6ab7,row_local,264
+m-a77e0c84b6e257,FB,061
+m-a7873e0fdd4e7e,ForkTableBoost shared,named
+m-a7ac8bdbe0c6f4,corner,244
+m-a813e626bd683b,old_catboost,260
+m-a82a908841b852,order,232
+m-a8dcd857a687c9,dry,251
+m-a8e97624753566,shrink,010
+m-a8fd703ebc4279,tight,242
+m-a9019371b0307c,loom,257
+m-a9a7285d0bc818,prefix,217
+m-aa146752671f2e,GateFull,064
+m-aa365b7f56a4bc,gain,186
+m-aa735902545a77,PartitionTableBoost pooled,named
+m-aa8c41c43caea4,Trees,082
+m-ab29f2c1328066,SearchBoost A,named
+m-ac422cece2e1cf,tree,263
+m-ac4f323ebc2f07,flat_global,246
+m-ac9390b07b6261,flat,247
+m-ae59303d6f7175,tree,262
+m-ae9ce361288ae0,MixedSubtreeBoost half,named
+m-aebe79c586a6e0,CollisionPathBoost fold,named
+m-af4b6821bff521,CatWide,070
+m-af61b9d4f447b4,Gate,070
+m-affb43e53adb9b,Platt,014
+m-b031a4d526ce9b,local,214
+m-b06b95198e093a,RadiusPairBoost,named
+m-b06c3b50109bbe,zero,033
+m-b09ab5c9fd2c5b,history,015
+m-b1a9ced073eb5a,hinge_pair,242
+m-b1f89a3f738b90,shuffle,025
+m-b256e85dbc7ef4,dependent counterexample,091
+m-b2d8df94f624d0,jump,246
+m-b3a11bfdf930b9,Platt,012
+m-b3c4567ac83372,weights,212
+m-b3c81ada4c0250,plain_xgboost,263
+m-b4968583a38a27,StableDuoBoost projection,named
+m-b4b077b4e8d0ca,TransferSplitBoost,named
+m-b52aef7b9cd9d5,CompactBoost base,named
+m-b54bd81223a081,random,197
+m-b564ac1ecf96d5,PairedPredicateBoost greedy,named
+m-b5a0d3c2d96047,GeometryBoost terminal,named
+m-b5b7c2ae0b2025,distance,003
+m-b5e7a3b8ccdcb6,zero,042
+m-b624aed30129c4,standard,042
+m-b63b502a7e52c8,joint,249
+m-b6f66676109fa4,strand,261
+m-b73a7a36f9b19f,oracle inclusion,084
+m-b78b666fc6f3a6,common,250
+m-b7aa550438a8b4,reuse,188
+m-b80a7d2ea899f2,iforest,250
+m-b87a916227deaf,lightgbm-FE,254
+m-b909a07ceea68f,offset,043
+m-b96480c0601851,bag,004
+m-b9c2a51f2ce631,Trees,080
+m-b9d37bd2a756c0,drop,220
+m-b9e376da22d830,CatBoost auto,named
+m-ba3788ac65215e,weave,263
+m-bac7abe5d49efd,old_lightgbm,260
+m-baf49c6d973eb3,quadratic,056
+m-bb341b847510d2,uniform,191
+m-bb4466e44dd4fc,CatBoost native,named
+m-bb48b72a32a116,PulseBoost every,named
+m-bb6734831bbf98,uniform,242
+m-bc8a63b4aeba21,curvature,044
+m-bd2afbddc9ed84,shuffle,055
+m-bd7238cbd91f20,zero,031
+m-bdb67c25d1f82f,DuoTableBoost screened,named
+m-bdd42f997f3f06,hinge_uniform,242
+m-bdda5e1227bd6d,bag,001
+m-be010caadeb819,One,035
+m-be80c91944f734,shuffle,028
+m-bf1ced2d096d8d,fine,211
+m-bf76dcb544be90,base,261
+m-bfaf6fbf3d3235,no_refit,086
+m-c01bc035646138,weave,265
+m-c03b0fb909672e,Медиана 090,097
+m-c0c585c50ac98b,CompactBoostSix,named
+m-c12af7c33b9d0c,DirectionBoost,named
+m-c12b64e047a430,PulseBoost,named
+m-c1492ca43cbb6d,CompactBoost move_decay,named
+m-c21cf539b0dee7,Fresh,063
+m-c2445ecbb87947,axis,221
+m-c286ba6d2c099a,zero,053
+m-c2aff7212c2718,local,216
+m-c390e13c7b4c35,baseline regression,044
+m-c3b789e62ecdd1,Смесь 096,096
+m-c3f0ee179ee881,ordered,001
+m-c5e0ecfeffa31e,без роста,206
+m-c65194693a346b,PairedPredicateBoostSix greedy,named
+m-c6919bac8995a7,validation,044
+m-c85430564809b1,length,010
+m-c8737e7ec02a0c,random,190
+m-c8853ef2d3b9f3,plain_catboost,263
+m-c984746055907f,SearchBoost F,named
+m-c992c8256cd886,standard,013
+m-c9d9235721c998,nested,178
+m-ca159c20777411,LocalPrefixBoost,named
+m-ca2dc3d4403caf,Avg64,035
+m-ca9f33609f606c,mixed,190
+m-cada4b6788030f,zero,030
+m-cae238058c32a9,LocalPhaseBoost,named
+m-cb156bc2027b38,PairBoost,named
+m-cb1aa674a0bae5,axis,237
+m-cc4a0ea97ec04d,GeometryBoost wide,named
+m-cc4ec7707b1653,standard,029
+m-ccd2f809ad1be2,ResidualRouteBoost residual,named
+m-ccd3683332a349,AdaptiveSplitBoost,named
+m-cce273b909bbb8,old_sieve,260
+m-cda23df5d547e1,bare,265
+m-ce7529978fa68d,zero,055
+m-cfb08106377229,length,014
+m-cfd8d84dd7f633,canopy,245
+m-d0005f360cccb1,conservative,043
+m-d0026e92983cd9,CompetingRouteBoost all,named
+m-d02e9aba931a2a,loom,258
+m-d03735512c2479,template,250
+m-d0a4b745802c63,AdaptiveTableBoost ordinary,named
+m-d0bfe6aede2049,PairGate,063
+m-d10c12855ee517,standard,028
+m-d1d4aaaad00106,forced,254
+m-d21ee105141248,held,191
+m-d22117368c6ff3,AdaptiveTableBoost multinomial,named
+m-d23d59882b0675,local,215
+m-d2992a2f95d98a,PathContrastBoost,named
+m-d29ef20dba03a7,gaussian,032
+m-d2f88061dc3ab6,bare,262
+m-d439b7d09b1076,zero,047
+m-d441656be619e7,switch marginal,222
+m-d46268a03fa632,leaf_half,184
+m-d4d2556d773755,Fresh,066
+m-d4e701f894646e,free,244
+m-d4f8501380b800,PulseBoost box,named
+m-d50895f6d5b64d,Gate,064
+m-d64af070e55b64,selective,250
+m-d663eac39cc6cf,RatioBoost held,named
+m-d666252226c7a6,Покоординатный выбор,126
+m-d746e3ab863730,bare,256
+m-d78f71a65cafa5,scale,260
+m-d800929b007937,rank_lightgbm,258
+m-d85f215902f9c5,multi,237
+m-d86c6c136a79a4,LatticePathBoost joint,named
+m-d87bb8dc41d63d,flat,248
+m-d889ff7763c948,plain,183
+m-d8c43546c14fd7,separate,215
+m-d91810e9f54756,depth,027
+m-d961da0bd335cf,FeasiblePathBoost multi,named
+m-d99112c8338d20,open,245
+m-d9dca1336201b2,common,215
+m-da8d731aa8968c,row_lightgbm,264
+m-da9056094bcf97,plain_catboost,260
+m-db27804915722d,SignalPairBoost,named
+m-db45fde7b4006e,plain_lightgbm,263
+m-db4fe4e8f3f205,both,094
+m-db748bd3336600,xgboost,named
+m-db87aef2f5aa6a,ordered,045
+m-dd3caa12738228,prefix,214
+m-ddb1e892cfa3fe,leaf,027
+m-dded19bfda1615,CompiledAligned,204
+m-de516e068eff8d,zero,039
+m-de59ca6cad263f,scan_gaussian,191
+m-debd57234645e1,MainEffectBoost smooth,named
+m-dfa4c11db35da0,CatPath,064
+m-dfc572975ec1d5,SearchBoost C,named
+m-e006e67abfd645,Hoeffding,075
+m-e0e092c1ce1c05,CompactPath hybrid,111
+m-e15a3591f6042b,loom,259
+m-e1654169965c70,reuse,189
+m-e17b7b51ff2697,hinge,241
+m-e1d6101c6a37ce,MixedSubtreeBoost adaptive,named
+m-e1f32bba2d4260,parity,250
+m-e20879ade3804f,AdaptiveTableBoost axis,named
+m-e21f3dd8e77c8e,AdaptiveTableBoost single_paired,named
+m-e23889e84a62f8,half,180
+m-e24596b0ffadf7,logit,056
+m-e308fc578c8587,history,039
+m-e34071ba91d9f8,inject,234
+m-e3c79479ce993a,jump,247
+m-e3d6ea1d6e0a40,free,250
+m-e4d9eaf89e4f7e,half_both,179
+m-e4e25219a31e08,PulseBoost add,named
+m-e59a981800aedf,MixedSubtreeBoost uniform,named
+m-e654d7bccc3c2b,zero,041
+m-e65a5ea3ce49c8,energy,255
+m-e67d2910a1d116,switch,228
+m-e6cb83406add98,pair,227
+m-e6ed332165399c,AdaptiveTableBoost iid_half,named
+m-e77bc097ed0cc2,BranchTableBoost local,named
+m-e7c8849989b9b5,length,013
+m-e7f67015b660c9,expected,033
+m-e8140c8cff7b95,corners,250
+m-e815b59ff48389,control,211
+m-e81daf90fc5dd9,switch,221
+m-e82722597bcb6d,late,265
+m-e82f1ff685a932,linear shared,058
+m-e9ccb1a0843d57,One,040
+m-ea745284d6fff7,strand,262
+m-eb5687f6e36348,ContrastBoost split,named
+m-ec3a03a635579b,axis,252
+m-ec42f731459184,spline,056
+m-ec869eb6650f24,PartitionTableBoost single,named
+m-ecb4376ba40bf3,fresh,255
+m-eceb54024b0073,tree_control,086
+m-ed70244d8d475b,old_sieve,261
+m-ee1d4694d90e8a,One,034
+m-ee37c77e165eb8,permutation mean,021
+m-ee53a38072754d,full,254
+m-ef586240a8f827,permuted,001
+m-efb5a3ff6f0852,AdaptiveSplitBoost single,named
+m-efcfb73e9a3719,base,260
+m-efd22a81bc5d7c,oracle,254
+m-efe32f0eef440b,Fresh,067
+m-efe9ee337e94c1,strand,265
+m-f022f19c94c71c,solo,259
+m-f05bd87cc8c6f4,Сохранение исходного среднего,133
+m-f0e0da6a8dcd58,дерево переключения,225
+m-f114e9d26ed88d,PathContrastBoost soft,named
+m-f11ec1903ce00e,delayed,248
+m-f1744f25120b47,База 106,107
+m-f18d52fe69f171,free,041
+m-f1bc1474006117,AdaptiveTableBoost adaptive_paired,named
+m-f1c3f124e28ae7,ridge,038
+m-f1fb35f83a10dd,curvature,008
+m-f20084d1d574ef,Trees,087
+m-f20c4af5046167,PulseBoost no_product,named
+m-f26b452e5407ee,direction,010
+m-f2d27b27082407,PairedPredicateBoost,named
+m-f30e00921503a8,DuoTableBoost duo,named
+m-f313630080380a,ForkTableBoost grid,named
+m-f38116881a77af,fixed,013
+m-f3b5d33488bd5f,free,243
+m-f3fcd8457d2f84,AlignedRouteBoost,named
+m-f4017725f997f8,unordered,049
+m-f4809afc32d895,contrast,002
+m-f49708ea5fa77e,veto,252
+m-f4a0739600af70,half,186
+m-f4b1392a321dee,no_product,086
+m-f4c86753160c1a,lattice,240
+m-f51afa5099aaf6,leaves,001
+m-f52230a5ec7a8a,случайные × R,224
+m-f5799d8dce0125,fold,235
+m-f583e337a25eec,smooth,256
+m-f5895881e9b88d,Fresh,068
+m-f58ec1546c0da0,free_code,216
+m-f5da3bb82e6a9f,AlignedRouteBoost refine,named
+m-f6318079719804,ContextPathBoost joint,named
+m-f6348b43256451,adaptive_quadratic,057
+m-f66af355e32d22,local-2,254
+m-f6a73cdb3e80bb,unordered,047
+m-f763ceb67b2998,GateFull,066
+m-f76dd8d7ccdc26,jump_global,246
+m-f7ac88debec45f,Off,069
+m-f8b40454164d92,MixedSubtreeBoost,named
+m-f8b8027fbcde84,PartitionTableBoost mixed,named
+m-f8f2d994ecace0,Смесь 096,097
+m-fa00d1ab10354c,L2=30,052
+m-fa44a5eabddb06,shuffle,054
+m-faffc93dbc3e38,free_prototype,216
+m-fb4c48119ef779,PairedPredicateBoost contrast,named
+m-fbe768fd953247,standard,011
+m-fc45b056115436,GeometryBoostSix axis,named
+m-fc9fc4618788ab,tree,261
+m-fcf726a937b153,StableDuoBoost,named
+m-fd0f6b81955d14,adaptive_independent,057
+m-fd39d69f3a98c6,two passes,091
+m-fdaa948b92047e,dense,255
+m-fe035d73dc3022,DART,010
+m-fe1c8e272ee44c,independent,211
+m-fe8ee4cb79c05a,CatPath,065
+m-ff3c7e9cd253c9,pair,242
+m-ff62673683d54c,ProjectedRouteBoost double,named
+m-ff82c04411e2a7,crest,260
+m-ffe60db46a4bb8,fixed_mid,057

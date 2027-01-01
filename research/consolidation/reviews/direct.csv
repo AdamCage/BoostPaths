@@ -1,0 +1,22 @@
+method,estimator,profile,rows,prefix,input,classes,raw_max,calibrated_max,probability_max
+symmetric060,SymmetricBoost,"[512, 50, 0]",312,"[512, 512, 512]",exact,exact,0.0,0.0,0.0
+maxbias061,MaxBiasBoost,"[256, 50, 0]",312,"[256, 256, 256]",exact,exact,0.0,0.0,0.0
+compact090,CompactBoostSix,"[192, 50, 0]",312,"[22, 9, 34, 6, 26, 15]",exact,exact,0.0,0.0,0.0
+adaptive131,AdaptiveTableBoost,"[192, 50, 0]",312,"[24, 9, 10, 7, 20, 19]",exact,exact,0.0,0.0,0.0
+axis131,AdaptiveTableBoost,"[192, 50, 0]",312,"[24, 9, 10, 7, 20, 19]",exact,exact,0.0,0.0,0.0
+aligned198,AlignedRouteBoost,"[192, 50, 0]",312,"[14, 9, 25, 17, 21, 13]",exact,exact,0.0,0.0,0.0
+off198,AlignedRouteBoost,"[192, 50, 0]",312,"[14, 9, 25, 17, 21, 13]",exact,exact,0.0,0.0,0.0
+pure231,LatticePathBoost,"[192, 50, 0]",312,"[14, 9, 25, 14, 20, 14]",exact,exact,0.0,0.0,0.0
+axis237,RefitPathBoost,"[192, 50, 0]",312,"[11, 9, 25, 14, 20, 14]",exact,exact,0.0,0.0,0.0
+refit238,RefitPathBoost,"[192, 50, 0]",312,"[11, 6, 25, 8, 20, 14]",exact,exact,0.0,0.0,0.0
+flat245,AnglePath,"[512, 50, 0]",312,[12],exact,exact,0.0,0.0,0.0
+shared249,SharedBoost,"[512, 50, 0]",312,[28],exact,exact,0.0,0.0,0.0
+axis252,CycleBoost,"[512, 50, 0]",312,[28],exact,exact,0.0,0.0,0.0
+common252,CycleBoost,"[512, 50, 0]",312,[28],exact,exact,0.0,0.0,0.0
+cycle252,CycleBoost,"[512, 50, 0]",312,[28],exact,exact,0.0,0.0,0.0
+clip252,CycleBoost,"[512, 50, 0]",312,[28],exact,exact,0.0,0.0,0.0
+local-4,ExpressionBoost,"[96, 24, 0]",312,[6],exact,exact,0.0,0.0,0.0
+strand261,StrandBoost,"[256, 50, 0]",312,"[[35, 17, 14, 39, 25, 18], [14, 4, 4, 22, 7, 10]]",exact,exact,0.0,0.0,0.0
+tree261,StrandBoost,"[256, 50, 0]",312,"[[35, 17, 14, 39, 25, 18], [14, 4, 4, 22, 7, 10]]",exact,exact,0.0,0.0,0.0
+weave262,WeaveBoost,"[256, 50, 0]",312,"[[41, 18, 19, 36, 18, 20], [28, 7, 5, 26, 10, 8]]",exact,exact,0.0,0.0,0.0
+bare262,WeaveBoost,"[256, 50, 0]",312,"[[41, 18, 19, 36, 18, 20], [28, 7, 5, 26, 10, 8]]",exact,exact,0.0,0.0,0.0

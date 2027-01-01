@@ -1,0 +1,265 @@
+study,line,object,kind,editorial,evidence,basis
+001,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e001,research/protocols/001.md:1
+002,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e002,research/protocols/002.md:1
+003,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e003,research/protocols/003.md:1
+004,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e004,research/protocols/004.md:1
+005,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e005,research/protocols/005.md:1
+006,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Путь,e006,research/protocols/006.md:1
+007,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e007,research/protocols/007.md:1
+008,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e008,research/protocols/008.md:1
+009,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e009,research/protocols/009.md:1
+010,path,Штраф траектории и начальный логит,estimator,Штраф пути,e010,research/protocols/010.md:1
+011,path,Штраф траектории и начальный логит,estimator,Штраф пути,e011,research/protocols/011.md:1
+012,path,Штраф траектории и начальный логит,estimator,Штраф пути,e012,research/protocols/012.md:1
+013,path,Штраф траектории и начальный логит,estimator,Штраф пути,e013,research/protocols/013.md:1
+014,path,Штраф траектории и начальный логит,estimator,Штраф пути,e014,research/protocols/014.md:1
+015,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e015,research/protocols/015.md:1
+016,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e016,research/protocols/016.md:1
+017,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e017,research/protocols/017.md:1
+018,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e018,research/protocols/018.md:1
+019,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e019,research/protocols/019.md:1
+020,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Контекст,e020,research/protocols/020.md:1
+021,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e021,research/protocols/021.md:1
+022,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e022,research/protocols/022.md:1
+023,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Сложность,e023,research/protocols/023.md:1
+024,path,Штраф траектории и начальный логит,estimator,Штраф пути,e024,research/protocols/024.md:1
+025,path,Штраф траектории и начальный логит,estimator,Штраф пути,e025,research/protocols/025.md:1
+026,split,Приоритет и порядок разрезов,estimator,Приоритет,e026,research/protocols/026.md:1
+027,split,Приоритет и порядок разрезов,estimator,Приоритет,e027,research/protocols/027.md:1
+028,split,Приоритет и порядок разрезов,estimator,Приоритет,e028,research/protocols/028.md:1
+029,split,Приоритет и порядок разрезов,estimator,Приоритет,e029,research/protocols/029.md:1
+030,split,Приоритет и порядок разрезов,estimator,Приоритет,e030,research/protocols/030.md:1
+031,split,Приоритет и порядок разрезов,estimator,Приоритет,e031,research/protocols/031.md:1
+032,split,Приоритет и порядок разрезов,estimator,Приоритет,e032,research/protocols/032.md:1
+033,split,Приоритет и порядок разрезов,estimator,Приоритет,e033,research/protocols/033.md:1
+034,split,Приоритет и порядок разрезов,estimator,Приоритет,e034,research/protocols/034.md:1
+035,split,Приоритет и порядок разрезов,estimator,Приоритет,e035,research/protocols/035.md:1
+036,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e036,research/protocols/036.md:1
+037,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e037,research/protocols/037.md:1
+038,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e038,research/protocols/038.md:1
+039,path,Штраф траектории и начальный логит,estimator,Штраф пути,e039,research/protocols/039.md:1
+040,split,Приоритет и порядок разрезов,estimator,Приоритет,e040,research/protocols/040.md:1
+041,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e041,research/protocols/041.md:1
+042,path,Штраф траектории и начальный логит,estimator,Инициализация,e042,research/protocols/042.md:1
+043,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e043,research/protocols/043.md:1
+044,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e044,research/protocols/044.md:1
+045,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e045,research/protocols/045.md:1
+046,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e046,research/protocols/046.md:1
+047,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e047,research/protocols/047.md:1
+048,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e048,research/protocols/048.md:1
+049,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e049,research/protocols/049.md:1
+050,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Дрейф,e050,research/protocols/050.md:1
+051,split,Приоритет и порядок разрезов,estimator,Приоритет,e051,research/protocols/051.md:1
+052,split,Приоритет и порядок разрезов,estimator,Приоритет,e052,research/protocols/052.md:1
+053,split,Приоритет и порядок разрезов,estimator,Приоритет,e053,research/protocols/053.md:1
+054,split,Приоритет и порядок разрезов,estimator,Приоритет,e054,research/protocols/054.md:1
+055,split,Приоритет и порядок разрезов,estimator,Приоритет,e055,research/protocols/055.md:1
+056,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Шум,e056,research/protocols/056.md:1
+057,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Шум,e057,research/protocols/057.md:1
+058,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Шум,e058,research/protocols/058.md:1
+059,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Фазы,e059,research/protocols/059.md:1
+060,symmetric,Симметричный поиск и коррекция максимума,estimator,Поиск,e060,research/protocols/060.md:1
+061,symmetric,Симметричный поиск и коррекция максимума,estimator,Поиск,e061,research/protocols/061.md:1
+062,symmetric,Симметричный поиск и коррекция максимума,estimator,Поиск,e062,research/protocols/062.md:1
+063,pairs,Повторный поиск пар,estimator,Парный поиск,e063,research/protocols/063.md:1
+064,pairs,Повторный поиск пар,estimator,Парный поиск,e064,research/protocols/064.md:1
+065,pairs,Повторный поиск пар,estimator,Парный поиск,e065,research/protocols/065.md:1
+066,pairs,Повторный поиск пар,estimator,Парный поиск,e066,research/protocols/066.md:1
+067,pairs,Повторный поиск пар,estimator,Парный поиск,e067,research/protocols/067.md:1
+068,pairs,Повторный поиск пар,estimator,Парный поиск,e068,research/protocols/068.md:1
+069,pairs,Повторный поиск пар,estimator,Парный поиск,e069,research/protocols/069.md:1
+070,pairs,Повторный поиск пар,estimator,Парный поиск,e070,research/protocols/070.md:1
+071,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e071,research/071.md:1
+072,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e072,research/072.md:1
+073,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e073,research/073.md:1
+074,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e074,research/074.md:1
+075,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e075,research/075.md:1
+076,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e076,research/076.md:1
+077,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e077,research/077.md:1
+078,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e078,research/078.md:1
+079,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Вклады,e079,research/079.md:1
+080,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e080,research/080.md:1
+081,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Вклады,e081,research/081.md:1
+082,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e082,research/082.md:1
+083,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e083,research/083.md:1
+084,mixture,"Гибриды, веса путей и остановка",estimator,Гибрид,e084,research/084.md:1
+085,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e085,research/085.md:1
+086,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e086,research/086.md:1
+087,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Вклады,e087,research/087.md:1
+088,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e088,research/088.md:1
+089,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e089,research/089.md:1
+090,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e090,research/090.md:1
+091,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e091,research/091.md:1
+092,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e092,research/092.md:1
+093,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Вклады,e093,research/093.md:1
+094,mixture,"Гибриды, веса путей и остановка",estimator,Компактный гибрид,e094,research/094.md:1
+095,diagnosis,Наблюдения за путём и сдвигом,diagnostic,Вклады,e095,research/095.md:1
+096,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e096,research/096.md:5
+097,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e097,research/097.md:5
+098,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e098,research/098.md:3
+099,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e099,research/099.md:5
+100,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e100,research/100.md:5
+101,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e101,research/101.md:5
+102,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e102,research/102.md:5
+103,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e103,research/103.md:5
+104,mixture,"Гибриды, веса путей и остановка",estimator,TailBoost,e104,research/104.md:5
+105,mixture,"Гибриды, веса путей и остановка",estimator,CompactBoostSix,e105,research/105.md:5
+106,local,Локальная коррекция по сходству строк,estimator,LocalPairBoost,e106,research/106.md:5
+107,local,Локальная коррекция по сходству строк,estimator,LocalPairBoost,e107,research/107.md:5
+108,local,Локальная коррекция по сходству строк,estimator,LocalPairBoost,e108,research/108.md:5
+109,local,Локальная коррекция по сходству строк,estimator,LocalPairBoost,e109,research/109.md:5
+110,geometry,Геометрия непрямоугольных границ,estimator,GeometryBoost,e110,research/110.md:5
+111,geometry,Геометрия непрямоугольных границ,estimator,GeometryBoost,e111,research/111.md:5
+112,geometry,Геометрия непрямоугольных границ,estimator,GeometryBoost,e112,research/112.md:5
+113,geometry,Геометрия непрямоугольных границ,estimator,GeometryBoost,e113,research/113.md:5
+114,geometry,Геометрия непрямоугольных границ,estimator,GeometryBoost,e114,research/114.md:5
+115,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e115,research/115.md:5
+116,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e116,research/116.md:5
+117,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e117,research/117.md:5
+118,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e118,research/118.md:5
+119,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e119,research/119.md:5
+120,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e120,research/120.md:5
+121,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e121,research/121.md:5
+122,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e122,research/122.md:5
+123,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e123,research/123.md:5
+124,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e124,research/124.md:5
+125,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e125,research/125.md:5
+126,table,Таблицы условий и совместная поправка,estimator,PairedTableBoost,e126,research/126.md:5
+127,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e127,research/127.md:5
+128,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e128,research/128.md:5
+129,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e129,research/129.md:5
+130,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e130,research/130.md:5
+131,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e131,research/131.md:5
+132,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e132,research/132.md:5
+133,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e133,research/133.md:3
+134,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e134,research/134.md:5
+135,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e135,research/135.md:5
+136,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e136,research/136.md:5
+137,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e137,research/137.md:5
+138,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e138,research/138.md:5
+139,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e139,research/139.md:5
+140,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e140,research/140.md:5
+141,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e141,research/141.md:5
+142,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e142,research/142.md:5
+143,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e143,research/143.md:5
+144,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e144,research/144.md:5
+145,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e145,research/145.md:5
+146,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e146,research/146.md:5
+147,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e147,research/147.md:5
+148,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e148,research/148.md:5
+149,table,Таблицы условий и совместная поправка,estimator,TableSnapshot,e149,research/149.md:5
+150,table,Таблицы условий и совместная поправка,estimator,TableSnapshot,e150,research/150.md:3
+151,table,Таблицы условий и совместная поправка,estimator,AdaptiveTableBoost,e151,research/151.md:5
+152,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e152,research/152.md:5
+153,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e153,research/153.md:3
+154,table,Таблицы условий и совместная поправка,estimator,ConcentratedTableBoost,e154,research/154.md:5
+155,table,Таблицы условий и совместная поправка,estimator,PartitionTableBoost,e155,research/155.md:5
+156,table,Таблицы условий и совместная поправка,estimator,BranchTableBoost,e156,research/156.md:5
+157,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e157,research/157.md:7
+158,table,Таблицы условий и совместная поправка,estimator,BranchTableBoost,e158,research/158.md:5
+159,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e159,research/159.md:5
+160,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e160,research/160.md:5
+161,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e161,research/161.md:5
+162,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e162,research/162.md:5
+163,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e163,research/163.md:5
+164,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e164,research/164.md:5
+165,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e165,research/165.md:5
+166,table,Таблицы условий и совместная поправка,estimator,DuoTableBoost,e166,research/166.md:5
+167,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e167,research/167.md:5
+168,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e168,research/168.md:5
+169,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e169,research/169.md:5
+170,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e170,research/170.md:5
+171,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e171,research/171.md:5
+172,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e172,research/172.md:5
+173,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e173,research/173.md:5
+174,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e174,research/174.md:3
+175,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e175,research/175.md:5
+176,subtree,Ветвление и поддеревья,estimator,ForkTableBoost,e176,research/176.md:5
+177,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e177,research/177.md:5
+178,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e178,research/178.md:5
+179,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e179,research/179.md:5
+180,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e180,research/180.md:5
+181,subtree,Ветвление и поддеревья,estimator,MixedSubtreeBoost,e181,research/181.md:5
+182,subtree,Ветвление и поддеревья,estimator,MixedSubtreeBoost,e182,research/182.md:5
+183,subtree,Ветвление и поддеревья,estimator,MixedSubtreeBoost,e183,research/183.md:5
+184,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e184,research/184.md:5
+185,subtree,Ветвление и поддеревья,estimator,MixedSubtreeBoost,e185,research/185.md:5
+186,subtree,Ветвление и поддеревья,estimator,SubtreeBoost,e186,research/186.md:5
+187,subtree,Ветвление и поддеревья,estimator,MixedSubtreeBoost,e187,research/187.md:5
+188,route,Проверка и согласование маршрутов,estimator,RatioBoost,e188,research/188.md:5
+189,route,Проверка и согласование маршрутов,estimator,RatioBoost,e189,research/189.md:5
+190,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e190,research/190.md:5
+191,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e191,research/191.md:5
+192,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e192,research/192.md:5
+193,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e193,research/193.md:5
+194,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e194,research/194.md:5
+195,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e195,research/195.md:5
+196,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e196,research/196.md:5
+197,route,Проверка и согласование маршрутов,estimator,RouteEvidenceBoost,e197,research/197.md:5
+198,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e198,research/198.md:5
+199,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e199,research/199.md:5
+200,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e200,research/200.md:5
+201,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e201,research/201.md:5
+202,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e202,research/202.md:5
+203,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e203,research/203.md:5
+204,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e204,research/204.md:5
+205,route,Проверка и согласование маршрутов,estimator,FieldRouteBoost,e205,research/205.md:5
+206,route,Проверка и согласование маршрутов,estimator,GrowingRouteBoost,e206,research/206.md:7
+207,route,Проверка и согласование маршрутов,estimator,GrowingRouteBoost,e207,research/207.md:7
+208,route,Проверка и согласование маршрутов,estimator,GrowingRouteBoost,e208,research/208.md:5
+209,route,Проверка и согласование маршрутов,estimator,GrowingRouteBoost,e209,research/209.md:5
+210,route,Проверка и согласование маршрутов,estimator,AlignedRouteBoost,e210,research/210.md:5
+211,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e211,research/211.md:5
+212,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e212,research/212.md:7
+213,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e213,research/213.md:5
+214,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e214,research/214.md:5
+215,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e215,research/215.md:5
+216,route,Проверка и согласование маршрутов,estimator,ProjectedRouteBoost,e216,research/216.md:5
+217,route,Проверка и согласование маршрутов,estimator,ProjectedRouteBoost,e217,research/217.md:5
+218,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e218,research/218.md:5
+219,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e219,research/219.md:5
+220,scale,Масштаб пути и главные эффекты,estimator,ScalePathBoost,e220,research/220.md:3
+221,route,Проверка и согласование маршрутов,estimator,SwitchRouteBoost,e221,research/221.md:5
+222,route,Проверка и согласование маршрутов,estimator,SwitchRouteBoost,e222,research/222.md:5
+223,route,Проверка и согласование маршрутов,estimator,SwitchRouteBoost,e223,research/223.md:5
+224,route,Проверка и согласование маршрутов,estimator,SwitchRouteBoost,e224,research/224.md:5
+225,route,Проверка и согласование маршрутов,estimator,SwitchRouteBoost,e225,research/225.md:3
+226,route,Проверка и согласование маршрутов,estimator,CompetingRouteBoost,e226,research/226.md:3
+227,route,Проверка и согласование маршрутов,estimator,CompetingRouteBoost,e227,research/227.md:5
+228,route,Проверка и согласование маршрутов,estimator,CompetingRouteBoost,e228,research/228.md:5
+229,route,Проверка и согласование маршрутов,estimator,ResidualRouteBoost,e229,research/229.md:5
+230,scale,Масштаб пути и главные эффекты,estimator,MainEffectBoost,e230,research/230.md:5
+231,condition,Словари взаимодействий,estimator,LatticePathBoost,e231,research/231.md:5
+232,condition,Словари взаимодействий,estimator,LatticePathBoost,e232,research/232.md:5
+233,condition,Словари взаимодействий,estimator,LatticePathBoost,e233,research/233.md:5
+234,condition,Словари взаимодействий,estimator,CollisionPathBoost,e234,research/234.md:5
+235,condition,Словари взаимодействий,estimator,ConditionalPathBoost,e235,research/235.md:5
+236,condition,Словари взаимодействий,estimator,FeasiblePathBoost,e236,research/236.md:5
+237,condition,Словари взаимодействий,estimator,ContextPathBoost,e237,research/237.md:5
+238,refit,Переоценка листьев,estimator,RefitPathBoost,e238,research/238.md:5
+239,refit,Переоценка листьев,estimator,RefitPathBoost,e239,research/239.md:5
+240,refit,Переоценка листьев,estimator,RefitPathBoost,e240,research/240.md:5
+241,refit,Переоценка листьев,estimator,RefitPathBoost,e241,research/241.md:5
+242,refit,Переоценка листьев,estimator,RefitPathBoost,e242,research/242.md:5
+243,jump,Скачки на локально выбранных разбиениях,estimator,Canopy,e243,research/243.md:5
+244,jump,Скачки на локально выбранных разбиениях,estimator,Canopy,e244,research/244.md:5
+245,jump,Скачки на локально выбранных разбиениях,estimator,Центрированные скачки,e245,research/245.md:5
+246,jump,Скачки на локально выбранных разбиениях,estimator,Центрированные скачки,e246,research/246.md:5
+247,jump,Скачки на локально выбранных разбиениях,estimator,Центрированные скачки,e247,research/247.md:5
+248,shared,Общий порог и локальное продолжение,estimator,Общий порог,e248,research/248.md:5
+249,shared,Общий порог и локальное продолжение,estimator,Общий порог,e249,research/249.md:7
+250,shared,Общий порог и локальное продолжение,estimator,Общий порог,e250,research/250.md:5
+251,shared,Общий порог и локальное продолжение,estimator,Общий порог,e251,research/251.md:7
+252,shared,Общий порог и локальное продолжение,estimator,Общий порог,e252,research/252.md:7
+254,formula,Локальные формулы,estimator,Формулы,e254,research/254.md:5
+255,shared,Общий порог и локальное продолжение,estimator,Общий порог,e255,research/255.md:7
+256,shared,Общий порог и локальное продолжение,estimator,Общий порог,e256,research/256.md:7
+257,shared,Общий порог и локальное продолжение,estimator,Общий порог,e257,research/257.md:7
+258,shared,Общий порог и локальное продолжение,estimator,Общий порог,e258,research/258.md:5
+259,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e259,research/259.md:5
+260,matches,Таблицы совпадений и калибровка,estimator,Калибровка,e260,research/260.md:5
+261,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e261,research/261.md:5
+262,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e262,research/262.md:5
+263,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e263,research/263.md:5
+264,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e264,research/264.md:5
+265,matches,Таблицы совпадений и калибровка,estimator,Таблицы совпадений,e265,research/265.md:5

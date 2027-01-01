@@ -1,0 +1,17 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,trajectory,prior_raw,31,0,31,11,11,0.337344252751082
+D,trajectory,standard_raw,31,0,31,11,11,0.340176620695732
+D,trajectory,length_raw,31,0,31,11,11,0.341546319879728
+D,trajectory,shrink_raw,31,0,31,11,11,0.349427356886899
+D,trajectory,adaptive_raw,31,0,31,11,11,0.349902418360629
+D,trajectory,curvature_raw,31,0,31,11,11,0.361729542851899
+D,trajectory,prior_cal,31,0,31,11,11,0.362317658051895
+D,trajectory,standard_cal,31,0,31,11,11,0.362638277219522
+D,trajectory,length_cal,31,0,31,11,11,0.365559370397755
+D,trajectory,adaptive_cal,31,0,31,11,11,0.365975461712312
+D,trajectory,curvature_cal,31,0,31,11,11,0.371822758459779
+D,trajectory,shrink_cal,31,0,31,11,11,0.372280654592582
+D,trajectory,noisy_length_cal,31,0,31,11,11,0.398991522541946
+D,trajectory,noisy_standard_cal,31,0,31,11,11,0.399319786528485
+D,trajectory,noisy_length_raw,31,0,31,11,11,0.444009798626589
+D,trajectory,noisy_standard_raw,31,0,31,11,11,0.446253199473976

@@ -1,0 +1,15 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,interactions,local-4,31,0,31,11,11,0.326152520358295
+D,interactions,local-2,31,0,31,11,11,0.32890256237327
+D,interactions,shared-pool,31,0,31,11,11,0.334767385821015
+D,interactions,global-FE,31,0,31,11,11,0.350323947499668
+D,interactions,axis-local,31,0,31,11,11,0.351348577045146
+D,interactions,cycle252,31,0,31,11,11,0.353771915961799
+D,interactions,common252,31,0,31,11,11,0.353862309299291
+D,interactions,axis252,31,0,31,11,11,0.355932346687756
+D,interactions,catboost-FE,31,0,31,11,11,0.356070823237296
+D,interactions,catboost,31,0,31,11,11,0.356216278344695
+D,interactions,xgboost,31,0,31,11,11,0.362535989573742
+D,interactions,xgboost-FE,31,0,31,11,11,0.366149017703288
+D,interactions,lightgbm,31,0,31,11,11,0.366902021902818
+D,interactions,lightgbm-FE,31,0,31,11,11,0.382261290684137

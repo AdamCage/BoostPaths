@@ -1,0 +1,17 @@
+task,fold,matrix,labels,masks,temporal,train_groups,train_connected,train_same,validation_groups,validation_connected,validation_same,adapter_cal_mass,deployed_cal_mass
+vanpave,0,True,True,True,False,418,418,True,98,98,True,,
+vanpave,1,True,True,True,False,359,359,True,89,89,True,,
+vanpave,2,True,True,True,False,421,421,True,95,95,True,,
+frdnb,0,True,True,True,False,57,57,True,13,13,True,,
+frdnb,1,True,True,True,False,55,55,True,13,13,True,,
+frdnb,2,True,True,True,False,52,52,True,14,14,True,,
+bselpower,0,True,True,True,True,3027,3027,True,1004,1004,True,502.0,502.0
+melbtree,0,True,True,True,False,90,90,True,16,16,True,,
+melbtree,1,True,True,True,False,82,82,True,21,21,True,,
+melbtree,2,True,True,True,False,82,82,True,17,17,True,,
+capital275,0,True,True,True,True,435,431,False,138,136,False,69.0,67.05633802816901
+ise247,0,True,True,True,True,318,318,True,102,102,True,51.0,51.0
+plnwater,0,True,True,True,True,358,351,False,114,109,False,56.98458574181117,56.98458574181117
+brurack,0,True,True,True,False,80,80,True,23,23,True,,
+brurack,1,True,True,True,False,68,68,True,16,16,True,,
+brurack,2,True,True,True,False,76,76,True,19,19,True,,

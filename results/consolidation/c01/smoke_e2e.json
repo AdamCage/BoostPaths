@@ -1,0 +1,1 @@
+{"after":6,"api":{"exact_reload":true,"legacy_cli":true,"legacy_imports":true,"max_explanation_error":5.551115123125783e-17,"max_shapley_error":9.992007221626409e-16,"models":6,"package":"0.2.0","profiles":2,"rows":12,"selected":0,"size_bytes":211548,"stages":169},"before":2,"replay":true,"unchanged":true,"verified":true}

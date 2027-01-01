@@ -1,0 +1,376 @@
+{
+  "base": "1288387b3f912e870755031c99523b1267759f14",
+  "initial_head": "1288387b3f912e870755031c99523b1267759f14",
+  "initial_branch": "main",
+  "initial_tag": "v0.95.0",
+  "excluded_changes": [
+    ".gitattributes",
+    "research/branch253",
+    "results/253",
+    "src/boostpaths/branch_paths",
+    "tests/test_branch*253.py",
+    "tmp/"
+  ],
+  "run": "c01",
+  "experiment": 266,
+  "publication": "check_remote",
+  "history": [
+    [
+      "2027-01-01T19:34:24+00:00",
+      "Срез совпал с origin/main. Поиск по 6720 путям, 141 коммиту и 95 опубликованным релизам. У 253 только упоминания, отдельно найдены локальные материалы. Три независимых разбора 001–239 и проверка противоречий запущены. Рабочий номер 266 подлежит повторной проверке перед публикацией."
+    ],
+    [
+      "2027-01-01T19:36:10+00:00",
+      "Сохранён разбор 240–253. У 243 и 244 вывод о лидерстве менялся при увеличении длины. Для 252 нужно сохранить контроли axis, common и clip."
+    ],
+    [
+      "2027-01-01T19:41:25+00:00",
+      "D предварительная сборка 23c66076420263e3311179e633c9b8d668c06d789fa891692bdc96e70d90cfcb. До измерений выявлена потеря 15214 обучающих строк Amazon из-за пересечения сокращённых профилей с тестом. Сохранена прежняя сборка локально. Объединяем профили и переразбиваем все задачи с удалением полей. S выделена отдельно из 250."
+    ],
+    [
+      "2027-01-01T19:46:13+00:00",
+      "D 35 задач, 99 фолдов и 34 семейства, SHA-256 62f1cd0b26b502e48130d55a0dd007f74f42b0b3f486265fe8c8541ccb2f74cd. Участники пилота 36. XGBoost исправлен резервированием нуля, у двух вариантов 070 нет честной хронологической калибровки, 178/180 техпроверок успешны. Нет внешних оценок."
+    ],
+    [
+      "2027-01-01T19:51:29+00:00",
+      "Готовы 264 содержательные карточки + резерв 253. Зарегистрирован протокол и 21 допустимая внутренняя процедура. Smoke остановлен после 2 из 6 заданий и корректно продолжен до 6. D запущена на 12 процессах. Сначала проверить PID, журналы D_full и engine D status. Проверка ответов только после close."
+    ],
+    [
+      "2027-01-01T19:57:25+00:00",
+      "Полный расчёт D, PID 27336. Факторный опыт запущен отдельно на 4 процессах. Для 010–014 сохранены и воспроизведены 496 прогнозов. Оценивать только по закрытому манифесту. Команды для продолжения и хеши в state.json."
+    ],
+    [
+      "2027-01-01T20:10:57+00:00",
+      "S подготовлена через selection_data, 10 фолдов 7 семейств, не оценивалась. Пересчитан только smoke после добавления unit_loss для диагностики 264, исходный идентификатор pilot_scoring.json сохранён, выходы равны. Два дополнительных контроля истории и групп согласованы."
+    ],
+    [
+      "2027-01-01T20:21:32+00:00",
+      "S/H манифест источников 8fd624a7, H не загружена. Перенос зарегистрирован 2790a7ca. Исторический pytest 6437 passed, 198 skipped. В 070 высокая память двух процессов на zomato (по 17 ГиБ), временно не наращивать параллелизм. Макс. поправка 061 и доп. проверки готовы. Скрытые риски CTR CatBoost будут проверены отдельно."
+    ],
+    [
+      "2027-01-01T20:27:30+00:00",
+      "После удаления дубля 144 осталось 3020 прямых указателей. Сверка матриц io_parity точна на 99 D и 10 S без тестовых ответов. Из 198 пропусков 46 прошли при подключении проверенных окружений и флагов, остальные 152 audit продолжаются. Два чистых venv подготовлены вне репозитория, версии lock 0.2.0. Заморозка H после выбора и проверки wheel."
+    ],
+    [
+      "2027-01-01T20:32:20+00:00",
+      "Исторический набор закрыт 6635/6635 с повтором всех 198 пропусков. Подтверждения и имена тестов в historic_tests.csv и .log. 1188 прогнозов факторного опыта прошли проверку. 17 укрупнённых семейств методов плюс диагностика в LOST.md, детали в 51 рубрике."
+    ],
+    [
+      "2027-01-01T20:42:58+00:00",
+      "После 3153 заданий D все основные диагностики кроме привязки catboost_guard к последним исходным прогнозам закрыты. Автономный verify registry подтвердил 265 карточек, 528 рёбер, 3020 указателей. replay smoke по одним публичным решениям дал шесть точных совпадений. До передачи управления см. outputs/consolidation/c01/NEXT.md."
+    ],
+    [
+      "2027-01-01T20:49:18+00:00",
+      "Контроли 264 закрыты 132/132 с повторами и проверены тождества. Нормализованы окончания строк метаданных releases.tsv для Git. Все десять связей с разными именами задач привязаны к источникам в source_reuse.csv. Уточнена типизация категорий и общий масштаб частотных весов, новые проверки 16/16."
+    ],
+    [
+      "2027-01-01T20:56:51+00:00",
+      "Закрыты 3756 из 3756, 9597 попыток. Оценки D и verify_stats D завершены. C weave262 на B, fixed и 4B, axis252 на 0,25B. CatBoost вышел за B дважды. Диагностики оцениваются отдельно. Далее порт, 99 повторов профиля и перенос по правилу."
+    ],
+    [
+      "2027-01-01T21:00:16+00:00",
+      "Паритет 99 фолдов и verify transfer пройдены. U=C. 134 теста консолидации пройдены. Провести S на 10 разбиениях, сверить перед выбором. Журнал S_exec."
+    ],
+    [
+      "2027-01-01T21:01:08+00:00",
+      "Этап S завершён, 60 прогнозов. Результат принят по правилу совпадения. Далее сборка wheel и два окружения."
+    ],
+    [
+      "2027-01-01T21:01:54+00:00",
+      "Поставка 0.2.0 проверена в чистом окружении. Для H зарегистрирован SHA-256 64bcb46c, нужно ориентировочно 23757 семей при эффекте 0,001. Все результаты H только описательные. Первая материализация в H_exec."
+    ],
+    [
+      "2027-01-01T21:06:33+00:00",
+      "До расчёта H на 16 фолдах io_parity H остановлен сравнением исходных групп. group_audit подтвердил совпадение матриц и границ. На capital275 и plnwater пользовательский API соединяет дни внутри ролей по одинаковым признакам. Только на capital275 меняется эффективная масса калибровки 69 → 67,056. Оценивать неизменённый wheel. frdg исключён из-за менее двух групп валидации, brurack по плану. Возобновление с population H, журнал H_full."
+    ],
+    [
+      "2027-01-01T21:06:36+00:00",
+      "Состав H зафиксирован после проверки источников. Прогнозы поставляемого wheel. После расчёта сохранить общий манифест и провести отдельное оценивание."
+    ],
+    [
+      "2027-01-01T21:09:28+00:00",
+      "H закрыта и проверена по исходному правилу. Менять кандидата и состав запрещено. Завершить отчёт и тесты, проверить манифест, опубликовать эксперимент 266."
+    ],
+    [
+      "2027-01-01T21:13:29+00:00",
+      "H 16/16 фиксированных решений 262 повторены из wheel с точным совпадением SHA. Verify_stats проверил 12 наборов. Git подтвердил 3 020 указателей. Сводки S и H дополнительно проверены независимо. Прошли 6 635 прежних и 139 новых тестов. Отчёт проверен на 86 сочетаниях. Перед публикацией осталось проверить хеши архива вне рабочего каталога. Статус удалённого выпуска запрашивается следующей командой, итоговая квитанция сохраняется локально вне архива."
+    ]
+  ],
+  "locked": {
+    "research/consolidation/decision_rule.yaml": "df4a73a0b9eba415bcc434448b4bc90bcbf65fc4c5105e36eab1796bde20bba7",
+    "research/consolidation/candidates.json": "24abc7f2df81bb45d70cc7ef69b2f01005311be9b4ef3e5a6caff9491cfce29f",
+    "research/consolidation/PROTOCOL.md": "5aa303978fd934e8ff0f9ba8dfc9a0575971e6701d0db2dbd9221d0f94d2d0a7",
+    "research/consolidation/panels.json": "7685ba446006b7693198e7dbfd33c2c6bc78318654d501509c79144ef1eb2b1d",
+    "results/consolidation/c01/D.freeze.json": "6308b687681d6dfc3c96a14822c0765458facef5156096434b60bb6526180aff",
+    "results/consolidation/c01/D.json": "62f1cd0b26b502e48130d55a0dd007f74f42b0b3f486265fe8c8541ccb2f74cd",
+    "results/consolidation/c01/factorial_plan.json": "e5c229590e9432f176db200fa2dcdb4d321b13ed7fa1d91f346ee71780179629",
+    "results/consolidation/c01/trajectory_plan.json": "9b661a2466c72dc6e432a34ad49a216e961ced52eb11469c20a0212c464ee63e",
+    "results/consolidation/c01/trajectory_manifest.json": "9c602719057d348d4b9bc138e71d223a0ced9f887da9c58f2443e332499065e4",
+    "results/consolidation/c01/smoke.predictions.json": "37d9663cd13bf496dcb4edce347e25509fd3552577e742790b22b795fb426b85",
+    "results/consolidation/c01/smoke.freeze.json": "066c7d9ff6131dc0b12cfa73bbec5979956ec7fb18366cc403eedaf49a74ae11",
+    "results/consolidation/c01/S.json": "7a750278b0445788ba191a45a6f50ab3eea946bd35f0184a116012429e856d9b",
+    "results/consolidation/c01/interactions_plan.json": "1c1a1ee35d5e6c6b08186e5813461d8ed4e3c93af5406f8c8a7116c07442f982",
+    "results/consolidation/c01/tree_controls_plan.json": "ad55939a2a88815ca061413457c6931ca9b6685856ea6690bb8cd71fec4b0218",
+    "results/consolidation/c01/tree_controls_manifest.json": "6727a8de6ef62bd54ef4b06800cf731573083029dedc0bfdb569b5e11d08fc51",
+    "results/consolidation/c01/cohort_controls_plan.json": "b4c49c96722410a3ce3c87e18f528163350d05fc768a219298c9df3e90518fee",
+    "results/consolidation/c01/field_refit_plan.json": "d6280fe6bb5f2df494f68cad90dd411c636c4aac94725c76f0fd089bc303b560",
+    "results/consolidation/c01/maxbias_control_plan.json": "409dc2fe59d6c25fb306f5829eb82c748852f2e7359e948e87c8c68c559e0bf1",
+    "results/consolidation/c01/transfer_plan.json": "2790a7cab6101af901da8381952a6b92b22e396662d6baa287d72056db9cfa16",
+    "results/consolidation/c01/field_refit_manifest.json": "1ef503a3d65581c3ca9d39bd78f927676061141b0c6f592b7ba1f58409443e22",
+    "results/consolidation/c01/interactions_manifest.json": "0e0ca8095177d3cf25ea2966f1953a68e909fd08da88b7541f73700b7f31e30b",
+    "results/consolidation/c01/maxbias_control_manifest.json": "584877539b98143eee81b9697bb239e72b428a2963a60a5999cc2535260359b2",
+    "results/consolidation/c01/catboost_guard_plan.json": "eafb74494ca79a94596ad1a6f7235e44bd71952931c52d18598d951f84afa860",
+    "results/consolidation/c01/factorial_manifest.json": "2bf24869f0622666bad7b5a6db928d3fdc7440681f8405561875721a9a14aef1",
+    "results/consolidation/c01/cohort_controls_manifest.json": "2339c9412d5c20d482ed18392a55fbc074197bd685408ffae0c4b1372342c3bd",
+    "results/consolidation/c01/H_sources.json": "8fd624a717a9da17e8826ebc915ad7ca7236e654424ab3f59c6fca501f96a645",
+    "results/consolidation/c01/smoke.locks.jsonl": "dad72fa5c000bccaa6bf80c69f5809fe07366f396bf6f877cad56e3a7a29a92b",
+    "results/consolidation/c01/catboost_guard_manifest.json": "939f453ae3400dc0fd40bcd3378b51deed2c54a8a85a8fdcd6aa3e565db4df0a",
+    "results/consolidation/c01/D.predictions.json": "e869e18d90255717bcb67cab2c2960973221960246157985e796952deabbbef1",
+    "results/consolidation/c01/D/C.json": "b7686ef3a52abe93d217aa01f87f8761fa84a078af68e773d4fcb20a966f60e6",
+    "results/consolidation/c01/D.locks.jsonl": "7c5cab17c27825e0bb992ade6c9549756eca48e07e2be340b4af514bd392072b",
+    "results/consolidation/c01/D/U.json": "5fd7cb221f45e7a0229d26b5d9eb6f602bd3a8fbd0f22977f9a87a8a1ea56d35",
+    "results/consolidation/c01/C.parity.json": "44c460b6b1cdc02f3f153c050f00229b2eab5e0fb199274cb1271cba3a50e02c",
+    "results/consolidation/c01/S.freeze.json": "4bdabc33b0f8c1819e946b43ad172d8cd2f6e526bbb9ee95e050c10d98dcb793",
+    "results/consolidation/c01/S.predictions.json": "45bf3c208ab7506b7ddbd167e29f176c1cf3c4897f92c3da2568f825c486d79f",
+    "results/consolidation/c01/S/decision.json": "eee65cfe2d6cdb9dcb8f8ab6ba8b6a611a9020e950b5b26b83389736b42076ed",
+    "results/consolidation/c01/S.protocol.json": "4ee4fe06cd62fa008a64c08b0ee578b8164107c58d2525d4d292ad0b6debf4d9",
+    "results/consolidation/c01/S.locks.jsonl": "92497446c24f73e24f4d0afe3d34a1f3772c8d963d99da414c61eafd8c9549bc",
+    "results/consolidation/c01/H.protocol.json": "6112f8c0649057ddf527b426a29d693a6282e01729b5b0f3d5013b898aea72a0",
+    "results/consolidation/c01/wheel.json": "8b54ddfe6337d781c5f1f52a875faa60907ce0cb07062c2ae965137e7bd2591d",
+    "results/consolidation/c01/H.json": "80c45893019f7db130848fd2c784dab6ca1e0808946a248e7caa62b8dbf6fdb5",
+    "results/consolidation/c01/H.custody.json": "1b028b764f7de8cd2ab146c1b7fbbb0ebc11009263a240cccd7bb79658a407d6",
+    "results/consolidation/c01/H.freeze.json": "d4b0fc98e1211139a5d7e00309540ff6259f5921502437588d9983f2b0e50332",
+    "results/consolidation/c01/H.predictions.json": "74d6fb371a4aeaa2a634f7567037b3dc5936521727b898c01d51f86de8358b25",
+    "results/consolidation/c01/H/decision.json": "f4efd95dcd88a59ddc825f58629eb93f0ac693678711d678dac56e94da609530",
+    "results/consolidation/c01/H.locks.jsonl": "c23b79279f019fefb50b179750b369f4f4794a47af03e4b3d72357ddcf6050da"
+  },
+  "resources": {
+    "cpu": "i7-14700KF",
+    "physical": 20,
+    "logical": 28,
+    "ram_mib": 65384,
+    "free_mib": 44770,
+    "free_disk_bytes": 89702633472
+  },
+  "queue": [
+    "release"
+  ],
+  "limits": [
+    "253 вне Git, материалы пользователя исключены из публикации",
+    "локальные хеши не доказывают независимую регистрацию"
+  ],
+  "failures": [
+    "Два хронологических случая 070 в пилоте несовместимы с обменными группами. Проверка 070 отдельно на 32 невременных задачах.",
+    "В B два резерва CatBoost на coupon. Все попытки сохранены. На S и H резервов нет.",
+    "Для frdg оказалось меньше двух групп валидации. Автоматически взят резерв brurack до оценивания.",
+    "Буквальное равенство групп при io_parity H не выполнено. До подгонок group_audit подтвердил одинаковые входы и границы, объединение повторов внутри ролей. В capital275 отличается эффективная масса калибровки.",
+    "Новые источники H узкие. 8 семейств при плановом ориентире 23757. Подтверждение превосходства отсутствует."
+  ],
+  "expenses": {
+    "D_locked": 3756,
+    "D_predicted": 3756,
+    "D_expected": 3756,
+    "D_attempts": {
+      "ok": 9597
+    },
+    "D_completed_cpu_s": 41094.796875,
+    "disk_free": 86119358464,
+    "S_predicted": 60,
+    "S_search_cpu_s": 36.5625,
+    "H_predicted": 96,
+    "H_search_cpu_s": 153.6875,
+    "D_pilot_cpu_s": 521.734375,
+    "D_parity_cpu_s": 583.171875,
+    "diagnostics_folds": {
+      "factorial": 1188,
+      "trajectory": 496,
+      "tree_controls": 682,
+      "interactions": 434,
+      "field_refit": 279,
+      "cohort_controls": 132,
+      "maxbias_control": 124,
+      "catboost_guard": 106
+    }
+  },
+  "next_command": "gh release view v0.96.0 --repo AdamCage/BoostPaths --json tagName,isDraft,isPrerelease,assets,url",
+  "phase": "release",
+  "reviews": {
+    "early": {
+      "count": 95,
+      "reviewed": 95,
+      "sha256": "967aa034b81ebecc5aa958b526719570d73bdabc60cd2820f8619d4d6bbabd81"
+    },
+    "late_a": {
+      "count": 14,
+      "reviewed": 13,
+      "sha256": "7fd2aacf2b9ab5a6eda13de70bb77871292ed47d230bb55867b0982cef802d5b"
+    },
+    "late_b": {
+      "count": 12,
+      "reviewed": 12,
+      "sha256": "54fdf1224bae80f56621b1258c0e803be09eefebb385d04edd1760d62353301e"
+    },
+    "later": {
+      "count": 62,
+      "reviewed": 62,
+      "sha256": "e60c44f917dce65809c681f95d31404272942343542a4d42a74f31e239bdb57b"
+    },
+    "middle": {
+      "count": 82,
+      "reviewed": 82,
+      "sha256": "6b18c91938cd67d6891eba85f999a8b888b11aa0faf7256696f6ca8cac82b09a"
+    }
+  },
+  "inventory": {
+    "inventory.jsonl": "23f4d5babd2593164b376c8b3df51192ed83897475d6a6e8a00ff822e30bdd7d",
+    "releases.tsv": "0c9c6d7246314d35d5a64306f4b7e641d268df02923a2ba09a58d238de38620e",
+    "tree.csv": "8c04d946f522cf4a488790c7e6b5389484ba6be8cde748ccc4d9d27379141153",
+    "changes.csv": "242dbe39f12dc0ebb6d8aef4280e9e6f9bcbc6c0935abe715c6b1e852f835c65",
+    "history.csv": "aa41cb47d08f54d83c822c8cecf189915468d1cb8dda492b51fd15ecef5a64a7"
+  },
+  "task_hash": "74c88cfd2bf6fed52ed5ee83f50cbae7e3fc042e0e8888e8ede64094f4b49594",
+  "workflows": {
+    "D": {
+      "initial_pid": 27336,
+      "log": "D_full",
+      "continue": "engine D full --workers 12",
+      "after": [
+        "engine D close",
+        "score D"
+      ]
+    },
+    "factorial": {
+      "initial_pid": 33464,
+      "log": "factorial/full",
+      "continue": "factorial run --workers 4",
+      "after": [
+        "factorial verify",
+        "score D --diagnostic factorial",
+        "factorial_stats"
+      ]
+    },
+    "trajectory": {
+      "after": [
+        "trajectory verify",
+        "score D --diagnostic trajectory"
+      ]
+    },
+    "interactions": {
+      "after": [
+        "interactions verify",
+        "score D --diagnostic interactions"
+      ]
+    },
+    "tree_controls": {
+      "after": [
+        "tree_controls verify",
+        "score D --diagnostic tree_controls"
+      ]
+    },
+    "field_refit": {
+      "after": [
+        "field_refit verify",
+        "score D --diagnostic field_refit"
+      ]
+    },
+    "cohort_controls": {
+      "after": [
+        "cohort_controls verify",
+        "score D --diagnostic cohort_controls"
+      ]
+    },
+    "maxbias_control": {
+      "after": [
+        "maxbias_control verify",
+        "score D --diagnostic maxbias_control"
+      ]
+    },
+    "catboost_guard": {
+      "after": [
+        "catboost_guard verify",
+        "score D --diagnostic catboost_guard"
+      ]
+    },
+    "S": {
+      "continue": "finalists S full --workers 3",
+      "after": [
+        "finalists S close",
+        "score S",
+        "finalists S decide"
+      ]
+    },
+    "H": {
+      "continue": "distribution external full --workers 3",
+      "after": [
+        "distribution external close",
+        "score H",
+        "distribution external decide"
+      ]
+    }
+  },
+  "command_prefix": "env/regularization/.venv/Scripts/python -B -X utf8 -u -m research.consolidation.",
+  "local": "outputs/consolidation/c01",
+  "completed": [
+    "snapshot",
+    "inventory",
+    "registry",
+    "pilot",
+    "smoke/restart",
+    "D.freeze",
+    "factorial.predictions",
+    "factorial.statistics",
+    "trajectory.predictions",
+    "trajectory.statistics",
+    "interactions.predictions",
+    "interactions.statistics",
+    "tree_controls.predictions",
+    "tree_controls.statistics",
+    "field_refit.predictions",
+    "field_refit.statistics",
+    "cohort_controls.predictions",
+    "cohort_controls.statistics",
+    "maxbias_control.predictions",
+    "maxbias_control.statistics",
+    "catboost_guard.predictions",
+    "catboost_guard.statistics",
+    "D.predictions.json",
+    "D/C.json",
+    "C.parity.csv",
+    "D/U.json",
+    "S/decision.json",
+    "wheel.json",
+    "installed.json",
+    "H.custody.json",
+    "H/decision.json",
+    "smoke_e2e.json",
+    "REPORT.html",
+    "historic_tests.csv"
+  ],
+  "release": {
+    "tag": "v0.96.0",
+    "url": "https://github.com/AdamCage/BoostPaths/releases/tag/v0.96.0",
+    "repository": "AdamCage/BoostPaths",
+    "verification": "outputs/consolidation/c01/publication.json"
+  },
+  "outcome": {
+    "C": "weave262",
+    "U": "weave262",
+    "library": "boostpaths 0.2.0",
+    "H": {
+      "comparisons": {
+        "catboost": true,
+        "lightgbm": true,
+        "xgboost": true
+      },
+      "descriptive_only": true,
+      "passed": true,
+      "protocol": "6112f8c0649057ddf527b426a29d693a6282e01729b5b0f3d5013b898aea72a0",
+      "required": 23757,
+      "scores": "74411cde54dbc916ba3cfb0743a9f8dc8044fb87dbc080211103259c343cd863",
+      "superiority": false,
+      "winner": "weave262"
+    },
+    "historic_tests_passed": 6635,
+    "new_tests_passed": 139
+  }
+}

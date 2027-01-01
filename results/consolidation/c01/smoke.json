@@ -1,0 +1,49 @@
+[
+  {
+    "before": [
+      200,
+      88,
+      24
+    ],
+    "cats": [
+      1,
+      3
+    ],
+    "family": "fixture",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6"
+    ],
+    "files": {
+      "query": "608ec4b7e38c76b27b6b0257deee855dfd0d541c7b811dad8cab8a805d21abb5",
+      "train": "8e9ba40838c02e8f8d4ca823fc180754ded5b6d6f29169358d4152bd0f7c67f0",
+      "truth": "84035a4040e040761d797ae236235d5e9176603504c18361218c074e4f22c2a0",
+      "valid": "f273525a278f55c93801e372b9dd58723a239f6f4e312640028e1d5745558f74"
+    },
+    "fold": 0,
+    "groups": [
+      100,
+      44,
+      12
+    ],
+    "n": [
+      200,
+      88,
+      24
+    ],
+    "p": 7,
+    "panel": "smoke",
+    "task": "fixture",
+    "temporal": false,
+    "units": [
+      200,
+      88,
+      24
+    ]
+  }
+]

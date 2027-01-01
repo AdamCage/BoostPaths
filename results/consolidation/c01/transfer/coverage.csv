@@ -1,0 +1,5 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,budget,weave262,99,0,99,35,34,0.380415103648408
+D,budget,bare262,99,0,99,35,34,0.380940625509144
+D,budget,weave262-fixed,99,0,99,35,34,0.380987795046415
+D,budget,bare262-fixed,99,0,99,35,34,0.381608121433401

@@ -2,6 +2,19 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 266. Единый BoostPathsClassifier
+
+[Решение](research/266.md) · [Установка и API](research/consolidation/API.md) · [Реестр 001–265](research/consolidation/README.md) · [Результаты](results/consolidation/c01/TABLES.md) · [Проверка](research/consolidation/REPRODUCE.md) · [Wheel и архив](https://github.com/AdamCage/BoostPaths/releases/tag/v0.96.0)
+
+Для бинарной классификации выбран WeaveBoost 262 с шестью траекториями и таблицами совпадений. При основном бюджете он лидирует среди 21 внутренней процедуры. При четверти бюджета выбран осевой вариант 252. На восьми новых источниках средняя Log Loss поставки составила 0,528104. Панель недостаточна для заявления общего превосходства над библиотеками.
+
+~~~python
+from boostpaths import BoostPathsClassifier
+
+model = BoostPathsClassifier(random_state=42).fit(X_train, y_train)
+probability = model.predict_proba(X_test)[:, 1]
+~~~
+
 ## 265. Совместное обучение таблиц и разрезов в ProfileBoost
 
 [Результаты](research/265.md) · [PDF](output/pdf/ProfileBoost.pdf) · [Модель](src/boostpaths/profile_paths) · [Доказательства](research/profile265/theory.md) · [Протокол](research/profile265/plan.md) · [Воспроизведение и API](research/profile265/reproduce.md)

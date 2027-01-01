@@ -4,6 +4,19 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 266. BoostPathsClassifier for binary tabular data
+
+[Consolidation](research/266.md) · [API](research/consolidation/API.md) · [Tables](results/consolidation/c01/TABLES.md) · [Reproduction](research/consolidation/REPRODUCE.md) · [Wheel and archive](https://github.com/AdamCage/BoostPaths/releases/tag/v0.96.0)
+
+The standard estimator in boostpaths 0.2.0 uses the six calibrated trajectories and match tables of WeaveBoost 262. It led a comparison of 21 internal procedures at the main CPU budget. The axis control from 252 was selected at a quarter of that budget. Predictions from fixed development decisions matched the public implementation on all 99 folds. The installed wheel averaged 0.528104 log loss across eight new source families. The panel was too small for a general superiority claim.
+
+~~~python
+from boostpaths import BoostPathsClassifier
+
+model = BoostPathsClassifier(random_state=42).fit(X_train, y_train)
+probability = model.predict_proba(X_test)[:, 1]
+~~~
+
 ## 265. ProfileBoost and the joint choice of splits and table effects
 
 [Technical report](output/pdf/ProfileBoost.pdf) · [Model](src/boostpaths/profile_paths) · [Proofs](research/profile265/theory.md) · [Prior work](research/profile265/related.md) · [Results](results/265/summary.csv) · [Reproduction and API](research/profile265/reproduce.md)

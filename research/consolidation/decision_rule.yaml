@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "metric": "binary natural log loss",
+  "clip": 1e-15,
+  "delta": "candidate-reference",
+  "tie": 1e-12,
+  "weights": [
+    "row",
+    "fold",
+    "source",
+    "family"
+  ],
+  "resamples": 50000,
+  "seed": 266083,
+  "interval": "paired family percentile, descriptive 95% two-sided on D",
+  "D": {
+    "eligible": "internal, all mandatory folds, parity passed, no fallback",
+    "select": "minimum equal-family budget loss",
+    "within": 0.0005,
+    "order": [
+      "p95_single",
+      "peak_rss",
+      "models",
+      "id"
+    ],
+    "U": "minimum D loss of preregistered changes achieving -0.001 or within +0.0005 with p95 ratio <=0.80; otherwise C",
+    "budgets": [
+      0.25,
+      1,
+      4
+    ]
+  },
+  "S": {
+    "alpha": 0.05,
+    "bonferroni": 3,
+    "loss_max": -0.001,
+    "upper_max_exclusive": 0,
+    "efficiency_loss_upper_exclusive": 0.0005,
+    "p95_ratio_upper": 0.8,
+    "max_family_regression": 0.025,
+    "max_failures": 0,
+    "otherwise": "C",
+    "identical": "no replacement test"
+  },
+  "H": {
+    "alpha": 0.05,
+    "bonferroni": 3,
+    "primary": [
+      "catboost",
+      "lightgbm",
+      "xgboost"
+    ],
+    "practical": -0.001,
+    "upper_max_exclusive": 0,
+    "power": 0.8,
+    "effect": 0.001,
+    "efficiency": "descriptive only",
+    "max_failures": 0
+  },
+  "fallback": "Jeffreys training frequency (positive+0.5)/(n+1)",
+  "one_class": "AUC/AP undefined, retain log loss and Brier",
+  "infrastructure_retries": 1
+}

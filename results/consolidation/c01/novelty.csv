@@ -1,0 +1,146 @@
+source,term,files,examples,revisions_any_term
+naca291,10.24432/c5vw2c,0,,1
+naca291,airfoil,1,research/gate062/pool.csv,1
+naca291,naca 0012,0,,1
+naca291,naca0012,0,,1
+naca291,air foil,0,,1
+naca291,шум крыла,0,,1
+naca291,marcolini,0,,1
+naca291,аэродинамическ,0,,1
+naca291,/dataset/291/,0,,1
+naca291,/public/291/,0,,1
+naca291,"uci-291,",0,,1
+naca291,uci 291 ,0,,1
+naca291,uci291.zip,0,,1
+naca291,u291.zip,0,,1
+ise247,10.24432/c54p4j,0,,0
+ise247,istanbul,0,,0
+ise247,стамбул,0,,0
+ise247,akbilgic,0,,0
+ise247,akbilgiç,0,,0
+ise247,bist 100,0,,0
+ise247,стамбульск,0,,0
+ise247,ise100,0,,0
+ise247,/dataset/247/,0,,0
+ise247,/public/247/,0,,0
+ise247,"uci-247,",0,,0
+ise247,uci 247 ,0,,0
+ise247,uci247.zip,0,,0
+ise247,u247.zip,0,,0
+capital275,10.24432/c5w894,0,,0
+capital275,capital bike,0,,0
+capital275,capitalbike,0,,0
+capital275,bike sharing,0,,0
+capital275,bikesharing,0,,0
+capital275,bike_sharing,0,,0
+capital275,bike-sharing,0,,0
+capital275,hour.csv,0,,0
+capital275,fanaee,0,,0
+capital275,прокат велосипед,0,,0
+capital275,аренда велосипед,0,,0
+capital275,велопрокат,1,research/guarded247/panels.md,0
+capital275,/dataset/275/,0,,0
+capital275,/public/275/,0,,0
+capital275,"uci-275,",0,,0
+capital275,uci 275 ,0,,0
+capital275,uci275.zip,0,,0
+capital275,u275.zip,0,,0
+yeast110,10.24432/c5kg68,0,,0
+yeast110,yeast,0,,0
+yeast110,дрожж,0,,0
+yeast110,swiss-prot,0,,0
+yeast110,swissprot,0,,0
+yeast110,nakai,0,,0
+yeast110,/dataset/110/,0,,0
+yeast110,/public/110/,0,,0
+yeast110,"uci-110,",0,,0
+yeast110,uci 110 ,0,,0
+yeast110,uci110.zip,0,,0
+yeast110,u110.zip,0,,0
+seoul560,10.24432/c5f62r,1,research/hybrid071/sources.md,1
+seoul560,seoulbike,0,,1
+seoul560,seoul bike,0,,1
+seoul560,/dataset/560/,0,,1
+seoul560,/public/560/,0,,1
+seoul560,"uci-560,",0,,1
+seoul560,uci 560 ,0,,1
+seoul560,uci560.zip,0,,1
+seoul560,u560.zip,0,,1
+estate477,10.24432/c5j30w,1,research/hybrid071/sources.md,1
+estate477,sindian,0,,1
+estate477,new taipei,0,,1
+estate477,/dataset/477/,0,,1
+estate477,/public/477/,0,,1
+estate477,"uci-477,",0,,1
+estate477,uci 477 ,0,,1
+estate477,uci477.zip,0,,1
+estate477,u477.zip,0,,1
+ccpp294,10.24432/c5002n,1,research/hybrid071/sources.md,1
+ccpp294,combined cycle,0,,1
+ccpp294,ccpp,1,results/220/runs.jsonl,1
+ccpp294,/dataset/294/,0,,1
+ccpp294,/public/294/,0,,1
+ccpp294,"uci-294,",0,,1
+ccpp294,uci 294 ,0,,1
+ccpp294,uci294.zip,0,,1
+ccpp294,u294.zip,0,,1
+mashable332,10.24432/c5ns3v,1,research/hybrid071/sources.md,1
+mashable332,mashable,0,,1
+mashable332,online news popularity,0,,1
+mashable332,/dataset/332/,0,,1
+mashable332,/public/332/,0,,1
+mashable332,"uci-332,",0,,1
+mashable332,uci 332 ,0,,1
+mashable332,uci332.zip,0,,1
+mashable332,u332.zip,0,,1
+npha936,10.3886/icpsr37305,0,,2
+npha936,npha-doctor,0,,2
+npha936,healthy aging,1,research/holdout100/sources.md,2
+npha936,/dataset/936/,0,,2
+npha936,/public/936/,0,,2
+npha936,"uci-936,",0,,2
+npha936,uci 936 ,1,research/holdout131/sources.md,2
+npha936,uci936.zip,0,,2
+npha936,u936.zip,0,,2
+raisin850,10.24432/c5660t,1,research/maxbias/novel_sources.json,15
+raisin850,raisin,85,OVERVIEW.md research/auto064/cpu_effects.csv research/auto064/cpu_tasks.csv research/auto064/policy_full_prefix_effects.csv,15
+raisin850,кечимен,0,,15
+raisin850,изюм,0,,15
+raisin850,kecimen,0,,15
+raisin850,/dataset/850/,2,research/maxbias/novel.md research/maxbias/novel_sources.json,15
+raisin850,/public/850/,0,,15
+raisin850,"uci-850,",1,research/renew070/units_sources.csv,15
+raisin850,uci 850 ,0,,15
+raisin850,uci850.zip,0,,15
+raisin850,u850.zip,0,,15
+rice545,cammeo,5,research/development-registry.csv research/holdout-sources.md research/hybrid071/sources.md research/maxbias/novel.md,6
+rice545,osmancik,4,research/development-registry.csv research/holdout-sources.md research/maxbias/novel.md src/boostpaths/holdout_data.py,6
+rice545,/dataset/545/,2,research/holdout-sources.md research/maxbias/novel.md,6
+rice545,/public/545/,0,,6
+rice545,"uci-545,",4,research/development-registry.csv research/direction/tasks.csv research/renew070/units_sources.csv research/strong/tasks.csv,6
+rice545,uci 545 ,0,,6
+rice545,uci545.zip,0,,6
+rice545,u545.zip,0,,6
+vanpave,pavement-condition-rating,0,,0
+vanpave,pci_rating,0,,0
+vanpave,оценка покрытия,0,,0
+frdnb,fr-en-dnb-par-etablissement,0,,0
+frdnb,nombre_d_admis_mention_ab,0,,0
+frdnb,diplôme national du brevet,0,,0
+bselpower,data.bs.ch/explore/dataset/100245,0,,0
+bselpower,stromverbrauch,0,,0
+bselpower,basel-stadt,0,,0
+bselpower,базель,0,,0
+melbtree,trees-with-species-and-dimensions,0,,1
+melbtree,diameter_breast_height,3,research/confirm068/world68.py research/confirm068/world_sources.csv research/confirm068/worldraw68.py,1
+melbtree,urban forest,0,,1
+frdg,agregats-comptables-des-collectivites,0,,0
+frdg,dgfip,1,results/220/runs.jsonl,0
+frdg,cstyp,0,,0
+frdg,ndept,0,,0
+plnwater,pln-suivi-en-continu,0,,0
+plnwater,turbidite_ntu,0,,0
+plnwater,port-la-nouvelle,0,,0
+plnwater,port-la nouvelle,0,,0
+brurack,places-de-parking-velos-rencensees,0,,0
+brurack,parking.brussels,0,,0

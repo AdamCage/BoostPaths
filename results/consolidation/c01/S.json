@@ -1,0 +1,480 @@
+[
+  {
+    "before": [
+      1943,
+      487,
+      1214
+    ],
+    "cats": [
+      2
+    ],
+    "family": "appfee",
+    "fields": [
+      "size",
+      "update",
+      "category"
+    ],
+    "files": {
+      "query": "10a134812dd57d15b9722c7889817768c85bd9acb13a7254525c4accb2840f02",
+      "train": "772b7d6dd5233eaec0169eb585c748903833dc9fcb8411bf54360dd607f109cb",
+      "truth": "bc20b0008896e9144d317a4c03e86c5e2ea84b85ffb94f1a9be287ff66046a7c",
+      "valid": "44df85beec62681155a17d09a980e47437aafc64dd665a1ecb5d6ff58925a995"
+    },
+    "fold": 0,
+    "groups": [
+      1906,
+      476,
+      1190
+    ],
+    "n": [
+      1943,
+      487,
+      1214
+    ],
+    "p": 3,
+    "panel": "S",
+    "task": "appfee",
+    "temporal": false,
+    "units": [
+      1943,
+      487,
+      1214
+    ]
+  },
+  {
+    "before": [
+      1941,
+      487,
+      1216
+    ],
+    "cats": [
+      2
+    ],
+    "family": "appfee",
+    "fields": [
+      "size",
+      "update",
+      "category"
+    ],
+    "files": {
+      "query": "a31f9031fa784c9775f3f284018f02a925fc2f3ea42eeea8901529a7e101008a",
+      "train": "5f682f609bf264ca6fe68c3680252c98fda0eaf9a53d6633ee44fc9608be5cf8",
+      "truth": "2d3edc2d87057ad668107e8c30ddc5eb36145cb3a34ea5b846289c00482f497c",
+      "valid": "b1d695399dd09d1d123a4c42349b1c94617047e1be853da2ec1deeabae1fc756"
+    },
+    "fold": 1,
+    "groups": [
+      1903,
+      477,
+      1192
+    ],
+    "n": [
+      1941,
+      487,
+      1216
+    ],
+    "p": 3,
+    "panel": "S",
+    "task": "appfee",
+    "temporal": false,
+    "units": [
+      1941,
+      487,
+      1216
+    ]
+  },
+  {
+    "before": [
+      1944,
+      486,
+      1214
+    ],
+    "cats": [
+      2
+    ],
+    "family": "appfee",
+    "fields": [
+      "size",
+      "update",
+      "category"
+    ],
+    "files": {
+      "query": "a09301192fa9d67a2ba377fcf539d61d265bce5b046949b5826363a8661cd5cf",
+      "train": "bc4e66c369682043e669aed3edec36d96cf142751b2fca2d1f2f3e9f7922c41c",
+      "truth": "ed7ecb120fb6aef6dc639a162bb17e4bfd7cb1dfdf25324615d76b35b43c6bd2",
+      "valid": "52734e130bc697c363b674d5518f731fdc310262ce32767b7021e15733c41767"
+    },
+    "fold": 2,
+    "groups": [
+      1905,
+      477,
+      1190
+    ],
+    "n": [
+      1944,
+      486,
+      1214
+    ],
+    "p": 3,
+    "panel": "S",
+    "task": "appfee",
+    "temporal": false,
+    "units": [
+      1944,
+      486,
+      1214
+    ]
+  },
+  {
+    "before": [
+      734,
+      184,
+      218
+    ],
+    "cats": [],
+    "family": "materials_250",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ],
+    "files": {
+      "query": "4c894dbea3f57d2956b10b19d6c937dd671e47021ab2412bab8af0841736b8e4",
+      "train": "ff2c129c6d95e382bfff4b25e84e5b45de07236234cc982e6d420817a65d726d",
+      "truth": "e900641190499b228ba27a3ccef1fb4278d8012789de413b8cecc8f5b0bdbc8a",
+      "valid": "a6ca61a5250dc587c873d1d76e0b04ed0df782e7a9d3600a6fde3de9493dd03e"
+    },
+    "fold": 0,
+    "groups": [
+      169,
+      42,
+      52
+    ],
+    "n": [
+      734,
+      184,
+      218
+    ],
+    "p": 6,
+    "panel": "S",
+    "task": "metglass",
+    "temporal": false,
+    "units": [
+      734,
+      184,
+      218
+    ]
+  },
+  {
+    "before": [
+      621,
+      151,
+      201
+    ],
+    "cats": [],
+    "family": "materials_250",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7"
+    ],
+    "files": {
+      "query": "82e421308ab85177190e032e4d05a3d61da45fefe2f2f168ed2c84edfbc56a05",
+      "train": "4ff9cc6a26f0d2936260f8829dcbf125df6e8c2483ce5c5c411e854ac1c906c7",
+      "truth": "9b7d7b7d27e1e727446f52563e2153b4f233cd14c79a18b19d7823a6e0c666ee",
+      "valid": "961e0860fffba70d9c0e343ffb94313c50247338d8980497103bc919767e7ee5"
+    },
+    "fold": 0,
+    "groups": [
+      584,
+      145,
+      182
+    ],
+    "n": [
+      621,
+      151,
+      201
+    ],
+    "p": 8,
+    "panel": "S",
+    "task": "zmetal",
+    "temporal": false,
+    "units": [
+      621,
+      151,
+      201
+    ]
+  },
+  {
+    "before": [
+      2687,
+      1286,
+      1151
+    ],
+    "cats": [
+      1,
+      2,
+      3
+    ],
+    "family": "consolejp",
+    "fields": [
+      "year",
+      "platform",
+      "genre",
+      "publisher"
+    ],
+    "files": {
+      "query": "c886607a33b37b92289ab9b64459841ed23e96642b0dc87cec4ca10279f08f1c",
+      "train": "2a628702c0a33a8b3c54175ab63d013dc7e3c728e962c3c4322e37e588843fb6",
+      "truth": "75789549acc9798c173bf79fbef87e6dea48ad3c77dd7016b0646aa9aeaee367",
+      "valid": "eca359a7e421fd6c83544205650f27316c68aadc87583df05ae1ce35624b262a"
+    },
+    "fold": 0,
+    "groups": [
+      1283,
+      323,
+      463
+    ],
+    "n": [
+      2687,
+      1286,
+      1151
+    ],
+    "p": 4,
+    "panel": "S",
+    "task": "consolejp",
+    "temporal": true,
+    "units": [
+      2687,
+      1286,
+      1151
+    ]
+  },
+  {
+    "before": [
+      1625,
+      434,
+      891
+    ],
+    "cats": [],
+    "family": "harstairs",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7",
+      "x8",
+      "x9",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19",
+      "x20",
+      "x21",
+      "x22",
+      "x23"
+    ],
+    "files": {
+      "query": "9ba004846c11ceeec676e0874f77671a3dceb48ab3dd805f8c6da3212ad3a6b6",
+      "train": "3da51647bb33cae4fbde46fe89ec2ce49b91012be37e7291461e478bc59634c0",
+      "truth": "abdddeb4b5c5052c6d4ac8be08b4d111f6f66024b3561740cab9f600262d589c",
+      "valid": "0d58f5b84c04b4b368ddec9416faafbbb05353576dc2ab79543961a0f65a0ec8"
+    },
+    "fold": 0,
+    "groups": [
+      17,
+      4,
+      9
+    ],
+    "n": [
+      1625,
+      434,
+      891
+    ],
+    "p": 24,
+    "panel": "S",
+    "task": "harstairs",
+    "temporal": false,
+    "units": [
+      1625,
+      434,
+      891
+    ]
+  },
+  {
+    "before": [
+      1274,
+      601,
+      1303
+    ],
+    "cats": [],
+    "family": "roommove",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7",
+      "x8",
+      "x9",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14",
+      "x15"
+    ],
+    "files": {
+      "query": "9e164c877084d40bc2b0bd3808e031c0420ae08e4f2e4af681144f144c00b7cf",
+      "train": "ba759536fe589fe250bce484ad8e88850673a14c192c2351899fa1dd080cdf03",
+      "truth": "6cfff8118d2d056e2cf79c9173c6c612a01ef2d07ebaa39b953d6dccfe62350f",
+      "valid": "fb810a10877d818a89c0c84a69a45a5ad972e8e3466f83575a6d2fff18f7ced7"
+    },
+    "fold": 0,
+    "groups": [
+      106,
+      104,
+      104
+    ],
+    "n": [
+      1274,
+      601,
+      1303
+    ],
+    "p": 16,
+    "panel": "S",
+    "task": "roommove",
+    "temporal": false,
+    "units": [
+      1274,
+      601,
+      1303
+    ]
+  },
+  {
+    "before": [
+      3360,
+      1120,
+      1120
+    ],
+    "cats": [],
+    "family": "rfclutter",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7",
+      "x8",
+      "x9",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19",
+      "x20"
+    ],
+    "files": {
+      "query": "e8ed1b85f40275441e14afa9fc9462d9d5166e4cb200f96befa32f776e541097",
+      "train": "978c27519b90dafbc2918fbf3f611058c91b6aeb599aa89048f23376c27ca4c1",
+      "truth": "9ea8237e3fcf48df859ce2111fa910ef2e279871105a47687725de9e335c812c",
+      "valid": "73a5abead7e1c2107861b74a59632af5453564d7a55e0dcd7f50399448878855"
+    },
+    "fold": 0,
+    "groups": [
+      336,
+      112,
+      112
+    ],
+    "n": [
+      3360,
+      1120,
+      1120
+    ],
+    "p": 21,
+    "panel": "S",
+    "task": "rfclutter",
+    "temporal": false,
+    "units": [
+      3360,
+      1120,
+      1120
+    ]
+  },
+  {
+    "before": [
+      1034,
+      540,
+      569
+    ],
+    "cats": [],
+    "family": "vestibule",
+    "fields": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7",
+      "x8",
+      "x9"
+    ],
+    "files": {
+      "query": "21d49e736da3c5913195582d5d0ccad02230ab52e3a30f396a2d61e9cda58042",
+      "train": "f790c1ec61a91f592c4dfb5897459f4bb1a4a9b15a2ca793ed6a49835319b60a",
+      "truth": "bc768294441e4117225fbfa1c2b9c73a4e3d95a5d47ce6c5c33cfba120821812",
+      "valid": "9533b7be4d1b8413962c456e50ab382153c020478f1aa4ba98025648a6965db3"
+    },
+    "fold": 0,
+    "groups": [
+      6,
+      3,
+      3
+    ],
+    "n": [
+      1034,
+      540,
+      569
+    ],
+    "p": 10,
+    "panel": "S",
+    "task": "vestibule",
+    "temporal": false,
+    "units": [
+      1034,
+      540,
+      569
+    ]
+  }
+]

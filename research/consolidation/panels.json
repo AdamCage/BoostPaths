@@ -1,0 +1,76 @@
+{
+  "seed": 266011,
+  "D": {
+    "259": "all",
+    "263": "all",
+    "early": [
+      "banknote",
+      "wine_red",
+      "south_german"
+    ]
+  },
+  "S": {
+    "250": [
+      "appfee",
+      "metglass",
+      "zmetal",
+      "consolejp",
+      "harstairs",
+      "roommove",
+      "rfclutter",
+      "vestibule"
+    ]
+  },
+  "H": "separate pre-registration required before access",
+  "families": {
+    "ttc": "toronto_2024",
+    "shelter": "toronto_2024",
+    "metglass": "materials_250",
+    "zmetal": "materials_250"
+  },
+  "temporal": [
+    "gas",
+    "ttc",
+    "shelter"
+  ],
+  "exclude": {
+    "amazon": [
+      "MGR_ID",
+      "RESOURCE"
+    ],
+    "bankmarketing": [
+      "campaign",
+      "contact"
+    ],
+    "shipping": [
+      "Customer_care_calls",
+      "Customer_rating"
+    ],
+    "shoppers": [
+      "PageValues"
+    ],
+    "campaign": [
+      "Recency",
+      "MntWines",
+      "MntFruits",
+      "MntMeatProducts",
+      "MntFishProducts",
+      "MntSweetProducts",
+      "MntGoldProds",
+      "NumDealsPurchases",
+      "NumWebPurchases",
+      "NumCatalogPurchases",
+      "NumStorePurchases",
+      "NumWebVisitsMonth",
+      "Complain"
+    ]
+  },
+  "unit": "row",
+  "slices": [
+    10,
+    50,
+    100,
+    500
+  ],
+  "seed_roles": 266007
+}

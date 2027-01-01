@@ -1,0 +1,12 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,cohort_controls,row_local,12,0,12,4,4,0.481553976224151
+D,cohort_controls,weave,12,0,12,4,4,0.48284020449257
+D,cohort_controls,xgboost_row,12,0,12,4,4,0.508240545756886
+D,cohort_controls,lightgbm_row,12,0,12,4,4,0.513641676263227
+D,cohort_controls,balanced,12,0,12,4,4,0.514423207310267
+D,cohort_controls,catboost_row,12,0,12,4,4,0.514869282596582
+D,cohort_controls,catboost_balanced,12,0,12,4,4,0.517486462506514
+D,cohort_controls,cohort,12,0,12,4,4,0.517542018478678
+D,cohort_controls,xgboost_balanced,12,0,12,4,4,0.536075744410142
+D,cohort_controls,global,12,0,12,4,4,0.537498031161415
+D,cohort_controls,lightgbm_balanced,12,0,12,4,4,0.538702035850691

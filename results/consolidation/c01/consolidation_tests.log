@@ -1,0 +1,4 @@
+env/regularization/.venv/Scripts/python -B -X utf8 -m pytest -q -p no:cacheprovider --disable-warnings --tb=short tests -k consolidation --ignore-glob=tests/test_branch*253.py
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed, 6635 deselected, 4 warnings in 20.17s

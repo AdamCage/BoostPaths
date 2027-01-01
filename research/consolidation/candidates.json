@@ -1,0 +1,1125 @@
+{
+  "candidates": [
+    {
+      "id": "symmetric060",
+      "source": "symmetric.SymmetricBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ]
+      ],
+      "models": 3,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "maxbias061",
+      "source": "maxbias.MaxBiasBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          256,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          0
+        ]
+      ],
+      "models": 3,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "compact090",
+      "source": "compact_six.CompactBoostSix",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "adaptive131",
+      "source": "adaptive_table.AdaptiveTableBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": false
+    },
+    {
+      "id": "aligned198",
+      "source": "aligned_routes.AlignedRouteBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "pure231",
+      "source": "lattice_paths.LatticePathBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "axis237",
+      "source": "refit_paths.RefitPathBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "flat245",
+      "source": "angle_paths.model.AnglePath",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": true
+    },
+    {
+      "id": "shared249",
+      "source": "shared_paths.SharedBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": true
+    },
+    {
+      "id": "axis252",
+      "source": "cycle_paths.CycleBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "cycle252",
+      "source": "cycle_paths.CycleBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "local-4",
+      "source": "expression_paths.ExpressionBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          96,
+          24,
+          0
+        ],
+        [
+          96,
+          24,
+          1
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": false
+    },
+    {
+      "id": "strand261",
+      "source": "strand_paths.StrandBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          256,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "weave262",
+      "source": "weave_paths.WeaveBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          256,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": false
+    },
+    {
+      "id": "bare262",
+      "source": "weave_paths.WeaveBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          256,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "principal",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": false
+    },
+    {
+      "id": "axis131",
+      "source": "adaptive_table.AdaptiveTableBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "off198",
+      "source": "aligned_routes.AlignedRouteBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "refit238",
+      "source": "refit_paths.RefitPathBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "common252",
+      "source": "cycle_paths.CycleBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "clip252",
+      "source": "cycle_paths.CycleBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": true
+    },
+    {
+      "id": "tree261",
+      "source": "strand_paths.StrandBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          256,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "control",
+      "eligible": true,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "catboost",
+      "source": "catboost.CatBoostClassifier",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": true,
+      "group": "reference",
+      "eligible": false,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "lightgbm",
+      "source": "lightgbm.LGBMClassifier",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": true,
+      "group": "reference",
+      "eligible": false,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "xgboost",
+      "source": "xgboost.XGBClassifier",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ],
+        [
+          512,
+          50,
+          1
+        ],
+        [
+          512,
+          50,
+          2
+        ],
+        [
+          512,
+          50,
+          3
+        ],
+        [
+          512,
+          50,
+          4
+        ],
+        [
+          512,
+          50,
+          5
+        ]
+      ],
+      "models": 1,
+      "native": true,
+      "group": "reference",
+      "eligible": false,
+      "parity": 0.0,
+      "common": true,
+      "six": true
+    },
+    {
+      "id": "constant",
+      "source": "Jeffreys",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "reference",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "logistic",
+      "source": "sklearn.linear_model.LogisticRegression",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "reference",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "pursuit070",
+      "source": "pursuitpair.PursuitPairBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ]
+      ],
+      "models": "7 paths + optional projection",
+      "native": false,
+      "group": "non-temporal",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "off070",
+      "source": "pursuitpair.PursuitPairBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          512,
+          50,
+          0
+        ]
+      ],
+      "models": "7 paths + optional projection",
+      "native": false,
+      "group": "non-temporal",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "geometry110",
+      "source": "geometry.GeometryBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "paired118",
+      "source": "paired.PairedTableBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "fork165",
+      "source": "fork_table.ForkTableBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "scale212",
+      "source": "scale_paths.ScalePathBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "main230",
+      "source": "main_effects.MainEffectBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          192,
+          50,
+          0
+        ],
+        [
+          768,
+          50,
+          0
+        ]
+      ],
+      "models": 6,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "axis-local",
+      "source": "expression_paths.ExpressionBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          96,
+          24,
+          0
+        ],
+        [
+          96,
+          24,
+          1
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "local-2",
+      "source": "expression_paths.ExpressionBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          96,
+          24,
+          0
+        ],
+        [
+          96,
+          24,
+          1
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    },
+    {
+      "id": "shared-pool",
+      "source": "expression_paths.ExpressionBoost",
+      "revision": "1288387b3f912e870755031c99523b1267759f14",
+      "procedure": "protocol adaptation",
+      "profiles": [
+        [
+          96,
+          24,
+          0
+        ],
+        [
+          96,
+          24,
+          1
+        ]
+      ],
+      "models": 1,
+      "native": false,
+      "group": "pilot",
+      "eligible": false,
+      "parity": 0.0,
+      "common": false,
+      "six": false
+    }
+  ],
+  "grid": [
+    [
+      8,
+      0.05,
+      6.0,
+      128,
+      8,
+      1.0
+    ],
+    [
+      6,
+      0.1,
+      3.0,
+      128,
+      12,
+      0.85
+    ],
+    [
+      4,
+      0.07,
+      6.0,
+      64,
+      10,
+      1.0
+    ],
+    [
+      8,
+      0.09,
+      2.0,
+      128,
+      8,
+      0.85
+    ],
+    [
+      6,
+      0.12,
+      2.0,
+      255,
+      16,
+      0.9
+    ],
+    [
+      3,
+      0.1,
+      1.0,
+      64,
+      8,
+      1.0
+    ]
+  ],
+  "grid_fields": [
+    "depth",
+    "rate",
+    "l2",
+    "bins",
+    "minimum",
+    "fraction"
+  ],
+  "validation": "adapters.py",
+  "seed": 266011,
+  "rule": "decision_rule.yaml",
+  "panel": "panels.json",
+  "version": 1,
+  "python": "3.13.1",
+  "environment": "env/regularization/uv.lock",
+  "max_threads": 1
+}

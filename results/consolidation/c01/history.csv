@@ -1,0 +1,142 @@
+commit,subject,ids,tags,files
+1288387b3f912e870755031c99523b1267759f14,265: profile a cross-fitted match-table slope during tree growth in ProfileBoost,265,v0.95.0,44
+3c0c88fc1466b8e354fd39502f74cc999a0762f3,264: adjust Newton split information for repeated observations in CohortBoost,264,v0.94.0,48
+3648ae506b753d4488cb35d677b57c7b6c7f0dd1,263: test frozen WeaveBoost on nine new grouped and temporal tasks,263,v0.93.0,43
+f93dc8432d8027baf0cc73b9de7fb6afd2b66832,262: Test deferred branches and noise-scaled Newton contrasts in WeaveBoost on 23 binary tasks,262,v0.92.0,42
+9ec0aff4f57137c1aa93495338174cdb778d80c9,261: Estimate cross-group match effects with StrandBoost and test calibrated classification on 23 tasks,261,v0.91.0,47
+24b976ea03f1e29a684d77b9332eeab19dc40d98,260: Calibrate fixed tree paths with CrestBoost and test signed attribution stability on 23 tasks,260,v0.90.0,53
+25f963d39f054897dd6ede0e70436a49bc74398d,259: Select grouped categorical corrections with SieveBoost and audit 23 binary tasks,259,v0.89.0,58
+3f8fdb6cd5dadc0a4ed5a7be4c97c5ade0fcf1fe,258: Test frozen LoomBoost on five CARTE tasks with native categorical rivals and exhaustive field attributions,258,v0.88.0,36
+c13bd1b4acd525070307466e9f9e1dd09b40af1f,257: Couple pair frequency splits to overlapping field histories in LoomBoost,257,v0.87.0,51
+e49f5d492cee1d5ad97a45f11ddbf2d1e266d4ea,256: Smooth field entry in OffsetBoost and certify the sharp sequential gain bound,256,v0.86.0,50
+8c74be36f983fb097fc8d920a91ad86060a939e0,255: Regularize shared Newton splits by field energy and test accuracy and grouped explanations,255,v0.85.0,50
+2e15eb353bcfc90b791eefc225affc59bdf81daf,254: Test node-local arithmetic search in ExpressionBoost against frozen features and matched CPU budgets,254,v0.84.0,253
+b493a4bfb742bfafc1f1f1b138996c100954e229,252: Guard internal splits with a level-wide minimax game under fixed-margin label exchanges,252,v0.83.0,60
+7417cfd60bb780e49f186f71c2f2994f343a2484,251: Test CornerBoost and integrate validation winners under moment-matched class transfers,251,v0.82.0,67
+7bcdcc5f522480c03a983ef75f94cae1574f1c56,250: Derive sharp penalty paths for TemplateBoost and test common splits against four rivals,250,v0.81.0,74
+293f99bd819c988c6f12b4d01c172382d1261c4b,249: Replicate SharedBoost and test common interactions with exact CPU sensitivity,249,v0.80.0,67
+abede9bb7c15b14364a2b5b16b20102f393a5ee8,248: Learn shared thresholds with partially pooled jumps and local two-field exceptions,248,v0.79.0,62
+3575c78d79f1b0824d0ba23b5a7b999167431158,247: Replicate Flat on 24 sources and guard logit pooling against label exchanges,247,v0.78.0,65
+896a2dfb93efa5bb0204f9728cd249c1afbaf22d,246: Benchmark Flat under matched CPU and profile RelayBoost explanations,246,v0.77.0,75
+4a41637789584e0559029fd34a3d588d7853acf2,245: Compare Hessian-orthogonal tree jumps and certify conditional gate selection,245,v0.76.0,72
+03e9c508f89d701613cb3636854a126f1e207f07,244: Extend boosting paths and certify signed Shapley rankings at a fixed baseline,244,v0.75.0,65
+d38456f5edd8fb312b47aef16487ad34a313d426,243: Compete Boolean gates inside Newton trees and derive sharp mass-constrained binary split bounds,243,v0.74.0,52
+de6f5298b7c9f2d1de711429cbf970643482fc9a,242: Weight logit paths through finite ensembles and derive the entropy limit and marginal corrections,242,v0.73.0,42
+313933669fefa2b871c81bd0941cee5a5c16b869,241: Learn paired conditional thresholds and prove sharp bounds on interaction and Shapley sensitivity,241,v0.72.0,37
+9c2baecfb3fad85e199e86f78680e5aa14dafabb,240: Isolate lattice corrections and derive sharp Shapley error bounds for paired references,240,v0.71.0,33
+9db2cd5ee317b074c2129a2088550bf2d9721363,239: Compare anchored and original paths against CPU-funded libraries on 17 external folds,239,v0.70.0,28
+960cab0b35348be578d2599dffb450dd90a74a10,238: Test safeguarded logistic leaf refinements around hierarchical estimates on 108 sources,108 238,v0.69.0,23
+37b7b17e17712bb3005ecc748f24d95e341d5e60,237: Learn separate branch dictionaries below a competitive binary grid split,237,v0.68.0,30
+e82996a5120b2eba23f381ca66bad1aed9cda619,236: Search for testable interaction thresholds across three initial grids,236,v0.67.0,28
+ca0d60e9d12483472543ed21370cc95b6e22df71,235: Test conditional interaction admission on 108 sources and derive a sharp attainability bound,108 235,v0.66.0,29
+b470d4b245c62cad9ec0ffa60c685f1094977f79,234: Test signed interaction proposals inside boosted tree paths at 128 columns,128 234,v0.65.0,26
+156e24e177026dc7cba7abbb8d5a31a3326a08b7,233: Evaluate pure four-child boosting on three published test sets under CPU budgets,233,v0.64.0,26
+e8fb8837236bea34d405771bca6308f3cf2f8c54,232: Isolate the effect of pure four-child updates in locally ordered trees,232,v0.63.0,23
+d85bc6a59afc68a9f198327fa87b4896a43b6e8e,231: Integrate locally ordered splits and pure interactions in LatticePathBoost,231,v0.62.0,33
+27bb47ca5fc5388a3a6ed114423c4f560ee721a5,230: Test a smoothed additive start for one boosting path on 108 tasks,108 230,v0.61.0,28
+bef6aa9a46d813979cfee13027cc785b9df52a1f,229: Recover hidden expert switches after a dominant additive effect,229,v0.60.0,28
+41376730412ca47bbd949bdbe786fb0e8df8daba,"Require a commit, push and published GitHub release for every completed experiment",,,1
+ce7ad23d6f324d075702df6f458dc202f075cd39,Compete conditional splits with ordinary trees throughout CompetingRouteBoost (227-228),227 228,v0.59.0,34
+709ccaac5d1042ec8d6cf0ec031468ec7428f47b,Compare conditional Newton updates at fixed boosting prefixes (226),226,v0.58.0,13
+20346bb959bde2df1c96334c2690042db381b5b6,Learn hidden feature selectors on expert disagreements with SwitchRouteBoost (221-225),221 222 223 224 225,v0.57.0,60
+81d0d89e70ba3bf3aa9e7d508e30fe2a1b22a465,"Evaluate ScalePathBoost, projected effects and branching below interactions (210-220)",210 211 212 213 214 215 216 217 218 219 220,v0.56.0,126
+e60c5c1e0e11f0b45161639e16c0129724327177,Test aligned routes externally and grow interaction supports in GrowingRouteBoost (201-209),201 202 203 204 205 206 207 208 209,v0.55.0,132
+a0bbf1802a29711689db916378e860886147369b,Rank interactions and refine their thresholds with AlignedRouteBoost (188-200),188 189 190 191 192 193 194 195 196 197 198 199 200,v0.54.0,147
+cefc991eaf966303f12623fe19ea71f2e41e1490,Average pruned subtrees and trace their predictions in MixedSubtreeBoost (177-187),177 178 179 180 181 182 183 184 185 186 187,v0.53.0,132
+c31c80fdbc84bf460fef8f14dd09daed32828ff3,Learn distinct multivariate splits in neighboring branches with ForkTableBoost (165-176),165 166 167 168 169 170 171 172 173 174 175 176,v0.52.0,141
+4797b413b0adefa4f42ff1323fab296f5ed533b3,Allow parent-specific bivariate splits in DuoTableBoost (157-164),157 158 159 160 161 162 163 164,v0.51.0,89
+54943425bf17ce66027f1de10daa47bc9ae2caa4,Evaluate ConcentratedTableBoost externally and certify compressed explanations (143-156),143 144 145 146 147 148 149 150 151 152 153 154 155 156,v0.50.0,180
+a1e784ddcc3bd301842bf5ac4b0039ebe22bdc31,Validate adaptive splits and concentrate feature contributions (127-142),127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142,v0.49.0,184
+6149fe5fdb5376cb3075b49d7517e3c49675ca55,Search pairs of split conditions jointly with PairedTableBoost (115-126),115 116 117 118 119 120 121 122 123 124 125 126,v0.48.0,146
+e4d4f82b22ef0a107338c0acb58d432bc6a97fb7,"Evaluate tail averaging, local corrections and multivariate GeometryBoost splits (096-114)",096 097 098 099 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114,v0.47.0,221
+7e3f3784cab03a98e54c9a8a09ca4dd1f87834a3,Add CompactBoostSix and audit exact grouped logit attributions (085-095),085 086 087 088 089 090 091 092 093 094 095,v0.46.0,132
+dc9cc4fe203bcac1b3059e7ff43d0688fb9f5774,Introduce intermittent two-coefficient searches in PulseBoost (076-084),076 077 078 079 080 081 082 083 084,v0.45.0,95
+852d9c1469d2bd613a89f77a22ee6dd5d1379e86,Compare geometric alternatives with tree updates in PathContrastBoost (071-075),071 072 073 074 075,v0.44.0,92
+82e92e0291c435b2b6b78aad8bb20c65346813c0,Evaluate adaptive feature-pair rechecks in small-sample boosting (062-070),062 063 064 065 066 067 068 069 070,v0.43.0,1043
+062eb8c9df727ad5f7f4643dbc7d24247ebd6deb,Evaluate joint permutation correction of maximum split scores on new small-sample tasks (061),061,v0.42.0,42
+dc0378802ba2ba96e6cd270e6bb0b39e4930a5d8,"Freeze joint permutation shrinkage, paired data loaders and comparison engines before fitting (061)",061,,8
+f5963bb645d4238a96c609aa1c60f3df52a30830,"Fix the maximum-bias hypothesis, twelve data sources and paired comparisons before evaluation (061 plan)",061,,5
+e9ce320565896e77ba3c16990d00336572539be3,Evaluate adaptive split budgets and trajectory regularization for small-sample boosting (060),060,v0.41.0,260
+d8fae014198e569040dd68402a1326168521241d,Review studies 001-058 and evaluate individual boosting phases and local regularization (059),001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020 021 022 023 024 025 026 027 028 029 030 031 032 033 034 035 036 037 038 039 040 041 042 043 044 045 046 047 048 049 050 051 052 053 054 055 056 057 058 059,v0.40.0,283
+11e94e34a32baa71d3157efe5402839b2780f138,"Publish the conditional split study, reproducible draft and revised research plan (058)",058,v0.39.0,15
+637114e8a47e7ad151d7b496e0f684c0d353ac28,Derive the finite-shift ordering and check 72 conditional split designs (058),058,,12
+2551d374d7aa717c850e1a27b720675f435e64b3,"Pair direct gradients, Gaussian projections and the original split kernel (058)",058,,1
+cdd475614bbf9d52cfe075311852fe0ce825cf16,Fix a conditional test of Gaussian split geometry and its risk signs (058 plan),058,,4
+dd93fe5754239cb6b8d419641e0bb6ec28fe7adb,Evaluate the balance adjustment and stop this version before external testing (057),057,v0.38.0,18
+a17efc55d089cbb993cca55ca53c8a6cc0695068,Pair all adjusted and original searches before drawing the new series (057),057,,1
+fc55edd568345fc86d4b4f1ede959661571878d4,Fix one balance-dependent adjustment on a fresh simulation series (057 plan),057,,4
+e3b5f6ad65c8029410f3de654592b811751e7e24,"Measure shared split noise, duplicate invariance and rare-event failures in 384 histories (056)",056,v0.37.0,27
+1980aa369966e488f2889c16607c5f5d3c88037b,Pin paired conditional-risk evaluation and stock controls before simulation (056),056,,4
+4ee08bf68bbd3024c4a0173eff74c2c10fc3411e,"Fix the risk comparison, near-best split rule and simulation decision gate (056 plan)",056,,7
+79cc1479a648b502e1d5a4ab7d7a008c6cca9c55,Trace every CPU split score and isolate repetition from selection with paired controls (055),055,v0.36.0,29
+09b640e643371b057ba49785b7c396c46f9fa0d9,"Specify fixed-state audit, matched repeats and isolated split interventions (055 plan)",055,,13
+d118bdbe427f335373c87db19ccaf5fcb8be07fc,Audit boosting baselines and selection variance at a budget of 128 labels (054),054 128,v0.35.0,27
+ab49c689efcefdc2d36d6a33e2f1caa2e7cec75b,"Pin paired runs, longer prefix grids and nested variance estimates before fitting (054)",054,,5
+48a265d06560fc171ce1333672ebf4f823d3a976,Archive the 001–053 scientific review and freeze the 128-label design (054 plan),001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020 021 022 023 024 025 026 027 028 029 030 031 032 033 034 035 036 037 038 039 040 041 042 043 044 045 046 047 048 049 050 051 052 053 054 128,,37
+8ffdce3a616db13a688113968067c52235c32e9e,Test native split costs on 16 real credit windows and compare four boosting engines (053),053,v0.34.0,24
+700cd6d6a195e40184b9ee0a23b9717cf7942757,Measure four-period stability on 144 paired histories and four train sizes (052),052 144,v0.33.0,17
+e30fb89c5e4cb9217359af5b2dcb016d0d8749ee,Penalize incremental curvature at native LightGBM thresholds and audit the winners (051),051,v0.32.0,20
+ffdbea9d0f4f45fa0e0b9742fc316e7586f9068e,"Fix stability gates, four engines and paired calendars before the main trials (051–053)",051 052 053,,5
+796f3ac84f149f9275aa65a529079deb666df42c,Evaluate absolute and relative loss warnings before labels arrive and ship the offline explorer (050),050,v0.31.0,21
+e77356fe67ae3a0fe594a7835060ff3b10f23ac8,Publish 960 pairs of pre-outcome predictions for relative and absolute loss changes (050),050,,6
+d178d496d5861b98120b3a5b3fb400a19dcb0c63,Decompose label variance and replay the original small-sample gain under 10000 redraws (049),049,v0.30.0,21
+7521de3b360dc1715997f70f5d4f970ca40a68c2,Test the small-sample trajectory effect in a paired sixteen-cell replication (048),048,v0.29.0,18
+90dc8501419f323f998c6787cc3b9e987972fa39,Plan a separate conditional replay of the original 047 observation after the independent replication (049),047 049,,1
+102537d6d90c01f06e21d57716ab37b12d057563,Preregister a path-dependent risk estimate on an independent small-sample panel (050 plan),050,,1
+257017020c8c42cc108584bd91eac369a2b47bdb,Publish 13824 forecasts across sixteen nested designs before outcome generation (048),048,,2
+d663a51e5ca717eb6958eaa56bebe2cfe9a6d706,"Separate model fitting, feature-only forecasting and outcome assessment (048)",048,,4
+497e584ec5335bd87e7bf3bbb5a85810dac4ff62,Preregister independent sample factors and conditional label-noise decomposition (048–049 plans),048 049,,2
+d86c5f79473fa9726a268645971d669f1c9954e0,Test stability and trajectory warning signals on nested historical sample sizes (047),047,v0.28.0,19
+68bc062f799ab9ad0ceda097062e3367605f0706,Seal 2304 paired small-sample forecasts before generating evaluation outcomes (047),047,,3
+8f956367432675807029c0e574a816a5253c14f6,Preregister paired small-data experiments and blind forecasts at four sample sizes (047 plan),047,,4
+f53bd398f444ac5aabef6427c5cad778f2a6b741,Measure stability and calibration on dated SBA 504 issuance cohorts (046),046,v0.27.0,16
+992fe429a6471c568046c0ccbe91eeb602909b7e,"Enforce the prespecified 66-month lag, document calendar correction and flag sparse outcomes before model evaluation (046 data)",046,,3
+58aeec63de2feaf57c842ae21dc53a25573a7c5e,Score the sealed forecasts against five predeclared controls (045),045,v0.26.0,20
+5aab64d9f7ff3a2282fe19c3479013966420680a,Seal 672 feature-only deterioration forecasts and both model fingerprints before outcome scoring (045),045,,7
+379bf699146e2e8f74b3888dd3988c52bdd1734f,Test prespecified selection before the new cohort arrives (044),044,v0.25.0,16
+956d60b66bc3686a2a167a2a50fce9db0500776a,"Separate within-period optimism, calibration and covariate drift (043)",043,v0.24.0,17
+9ecd891bae890c8960bcddce78f3b961e3b9d020,Identify constant-score failures and test aligned initial logits (042),042,v0.23.0,14
+36e06642bce5f09cb3ebb5d2f121398f8455bdc8,Freeze pilot-based sample sizes and retain the conditional model selection test (043–045 pilot),043 044 045,,4
+1e6e43e6e458bd4ad03ff500aeb27b3c7547b632,"Lock new SBA 504 portfolio, borrower exclusions and release-time evaluation before label counts (046 plan)",046,,2
+d695bee09890dc6e4f8d93bef0806832f0f61f45,"Fix calibration, pre-test selection and blinded deterioration prediction before simulation (043–045 plan)",043 044 045,,4
+4e5f201cc6ab7a223cd52ec239286993e4a79949,"Prespecify first-tree, initialization and constant-prediction audit (042 plan)",042,,1
+2371d2e0462b0c6134ecf9decbbd7d4af1b8669a,"Archive the 036–041 review, verified diagnostics and early warning research agenda",036 037 038 039 040 041,,6
+370f7b8da4eca42060b13b1c281c5465485d43a0,Compare four-period stability on dated consumer and small-business loan cohorts (041),041,v0.22.0,32
+4cff1b65f6b4feac432056cb38bc58a22f1999fb,Test four-period stability when suppressing noise in split penalties (040),040,v0.21.0,11
+8b2214bc304112c68f08f019148e2ed31252bd34,"Fix two dated lending panels, label maturity, rolling windows and comparisons (041 plan)",041,,7
+e302095bd9b7021f4f4c68a940b9013d3bbd3b69,Test the curvature objective against tuned LightGBM and a zero-center control (039),039,v0.20.0,14
+d6990dcfa938e3982f3842b5e6b3b402e2b82aa3,Compare out-of-history forecasts and diagnose sensitivity to a constant first tree (038),038,v0.19.0,16
+d32531e193a2baa9c24248bed5514c5d1c5a96ae,"Separate population difficulty and additional model loss under feature, conditional and prior shifts (037)",037,v0.18.0,11
+b7996e468cea79158cb89a8b1094d50607eaa2f6,Measure training optimism and four-period stability in matched credit simulations (036),036,v0.17.0,18
+60875d52a8a0e3f3d520002f8742896f251a66aa,"Prespecify four-period credit stability simulations, matching and interventions (036–040)",036 037 038 039 040,,7
+3ce58107c824bb7b4b1f559d390cfe9651efec83,Cross both profile regimes on 42 tasks and synthesize the shuffle evidence (035),035,v0.16.0,14
+4bb46ee7f47118a95c1635b83b089460113aa3e5,Specify both settings on both task panels before completing the comparison (035 plan),035,,1
+821fd5f24bbaf371d755c023557e48aa516e6d5a,Compare one permutation to the mean of 16 and 64 rectified split charges (034),034,v0.15.0,12
+86626c6ab9879c00a16e84f02789abd0699bac2c,Fix a direct test of one permutation versus averaged split charges (034 plan),034,,1
+3aaf59a6ca5189794c7246535ee6c69008bdeb4f,Check tuned models and randomized split decisions on 20 new tasks (033),033,v0.14.0,18
+7cb896eb8142cd82945b38d570517af784cdc6f2,Separate randomized split selection from changes in mean penalty (032),032,v0.13.0,17
+5399c49921aeb84dafe390077c34b2ffb893442a,Compare shuffled updates to history-free noise at matched decision change rates (031),031,v0.12.0,19
+3af8cd67e4c5be4932e0302fd023a197f4184fc3,Separate sensitivity to retuning and new splits in the original UCI panel (030),030,v0.11.0,11
+77b09192140f70fbefa41500e58618dd5f6bf25e,"Decompose the original result across final fits, matched centers and settings (029)",029,v0.10.0,16
+31b143e17009124d88d008e00026ababdb4560e7,Fix the expected-penalty comparison and the independent 20-task validation plan (032–033),032 033,,5
+5b26def55d3e55ec32c03777e8fbdea166cc23b4,Fix the state-matched calibration and noise controls before simulation (031 plan),031,,1
+e2e56797360ec310f91e1767a73ea9f5b153d701,Prespecify fixed-profile decomposition and retuning checks for the shuffle result (029–030),029 030,,2
+0faf5b48d681bfc7eb700622e16afc462f5ec280,Evaluate split priorities in nested validation on 22 held-out tasks (028),028,v0.9.0,11
+e054aed6868148b91f3ca18b2bf8106bf5d319ea,"Freeze the nested resampling, fitting and task-level audit code for 028",028,,3
+7b361cf76698da9a3f3d714e66258dc68b8529e9,Compare two growth queues with matched leaf budgets (027),027,v0.8.0,15
+34693af3883e9f12ba50e0dcabc2d36e5da0cafc,Penalize increases in curvature during split search and audit alternative decisions (026),026,v0.7.0,20
+792eb0f4a36ae173d4017c564dfe0c0342ea34e2,Separate row history from shrinkage and shuffled updates (025),025,v0.6.0,11
+4b9da0dbcbc9c8752340174b6562bee0f34da42a,Evaluate the curvature objective against tuned LightGBM (024),024,v0.5.0,11
+1e6c3ace4cc71d65bafedb798eaaad534c200d61,Test the paired size by depth interaction across nested samples (023),023,v0.4.0,9
+a27feb46f5a0d9767a07787264d4252cf17e04c1,Pin 22 new UCI tasks and nested validation before external model comparisons (028 plan),028,,4
+4b50330b061d09572ea40fb6661bdaabadfe05da,Document how to handle fewer than 100 realized trees after a failed length check,100,,1
+3641299267a8eb29a71afc6ba376838b3f8e1f79,Compare curvature with the validation winner in fresh histories (022),022,v0.3.0,9
+4c477ddd69f412fea2bf3521ef253cbd6d670946,Test lower curvature in training-loss matched pairs (021),021,v0.2.0,9
+38e122abe38012d4d753e93db3bae76eaf00acd4,"Fix the split-priority algorithm, controls and growth comparison (026–027)",026 027,,2
+0211d43a8aa5e2809286a436450362f4306bfae6,Prespecify paired model selection and the sample-size interaction (021–023),021 022 023,,3
+ea3dc2f6a8614c13e99ce8a89a8be0320ee07d8e,Prespecify the LightGBM intervention and its paired controls (024–025),024 025,,2
+d422abf1776baf64abab791d83ab69f5671aa1b1,"Archive the internal review of 001–020, numerical checks and leaf-wise agenda",001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020,,3
+8bd681be05ddf46817cf0a0d992d0718c2fb0cd0,Evaluate transfer from observed outcomes across two credit-limit expansions (018–020),018 019 020,,63
+e501e6d919ab11ebc8a90c9ac6184f6af6c12468,"Study credit-limit expansion, matched ratio paths and independent tree-order replication (015–017)",015 016 017,,50
+e4e3ace91bf14b461da64034958f97bf3f2db95d,Evaluate excess path length under localized label noise and limited calibration data (013–014),013 014,,37
+4baa72e9df4097bea9e03ef0eff15d39bc60df32,"Publish BoostPaths experiments 001–012 on boosting trajectories, stability and regularization",001 002 003 004 005 006 007 008 009 010 011 012,v0.1.0,559

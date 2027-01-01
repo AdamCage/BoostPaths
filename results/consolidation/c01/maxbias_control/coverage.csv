@@ -1,0 +1,5 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,maxbias_control,fb061_3,31,0,31,11,11,0.365722953326135
+D,maxbias_control,fb061_1,31,0,31,11,11,0.366650909663161
+D,maxbias_control,max061_3,31,0,31,11,11,0.367204420290639
+D,maxbias_control,max061_1,31,0,31,11,11,0.367449594635801

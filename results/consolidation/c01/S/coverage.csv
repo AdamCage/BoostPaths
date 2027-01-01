@@ -1,0 +1,7 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+S,budget,weave262,10,0,10,8,7,0.446020166723207
+S,budget,lightgbm,10,0,10,8,7,0.486503596558193
+S,budget,xgboost,10,0,10,8,7,0.503115412024847
+S,budget,catboost,10,0,10,8,7,0.505046774076284
+S,budget,logistic,10,0,10,8,7,0.55274363691637
+S,budget,constant,10,0,10,8,7,0.61562844940951

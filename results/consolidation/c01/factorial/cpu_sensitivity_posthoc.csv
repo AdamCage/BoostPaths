@@ -1,0 +1,2 @@
+panel,contrast,subset,families,tasks,folds,failed_a,failed_b,mean,median,low,high,wins,ties,losses,sign_p,best_family,best,worst_family,worst,without1_low,without1_low_omit,without1_high,without1_high_omit,without2_low,without2_low_omit,without2_high,without2_high_omit
+D,B-A,cpu_close,22,22,36,0,0,-0.000169247606982428,2.94262274412593e-05,-0.0016856472323854,0.00126367514609764,11,0,11,1,gas,-0.0107452432155261,whisky,0.00855850450687623,-0.000584854850499507,whisky,0.000334371231519652,gas,-0.000884659682627432,parkinson|whisky,0.000596174643975186,gas|south_german

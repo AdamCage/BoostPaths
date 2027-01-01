@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "boostpaths"
-version = "0.1.0"
-description = "Local instability diagnostics from gradient boosting trajectories"
+version = "0.2.0"
+description = "Binary gradient boosting and diagnostics of boosting trajectories"
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "numpy==2.3.2",
@@ -13,6 +13,8 @@ dependencies = [
   "scipy==1.15.2",
   "scikit-learn==1.8.0",
   "matplotlib==3.10.8",
+  "numba==0.67.0",
+  "threadpoolctl>=3.1,<4",
 ]
 
 [dependency-groups]

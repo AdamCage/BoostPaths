@@ -1,0 +1,11 @@
+panel,task,family,fold,temporal,fields,categorical,train,validation,query,train_positive,train_prevalence,train_groups,train_units,max_rows_per_unit,largest_vocabulary,total_codes,missing_fields,missing_cells
+S,appfee,appfee,0,False,3,1,1943,487,1214,129,0.06639217704580545,1906,1943,1,25,25,0,0
+S,appfee,appfee,1,False,3,1,1941,487,1216,129,0.06646058732612056,1903,1941,1,25,25,0,0
+S,appfee,appfee,2,False,3,1,1944,486,1214,130,0.0668724279835391,1905,1944,1,25,25,0,0
+S,metglass,materials_250,0,False,6,0,734,184,218,529,0.720708446866485,169,734,1,0,0,0,0
+S,zmetal,materials_250,0,False,8,0,621,151,201,311,0.500805152979066,584,621,1,0,0,0,0
+S,consolejp,consolejp,0,True,4,3,2687,1286,1151,1096,0.40788983997022704,1283,2687,1,15,35,0,0
+S,harstairs,harstairs,0,False,24,0,1625,434,891,848,0.5218461538461538,17,1625,1,0,0,0,0
+S,roommove,roommove,0,False,16,0,1274,601,1303,711,0.5580847723704867,106,1274,1,0,0,0,0
+S,rfclutter,rfclutter,0,False,21,0,3360,1120,1120,1680,0.5,336,3360,1,0,0,0,0
+S,vestibule,vestibule,0,False,10,0,1034,540,569,375,0.36266924564796904,6,1034,1,0,0,0,0

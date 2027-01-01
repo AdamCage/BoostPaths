@@ -1,0 +1,63 @@
+historical_tests 6437 passed, 198 skipped, 34 warnings in 1216.68s (0:20:16)
+arrow 1 passed in 6.57s
+lgb-path 17 passed in 2.37s
+trace-lgb 22 passed in 5.27s
+optins 6 passed, 2 warnings in 37.74s
+cache_checks 152 passed, 4 warnings in 453.09s (0:07:33)
+
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 36%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 72%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssss                   [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_angle_data245.py:91: Requires the two local UCI archives
+SKIPPED [1] tests\test_angle_data245.py:115: Requires the two local UCI archives
+SKIPPED [1] tests\test_angle_data245.py:139: Requires the two local UCI archives
+SKIPPED [1] tests\test_angle_paired245.py:144: Needs the original UCI archives and transfer registration
+SKIPPED [4] tests\test_angle_runner245.py:76: Requires full local datasets
+SKIPPED [6] tests\test_block107_panel.py:104: needs six public files
+SKIPPED [1] tests\test_canopy243_data.py:35: Needs the three cached archives
+SKIPPED [1] tests\test_canopy243_data.py:69: Needs the Cook archive
+SKIPPED [1] tests\test_capped_mot246.py:74: Requires the original DfT archive
+SKIPPED [3] tests\test_capped_runner246.py:12: Requires prepared source panels
+SKIPPED [1] tests\test_carte258_prepare.py:87: could not import 'pyarrow': No module named 'pyarrow'
+SKIPPED [11] tests\test_common_runner250.py:114: Needs local arrays and records
+SKIPPED [17] tests\test_confirm143_a.py:89: Public archive audit
+SKIPPED [17] tests\test_confirm143_b.py:112: requires public CSVs
+SKIPPED [9] tests\test_corner_runner251.py:114: Needs local arrays and records
+SKIPPED [1] tests\test_external074_panel.py:72: needs public CSVs
+SKIPPED [4] tests\test_external161_first.py:67: Set BOOSTPATHS_161_AUDIT=1 for the external source audit
+SKIPPED [1] tests\test_external161_first.py:105: Set BOOSTPATHS_161_AUDIT=1 for the external source audit
+SKIPPED [10] tests\test_gate_runner252.py:107: Needs local arrays and records
+SKIPPED [3] tests\test_guarded_runner247.py:96: Needs local arrays
+SKIPPED [1] tests\test_holdout088_panel.py:98: needs public files
+SKIPPED [1] tests\test_holdout100_panel.py:124: requires public data
+SKIPPED [24] tests\test_holdout118_panel.py:180: requires public CSVs
+SKIPPED [20] tests\test_holdout131_panel.py:175: requires public CSVs
+SKIPPED [2] tests\test_horizon_runner244.py:104: requires source data
+SKIPPED [1] tests\test_hybrid071_data.py:102: opt-in public data replay
+SKIPPED [3] tests\test_label_budget.py:49: Requires the build from 051
+SKIPPED [1] tests\test_large092_panel.py:68: needs four public sources
+SKIPPED [1] tests\test_large102_panel.py:84: needs six public files
+SKIPPED [1] tests\test_penalty_native.py:23: requires BoostPaths ABI 1
+SKIPPED [9] tests\test_penalty_native.py:32: requires BoostPaths ABI 1
+SKIPPED [1] tests\test_penalty_native.py:42: requires BoostPaths ABI 1
+SKIPPED [1] tests\test_penalty_native.py:50: requires BoostPaths ABI 1
+SKIPPED [1] tests\test_penalty_oracle.py:37: Requires native BoostPaths ABI 1
+SKIPPED [1] tests\test_penalty_oracle.py:60: Requires native BoostPaths ABI 1
+SKIPPED [3] tests\test_pooled_runner248.py:92: Needs local arrays
+SKIPPED [9] tests\test_shared_runner249.py:102: Needs local arrays and records
+SKIPPED [1] tests\test_sparse072_panel.py:70: needs local public caches
+SKIPPED [1] tests\test_trace_decisions.py:35: Missing trace ABI 1
+SKIPPED [1] tests\test_trace_decisions.py:66: Missing trace ABI 1
+SKIPPED [1] tests\test_trace_decisions.py:78: Missing trace ABI 1
+SKIPPED [1] tests\test_trace_decisions.py:92: Missing trace ABI 1
+SKIPPED [1] tests\test_trace_oracle.py:44: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [3] tests\test_trace_oracle.py:63: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [1] tests\test_trace_oracle.py:82: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [1] tests\test_trace_oracle.py:96: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [1] tests\test_trace_oracle.py:107: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [9] tests\test_trace_oracle.py:120: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [1] tests\test_trace_oracle.py:155: Build native/trace_build.py, set PYTHONPATH=outputs/trace-lgb
+SKIPPED [1] tests\test_trace_study.py:53: Missing trace ABI 1
+SKIPPED [1] tests\test_validation078_panel.py:88: needs public files
+198 skipped in 6.32s

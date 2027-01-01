@@ -1,0 +1,13 @@
+panel,mode,method,folds,failures,common_folds,common_tasks,common_families,common_loss
+D,factorial,F,99,0,99,35,34,0.380919633042951
+D,factorial,H,99,0,99,35,34,0.380987795046415
+D,factorial,G,99,0,99,35,34,0.381054004441567
+D,factorial,D,99,0,99,35,34,0.381350837839534
+D,factorial,E,99,0,99,35,34,0.381608121433401
+D,factorial,B,99,0,99,35,34,0.381632343068193
+D,factorial,B_cpu,99,0,99,35,34,0.381632343068193
+D,factorial,C,99,0,99,35,34,0.381832942984839
+D,factorial,A,99,0,99,35,34,0.382146872187917
+D,factorial,A_cpu,99,0,99,35,34,0.382146872187917
+D,factorial,A_nodes,99,0,99,35,34,0.382349094944511
+D,factorial,B_nodes,99,0,99,35,34,0.383459866801225
