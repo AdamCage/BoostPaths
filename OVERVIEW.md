@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 261. StrandBoost learns from matches across groups
+
+[Technical report](output/pdf/StrandBoost.pdf) · [Estimator](src/boostpaths/strand_paths) · [Proofs](research/strand261/theory.md) · [Prior work](research/strand261/related.md) · [Results](results/261/summary.csv) · [Reproduction and API](research/strand261/reproduce.md)
+
+StrandBoost won on 14 of 23 development tasks against calibrated CatBoost, 19 against LightGBM and 20 against XGBoost by log loss. The latter two comparisons passed the predictive criterion after Holm adjustment. CatBoost retained the lowest mean loss at 0.346716 versus 0.347114 for StrandBoost. The joint criterion for predictions and explanations failed.
+
+The method estimates shared effects using only matches across groups. Accounting for correlations between partitions reduced the mean number of active tables from 114 to 30 and improved on the diagonal control in 17 tasks. Table and tree contributions give exact raw-field Shapley values. Independent refitting reproduced all 276 new evaluations.
+
+~~~powershell
+python -BS research/strand261/verify.py
+~~~
+
 ## 260. CrestBoost learns where to stop in a fixed ensemble
 
 [Technical report](output/pdf/CrestBoost.pdf) · [Estimator](src/boostpaths/crest_paths) · [Proofs](research/crest260/theory.md) · [Scale analysis](research/crest260/scale.md) · [Prior work](research/crest260/related.md) · [Results](results/260/summary.csv) · [Reproduction and API](research/crest260/reproduce.md)
