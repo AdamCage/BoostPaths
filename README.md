@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 264. CohortBoost и повторные измерения
+
+[Результаты](research/264.md) · [PDF](output/pdf/CohortBoost.pdf) · [Модель](src/boostpaths/cohort_paths) · [Теория](research/cohort264/theory.md) · [Протокол](research/cohort264/plan.md) · [Воспроизведение и API](research/cohort264/reproduce.md)
+
+CohortBoost выравнивает суммарный вес каждого объекта и оценивает, сколько независимой информации даёт каждый порог дерева. На девяти уже известных задачах средняя Log Loss снизилась с 0,494619 у WeaveBoost до 0,477169. С теми же весами CatBoost получил 0,467280, LightGBM 0,487352 и XGBoost 0,492747. На Mice поправка сократила разрыв с CatBoost на 68 %. На Musk основной выигрыш дало перевзвешивание.
+
+На четырёх задачах с повторами CohortBoost опередил три библиотеки по компактности и устойчивости объяснений в среднем. На всех девяти устойчивее оказался CatBoost, а компактнее XGBoost. Оба критерия протокола не выполнены. Повторное обучение воспроизвело 96 оценок и 30 новых проверок объяснений.
+
+~~~powershell
+python -BS research/cohort264/verify.py
+~~~
+
 ## 263. Перенос WeaveBoost на девять новых задач
 
 [Результаты](research/263.md) · [PDF](output/pdf/ExternalTransfer.pdf) · [Протокол](research/external263/plan.md) · [Источники](research/external263/data.md) · [Воспроизведение](research/external263/reproduce.md)

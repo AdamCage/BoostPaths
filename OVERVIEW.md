@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 264. CohortBoost for repeated observations
+
+[Technical report](output/pdf/CohortBoost.pdf) · [Model](src/boostpaths/cohort_paths) · [Theory](research/cohort264/theory.md) · [Prior work](research/cohort264/related.md) · [Results](results/264/summary.csv) · [Reproduction and API](research/cohort264/reproduce.md)
+
+CohortBoost balances subject weights and adjusts the information in each candidate split for repeated observations. On the nine development tasks from study 263, mean log loss fell from 0.494619 for WeaveBoost to 0.477169. With matched weights, CatBoost reached 0.467280, LightGBM 0.487352 and XGBoost 0.492747. The local adjustment closed 68% of the gap to CatBoost on Mice. Subject weighting accounted for most of the gain on Musk.
+
+CohortBoost had more compact and more stable attributions on average than the three libraries on the four repeated-measurement tasks. Across all nine, CatBoost had more stable leading fields and XGBoost needed a smaller fraction of fields. Both prespecified criteria failed. Refitting reproduced all 96 new scores and 30 new attribution audits.
+
+~~~powershell
+python -BS research/cohort264/verify.py
+~~~
+
 ## 263. WeaveBoost on nine new sources
 
 [Technical report](output/pdf/ExternalTransfer.pdf) · [Scoring units](research/external263/estimands.md) · [Prior work](research/external263/related.md) · [Results](results/263/summary.csv) · [Reproduction](research/external263/reproduce.md)
