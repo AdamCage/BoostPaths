@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 262. WeaveBoost lets branches wait and share a jump
+
+[Technical report](output/pdf/WeaveBoost.pdf) · [Estimator](src/boostpaths/weave_paths) · [Proofs](research/weave262/theory.md) · [Prior work](research/weave262/related.md) · [Results](results/262/summary.csv) · [Reproduction and API](research/weave262/reproduce.md)
+
+WeaveBoost lets a branch skip a threshold and rejoin later. In deep trees the learner penalizes the length of the vector of differences between local Newton jumps. Five histogram sums per threshold suffice. The theory gives an exact level optimizer and a bound on false contrast energy for fixed candidates above a specified penalty strength. The tuned ensemble uses a weaker penalty.
+
+Mean log loss on 23 familiar binary tasks was 0.346541 versus 0.346716 for CatBoost, 0.351717 for LightGBM and 0.357448 for XGBoost. WeaveBoost won 12, 19 and 20 tasks respectively. Predictive criteria passed against LightGBM and XGBoost. The lead over CatBoost reverses without Whisky. The joint predictive and explanation criterion remains unmet. Independent refitting reproduced all 276 evaluations.
+
+~~~powershell
+python -BS research/weave262/verify.py
+~~~
+
 ## 261. StrandBoost learns from matches across groups
 
 [Technical report](output/pdf/StrandBoost.pdf) · [Estimator](src/boostpaths/strand_paths) · [Proofs](research/strand261/theory.md) · [Prior work](research/strand261/related.md) · [Results](results/261/summary.csv) · [Reproduction and API](research/strand261/reproduce.md)
