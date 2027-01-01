@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 257. LoomBoost и парные частоты категорий
+
+[Результаты](research/257.md) · [PDF](output/pdf/LoomBoost.pdf) · [Теория](research/loom257/theory.md) · [Алгоритм](src/boostpaths/loom_paths/model.py) · [Вклады Шепли](src/boostpaths/loom_paths/explain.py) · [Пример и воспроизведение](research/loom257/reproduce.md)
+
+LoomBoost использует встречаемость пар категорий и учитывает историю обоих исходных полей. Для пересекающихся групп доказана та же точная нижняя граница 99,0347 % совместного выигрыша при фиксированных кандидатах. Вклады исходных полей рассчитываются по всем четырём сочетаниям значений объекта и опоры.
+
+На четвёртом повторе 18 знакомых задач у LoomBoost **15 побед над XGBoost** по средней Log Loss шести настроек, p после Холма 0,03015. Средняя потеря 0,294060 против 0,296197, 0,298257 и 0,298728 у числовых CatBoost, LightGBM и XGBoost. Лучший средний результат у нативного CatBoost, 0,293118. Общий критерий не выполнен. На пяти задачах с парами их польза чувствительна к включению Amazon.
+
+~~~powershell
+python -BS research/loom257/verify.py
+~~~
+
 ## 256. OffsetBoost и цена последовательного выбора
 
 [Результаты](research/256.md) · [PDF](output/pdf/OffsetBoost.pdf) · [Точная константа](research/offset256/constant.md) · [Модель](src/boostpaths/offset_paths/model.py) · [Ансамбль](src/boostpaths/offset_paths/ensemble.py) · [Пример и воспроизведение](research/offset256/reproduce.md)
@@ -822,6 +834,8 @@ PairBoost совместно выбирает два порога и может 
 ![Доля найденных нестабильных объектов](results/001/retrieval.png)
 
 ## Карта проекта
+
+Исследование [257](research/257.md) проверяет частоты пар категорий и историю пересекающихся полей. [План](research/loom257/plan.md) · [Сводки](results/257/summary.csv) · [Проверка](research/loom257/reproduce.md).
 
 Исследование [256](research/256.md) проверяет положительную начальную норму и кодирование категорий. [План](research/offset256/plan.md) · [Сводки](results/256/summary.csv) · [Проверка](research/offset256/reproduce.md).
 

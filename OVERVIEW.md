@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 257. LoomBoost and overlapping field penalties
+
+[English report](output/pdf/LoomBoost.pdf) · [Proof](research/loom257/theory.md) · [Prior work](research/loom257/related.md) · [Estimator](src/boostpaths/loom_paths/model.py) · [Field attribution](src/boostpaths/loom_paths/explain.py) · [Replication](research/loom257/reproduce.md)
+
+LoomBoost uses pair frequencies and charges a split to both underlying fields. The sharp sequential guarantee extends to overlapping groups for fixed quadratic offers. A four-way traversal computes exact Shapley values for the original fields.
+
+On the fourth repeat of 18 familiar binary tasks, LoomBoost beat XGBoost on 15 tasks with Holm-adjusted p = 0.03015. Mean log loss was 0.294060 versus 0.296197 for numeric CatBoost, 0.298257 for LightGBM and 0.298728 for XGBoost. Native CatBoost reached 0.293118. The joint criterion failed. Only five tasks used pairs and their mean effect reversed when Amazon was removed.
+
+~~~powershell
+python -BS research/loom257/verify.py
+~~~
+
 ## 256. OffsetBoost and the cost of sequential decisions
 
 [English report](output/pdf/OffsetBoost.pdf) · [Theory](research/offset256/theory.md) · [Sharp constant](research/offset256/constant.md) · [Literature](research/offset256/related.md) · [Estimator](src/boostpaths/offset_paths/model.py) · [Ensemble](src/boostpaths/offset_paths/ensemble.py) · [Replication](research/offset256/reproduce.md)
