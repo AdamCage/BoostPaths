@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 255. EnergyBoost and the cost of field reuse
+
+[English report](output/pdf/EnergyBoost.pdf) · [Theory](research/energy255/theory.md) · [Prior work](research/energy255/related.md) · [Estimator](src/boostpaths/energy_paths/model.py) · [Six-model predictor](src/boostpaths/energy_paths/ensemble.py) · [Paired results](results/255/paired.csv) · [Replication](research/energy255/reproduce.md)
+
+EnergyBoost charges the increase in the norm of past and proposed Newton jumps for an original field. The profile selects a common threshold and scales all eligible jumps on a level. The accompanying proof gives sharp sequential bounds for a fixed list of local quadratic problems.
+
+On the second repeat of 18 binary TabArena tasks, the six-configuration average required 34.61% of fields for 90% of attribution mass, compared with 45.92% for CatBoost. Mean log loss was 0.296078 versus 0.295088 for CatBoost, 0.296833 for LightGBM and 0.297602 for XGBoost. The joint criterion failed. Removing the penalty gave 0.294518. [CatBoost with native categories](results/255/native.csv) reached 0.292530. A separate [retrospective audit](results/255/transfer_summary.csv) covers 78 exposed tasks.
+
+```powershell
+python -BS research/energy255/verify.py
+```
+
 ## 254. ExpressionBoost and node-local arithmetic
 
 [Interactive results](results/254/Review.html) · [Report](research/254.md) · [PDF](output/pdf/ExpressionBoost.pdf) · [Estimator](src/boostpaths/expression_paths/model.py) · [Math](research/expression254/math.md) · [Replication](research/expression254/reproduce.md)
