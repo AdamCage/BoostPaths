@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 258. Внешняя проверка LoomBoost на CARTE
+
+[Результаты](research/258.md) · [PDF](output/pdf/LoomTransfer.pdf) · [Данные](research/carte258/sources.md) · [Аудит](research/carte258/audit.md) · [Вклады Шепли](research/carte258/native_shap.py) · [Воспроизведение](research/carte258/reproduce.md)
+
+Пять новых двоичных задач, 94 428 строк. Все библиотеки используют собственную обработку категорий. По Log Loss у LoomBoost **0 побед над CatBoost, 3 над LightGBM и 4 над XGBoost**. Средние потери соответственно 0,556098 у LoomBoost и 0,545462, 0,552627, 0,570808 у соперников. У контроля без пар 0,544989. Его преимущество над CatBoost исчезает без Whisky. Общий критерий не выполнен.
+
+Полным перебором проверены вклады Шепли LoomBoost и рассчитаны объяснения всех библиотек на тех же исходных полях. У LoomBoost доля полей для 90 % массы меньше, чем у CatBoost, но устойчивость короткого списка ниже. Внешняя оценка воспроизведена с повторным обучением всех 900 моделей.
+
+~~~powershell
+python -BS research/carte258/verify.py
+~~~
+
 ## 257. LoomBoost и парные частоты категорий
 
 [Результаты](research/257.md) · [PDF](output/pdf/LoomBoost.pdf) · [Теория](research/loom257/theory.md) · [Алгоритм](src/boostpaths/loom_paths/model.py) · [Вклады Шепли](src/boostpaths/loom_paths/explain.py) · [Пример и воспроизведение](research/loom257/reproduce.md)

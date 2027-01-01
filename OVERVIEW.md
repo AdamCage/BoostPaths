@@ -4,6 +4,14 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 258. External validation of LoomBoost on five CARTE tasks
+
+[Report](output/pdf/LoomTransfer.pdf) · [Protocol](research/carte258/plan.md) · [Source audit](research/carte258/audit.md) · [Exact field attributions](research/carte258/native_shap.py) · [Reproduction](research/carte258/reproduce.md)
+
+With native categorical support in every library, LoomBoost won 0 of 5 tasks against CatBoost, 3 against LightGBM and 4 against XGBoost. Its mean log loss was 0.556098 versus 0.545462, 0.552627 and 0.570808. The control without pair features scored 0.544989 but its edge over CatBoost disappeared without Whisky. The joint criterion failed.
+
+Exhaustive enumeration verified LoomBoost's field attributions and provided matched explanations for all three libraries. LoomBoost used fewer fields than CatBoost for 90% of attribution mass but had lower signed ranking stability. Repeated training reproduced all 150 evaluation records.
+
 ## 257. LoomBoost and overlapping field penalties
 
 [English report](output/pdf/LoomBoost.pdf) · [Proof](research/loom257/theory.md) · [Prior work](research/loom257/related.md) · [Estimator](src/boostpaths/loom_paths/model.py) · [Field attribution](src/boostpaths/loom_paths/explain.py) · [Replication](research/loom257/reproduce.md)
