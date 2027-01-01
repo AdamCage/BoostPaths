@@ -1,0 +1,23 @@
+# OffsetBoost and prior work
+
+The central question in study 256 is how much quadratic gain a tree can lose when it commits to one field's jumps sequentially. A second question is whether adding category statistics helps when the original field remains the unit of regularization, sampling and explanation.
+
+## Field reuse and smooth group penalties
+
+[Deng and Runger (2012)](https://arxiv.org/abs/1201.1587) penalize introducing a feature in a tree. [Xu et al. (KDD 2014)](https://www.cs.cornell.edu/~kilian/papers/gbfs.pdf) charge for the first use of a feature in boosted trees and allow free reuse. [Peter et al. (NIPS 2017)](https://papers.nips.cc/paper_files/paper/2017/hash/4fac9ba115140ac4f1c22da82aa0bc7f-Abstract.html) address prediction cost. OffsetBoost charges each update according to the current field norm and optimizes the jump magnitudes with that charge included. The [experiment](plan.md) measures predictive performance and properties of explanations. It supplies no estimate of the cost of acquiring a field.
+
+The penalty itself has a direct precedent. [Yuan and Lin (JRSS B, 2006)](https://doi.org/10.1111/j.1467-9868.2005.00532.x) use Euclidean norms for groups of coefficients. [Lu, Lin and Yan (IEEE Transactions on Image Processing, 2015), equation (10)](https://zhouchenlin.github.io/Publications/2015-TIP-SmoothedLRR.pdf#page=3) smooth a mixed norm by adding a positive constant inside each group's squared norm before taking a power. At $q=1$ their group term gives the same square root as ours, up to scale and an additive constant. In 256 the vector for a field grows by appending the centered jumps $\sqrt{d_i}b_i$ at each selected level. Its cumulative penalty is $2\tau(\sqrt{h^2+\lVert w\rVert_2^2}-h)$. The positive $h$ removes the zero interval of [study 255](../energy255/theory.md).
+
+## Sequential and joint decisions
+
+[Ryan Tibshirani (JMLR, 2015)](https://jmlr.org/papers/volume16/tibshirani15a/tibshirani15a.pdf) studies stagewise approximations to regularization paths, including group lasso. [Duchi, Hazan and Singer (JMLR, 2011), Lemma 4](https://jmlr.org/papers/volume12/duchi11a/duchi11a.pdf#page=11) bound sums involving accumulated squared gradients in adaptive optimization. Here the accumulator contains the **chosen jumps** in the regularized curvature metric. The comparison fixes every candidate for one field and permits a retrospective optimizer to refit all its jumps together.
+
+The [theorem](theory.md) gives the infimum of sequential gain over all finite lists at fixed total raw gain. Splitting that gain into increasingly many equal parts approaches the infimum. The simpler $64/65$ guarantee at $h=2\tau$ is a conservative consequence. The comparator cannot change earlier tree structures, recompute gradients or choose different fields. Extending this result to a fully adaptive training path remains open.
+
+## Category statistics and explanations
+
+[Zumel and Mount (2019 revision of *vtreat*, sections 3.2 and 3.4)](https://arxiv.org/pdf/1611.09477#page=28) already describe log-odds contrasts, level prevalence and cross-validation for constructing training features. The [encoder](../../src/boostpaths/offset_paths/encoding.py) adds a smoothed log-odds contrast and log count. It keeps identical input profiles in the same fold and estimates both the prior and the category statistics outside that fold. Deployment uses the full training tables. [Prokhorenkova et al. (NeurIPS 2018), sections 3 and 5](https://proceedings.neurips.cc/paper_files/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf) construct ordered target statistics from permutation prefixes in CatBoost and separately develop ordered boosting. Fold exclusion alone gives no guarantee against prediction shift in later gradient updates.
+
+[Jullum, Redelmeier and Aas (2021)](https://arxiv.org/abs/2106.12228) define Shapley values for groups. [Amoukou, Salaün and Brunel (AISTATS 2022), Proposition 2.2](https://proceedings.mlr.press/v151/amoukou22a/amoukou22a.pdf#page=3) establish the importance of treating categorical indicators as a coalition. Study 256 uses a fixed-reference game. Replacing an entire field commutes with applying its fitted univariate deployment map. This elementary identity justifies using grouped encoded columns even when distinct keys share a representation. It gives no corresponding identity for summing separate column attributions.
+
+The priority question concerns the sharp sequential bound and its application to field reuse in shared-threshold trees. This targeted comparison cannot settle priority. We make no separate novelty claim for smoothing, category encoding or grouping players.

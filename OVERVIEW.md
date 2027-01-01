@@ -4,6 +4,18 @@
 
 BoostPaths studies how tree ensembles build individual predictions. The repository includes Python implementations, frozen experiment plans, data provenance, numerical outputs, figures and checks. The research reports are in Russian.
 
+## 256. OffsetBoost and the cost of sequential decisions
+
+[English report](output/pdf/OffsetBoost.pdf) · [Theory](research/offset256/theory.md) · [Sharp constant](research/offset256/constant.md) · [Literature](research/offset256/related.md) · [Estimator](src/boostpaths/offset_paths/model.py) · [Ensemble](src/boostpaths/offset_paths/ensemble.py) · [Replication](research/offset256/reproduce.md)
+
+OffsetBoost gives weak first offers a positive score, shares one penalty across each original field and its out-of-fold category statistics, and explains the deployed logit by field. On a fixed list of quadratic problems for one field, sequential fitting retains at least **99.0347%** of the retrospective joint gain. A separate [trace audit](results/256/trace.jsonl) checked 7,934 fitted field histories.
+
+Across the third repeat of 18 familiar binary tasks, the six-logit mean achieved log loss 0.295204 versus 0.296896 for numeric CatBoost, 0.298966 for LightGBM and 0.298923 for XGBoost. Native CatBoost reached 0.294092. No [primary loss contrast](results/256/paired.csv) passed the Holm threshold. With the penalty, 40.37% of fields sufficed for 90% of attribution mass. Disabling it raised that share to 42.19% and lowered loss to 0.294997.
+
+~~~powershell
+python -BS research/offset256/verify.py
+~~~
+
 ## 255. EnergyBoost and the cost of field reuse
 
 [English report](output/pdf/EnergyBoost.pdf) · [Theory](research/energy255/theory.md) · [Prior work](research/energy255/related.md) · [Estimator](src/boostpaths/energy_paths/model.py) · [Six-model predictor](src/boostpaths/energy_paths/ensemble.py) · [Paired results](results/255/paired.csv) · [Replication](research/energy255/reproduce.md)

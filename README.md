@@ -2,6 +2,18 @@
 
 [English overview](OVERVIEW.md) · [Карта экспериментов](#карта-проекта) · [Воспроизведение](#проверка-готовых-результатов)
 
+## 256. OffsetBoost и цена последовательного выбора
+
+[Результаты](research/256.md) · [PDF](output/pdf/OffsetBoost.pdf) · [Точная константа](research/offset256/constant.md) · [Модель](src/boostpaths/offset_paths/model.py) · [Ансамбль](src/boostpaths/offset_paths/ensemble.py) · [Пример и воспроизведение](research/offset256/reproduce.md)
+
+OffsetBoost даёт слабому разбиению положительную оценку с первого появления поля. На фиксированной последовательности кандидатов одного поля алгоритм сохраняет не менее **99,0347 %** совместного квадратичного выигрыша. [Доказательство](research/offset256/theory.md) дополнено проверкой на 7 934 реальных последовательностях.
+
+Средняя Log Loss по шести настройкам на третьем повторе 18 знакомых задач составила **0,295204**. У CatBoost, LightGBM и XGBoost на общем числовом входе она равна 0,296896, 0,298966 и 0,298923. Лучший результат у CatBoost с собственной обработкой категорий, 0,294092. [Статистическое превосходство не подтверждено](results/256/paired.csv). Для 90 % массы вкладов у OffsetBoost достаточно 40,37 % полей. При отключении штрафа нужно 42,19 %, а потеря снижается до 0,294997.
+
+~~~powershell
+python -BS research/offset256/verify.py
+~~~
+
 ## 255. EnergyBoost и повторное использование признаков
 
 [Интерактивное сравнение](results/255/Review.html) · [Результаты](research/255.md) · [PDF](output/pdf/EnergyBoost.pdf) · [Доказательства](research/energy255/theory.md) · [Модель](src/boostpaths/energy_paths/model.py) · [Ансамбль](src/boostpaths/energy_paths/ensemble.py) · [Пример и воспроизведение](research/energy255/reproduce.md)
@@ -810,6 +822,8 @@ PairBoost совместно выбирает два порога и может 
 ![Доля найденных нестабильных объектов](results/001/retrieval.png)
 
 ## Карта проекта
+
+Исследование [256](research/256.md) проверяет положительную начальную норму и кодирование категорий. [План](research/offset256/plan.md) · [Сводки](results/256/summary.csv) · [Проверка](research/offset256/reproduce.md).
 
 Исследование [255](research/255.md) продолжает осевую схему [252](research/252.md) с регуляризацией по исходным полям. [План](research/energy255/plan.md) · [Сводки](results/255/summary.csv) · [Проверка](research/energy255/reproduce.md).
 
